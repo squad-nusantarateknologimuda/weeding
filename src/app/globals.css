@@ -118,3 +118,13 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Fonts Nikahfix */
+@layer components {
+  .font-nikahfix-2 {
+    font-family: var(--font-nikahfix-2);
+  }
+  .font-nikahfix {
+    font-family: var(--font-nikahfix);
+  }
+}
