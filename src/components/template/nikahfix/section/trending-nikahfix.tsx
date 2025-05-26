@@ -82,19 +82,6 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.width = "100%";
       document.body.style.height = "100%";
       document.body.style.top = `-${scrollPosition.current}px`;
-
-      // Add meta viewport tag to prevent browser navigation bar
-      const meta = document.createElement("meta");
-      meta.name = "viewport";
-      meta.content =
-        "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
-      document.getElementsByTagName("head")[0].appendChild(meta);
-
-      // Request fullscreen on modal open
-      const elem = document.documentElement;
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-      }
     } else {
       document.body.style.overflow = "";
       document.body.style.position = "";
@@ -102,11 +89,6 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.height = "";
       document.body.style.top = "";
       window.scrollTo(0, scrollPosition.current);
-
-      // Exit fullscreen on modal close
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-      }
     }
 
     return () => {
@@ -116,11 +98,6 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.height = "";
       document.body.style.top = "";
       window.scrollTo(0, scrollPosition.current);
-
-      // Exit fullscreen on unmount
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
-      }
     };
   }, [isOpen]);
 
@@ -168,17 +145,27 @@ const ImageModal: React.FC<ImageModalProps> = ({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
       >
-        <div className="transition-opacity duration-300 max-w-md w-full px-4">
-          <div className="relative w-full h-auto aspect-[3/4]">
+        <div className="transition-opacity duration-300 max-w-md w-full">
+          <div className="relative w-full">
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-            <Image
-              src={`${baseUrl}/contens/${images[selectedIndex].image}`}
-              alt="trending"
-              width={600}
-              height={800}
-              className="w-full h-full object-contain"
-              priority
-            />
+
+            <div>
+              <Image
+                src={`${baseUrl}/contens/${images[selectedIndex].image}`}
+                alt="trending"
+                width={600}
+                height={800}
+                className="w-full h-full object-center"
+                priority
+              />
+
+              <button
+                onClick={onClose}
+                className="absolute top-7 right-7 bg-white text-black rounded-full w-10 h-10 flex items-center justify-center text-lg z-50 transition-all duration-200"
+              >
+                ✕
+              </button>
+            </div>
 
             {renderBadge && renderBadge(images[selectedIndex])}
           </div>
@@ -206,7 +193,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
           ))}
         </div>
 
-        <div className="flex justify-between items-center w-full max-w-md">
+        {/* <div className="flex justify-between items-center w-full max-w-md">
           <button
             onClick={handlePrevious}
             className="absolute left-4 z-50 bottom-10 text-3xl w-20 h-20 rounded-full hover:bg-white/70 transition-colors"
@@ -227,7 +214,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
           >
             →
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );
