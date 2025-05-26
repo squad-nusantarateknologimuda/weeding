@@ -82,6 +82,19 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.width = "100%";
       document.body.style.height = "100%";
       document.body.style.top = `-${scrollPosition.current}px`;
+
+      // Add meta viewport tag to prevent browser navigation bar
+      const meta = document.createElement("meta");
+      meta.name = "viewport";
+      meta.content =
+        "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
+      document.getElementsByTagName("head")[0].appendChild(meta);
+
+      // Request fullscreen on modal open
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      }
     } else {
       document.body.style.overflow = "";
       document.body.style.position = "";
@@ -89,6 +102,11 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.height = "";
       document.body.style.top = "";
       window.scrollTo(0, scrollPosition.current);
+
+      // Exit fullscreen on modal close
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      }
     }
 
     return () => {
@@ -98,6 +116,11 @@ const ImageModal: React.FC<ImageModalProps> = ({
       document.body.style.height = "";
       document.body.style.top = "";
       window.scrollTo(0, scrollPosition.current);
+
+      // Exit fullscreen on unmount
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      }
     };
   }, [isOpen]);
 
