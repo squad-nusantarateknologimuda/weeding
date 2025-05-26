@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 // ** Import Next
 import Image from "next/image";
@@ -73,6 +73,18 @@ const ImageModal: React.FC<ImageModalProps> = ({
 }) => {
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handlePrevious = () => {
@@ -111,7 +123,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black bg-opacity-80">
+    <div className="fixed h-screen inset-0 z-50 flex flex-col items-center justify-center bg-black bg-opacity-80">
       <div
         className="relative flex-1 w-full flex items-center justify-center"
         onTouchStart={handleTouchStart}
@@ -128,9 +140,9 @@ const ImageModal: React.FC<ImageModalProps> = ({
               className="w-full h-full object-contain"
               priority
             />
-          </div>
 
-          {renderBadge && renderBadge(images[selectedIndex])}
+            {renderBadge && renderBadge(images[selectedIndex])}
+          </div>
         </div>
       </div>
 
@@ -190,7 +202,7 @@ export default function TrendingNikahfix() {
     if (item.isBrideFavorite) {
       return (
         <div
-          className="px-5 text-md py-2 rounded-3xl absolute bottom-2.5 left-1/2 transform -translate-x-1/2 font-semibold font-nikahfix"
+          className="px-5 text-md py-2 rounded-3xl absolute bottom-9 left-1/2 transform -translate-x-1/2 font-semibold font-nikahfix"
           style={{ backgroundColor: COLORS_NIKAHFIX.red }}
         >
           {`BRIDE'S FAVORITE`}
@@ -203,7 +215,7 @@ export default function TrendingNikahfix() {
         alt="logo"
         width={200}
         height={100}
-        className="absolute bottom-3 left-1/2 transform -translate-x-1/2 z-50"
+        className="absolute bottom-9 left-1/2 transform -translate-x-1/2 z-50"
       />
     );
   };
