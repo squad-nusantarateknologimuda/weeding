@@ -2,7 +2,7 @@ export const userDummay = [
   {
     id: 1,
     name: "John Doe",
-    template: "Netflix",
+    template: "Nikahfix",
   },
   {
     id: 2,

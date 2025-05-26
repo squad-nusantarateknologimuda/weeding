@@ -1,13 +1,18 @@
+// ** Import React
 import React from "react";
-import Netflix from "./netflix/netflix-template";
+
+// ** Import Constants
 import { userDummay } from "@/constans/data-dummy";
+
+// ** Import Templates
 import Amazon from "./amazon/amazon-template";
+import Nikahfix from "./nikahfix/nikahfix-template";
 interface BaseTemplateProps {
   data: (typeof userDummay)[number] | undefined;
 }
 
 const templateComponents: Record<string, React.ComponentType> = {
-  Netflix,
+  Nikahfix,
   Amazon,
 };
 
