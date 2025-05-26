@@ -117,15 +117,16 @@ const ImageModal: React.FC<ImageModalProps> = ({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
       >
-        <div className="transition-opacity duration-300 max-w-md">
-          <div className="relative">
+        <div className="transition-opacity duration-300 max-w-md w-full px-4">
+          <div className="relative w-full h-auto aspect-[3/4]">
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
             <Image
               src={`${baseUrl}/contens/${images[selectedIndex].image}`}
               alt="trending"
               width={600}
-              height={600}
-              className="h-[75vh] w-full object-cover"
+              height={800}
+              className="w-full h-full object-contain"
+              priority
             />
           </div>
 
@@ -189,7 +190,7 @@ export default function TrendingNikahfix() {
     if (item.isBrideFavorite) {
       return (
         <div
-          className="px-5 text-md py-2 rounded-3xl absolute bottom-6 left-1/2 transform -translate-x-1/2 font-semibold font-nikahfix"
+          className="px-5 text-md py-2 rounded-3xl absolute bottom-2.5 left-1/2 transform -translate-x-1/2 font-semibold font-nikahfix"
           style={{ backgroundColor: COLORS_NIKAHFIX.red }}
         >
           {`BRIDE'S FAVORITE`}
@@ -202,7 +203,7 @@ export default function TrendingNikahfix() {
         alt="logo"
         width={200}
         height={100}
-        className="absolute bottom-7 left-1/2 transform -translate-x-1/2 z-50"
+        className="absolute bottom-3 left-1/2 transform -translate-x-1/2 z-50"
       />
     );
   };
