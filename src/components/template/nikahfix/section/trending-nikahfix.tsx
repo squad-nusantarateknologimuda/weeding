@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 // ** Import Next
 import Image from "next/image";
@@ -72,16 +72,32 @@ const ImageModal: React.FC<ImageModalProps> = ({
   renderBadge,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+  const scrollPosition = useRef(0);
 
   useEffect(() => {
     if (isOpen) {
+      scrollPosition.current = window.pageYOffset;
       document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.width = "100%";
+      document.body.style.height = "100%";
+      document.body.style.top = `-${scrollPosition.current}px`;
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.height = "";
+      document.body.style.top = "";
+      window.scrollTo(0, scrollPosition.current);
     }
 
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.height = "";
+      document.body.style.top = "";
+      window.scrollTo(0, scrollPosition.current);
     };
   }, [isOpen]);
 
@@ -123,7 +139,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
   };
 
   return (
-    <div className="fixed h-screen inset-0 z-50 flex flex-col items-center justify-center bg-black bg-opacity-80">
+    <div className="fixed inset-0 w-screen h-screen z-50 flex flex-col items-center justify-center bg-black overflow-hidden">
       <div
         className="relative flex-1 w-full flex items-center justify-center"
         onTouchStart={handleTouchStart}
@@ -146,7 +162,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
         </div>
       </div>
 
-      <div className="w-full bg-black/50 p-4">
+      <div className="w-full bg-black p-4">
         <div className="flex gap-2 overflow-x-auto pb-5 mb-28 mx-auto max-w-md">
           {images.map((item, index) => (
             <div
