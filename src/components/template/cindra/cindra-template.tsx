@@ -9,7 +9,7 @@ export default function Cindra() {
       mx-auto"
       >
         {/* Hero */}
-        <section className="h-[100vh] relative px-12 bg-[url('/assets/images/cindra/contents/hero.png')] bg-cover bg-center bg-no-repeat text-black overflow-hidden">
+        <section className="h-screen relative px-12 bg-[url('/assets/images/cindra/contents/hero.png')] bg-cover bg-center bg-no-repeat text-black overflow-hidden">
           <div className="w-[2px] h-[20%] bg-black"></div>
 
           <div className="pt-3 pb-3 space-y-5 -ml-3">
@@ -31,17 +31,17 @@ export default function Cindra() {
             </div>
           </div>
 
-          <div className="w-[2px] h-[60%] bg-black"></div>
+          <div className="w-[2px] h-[70%] bg-black"></div>
 
-          <div className="absolute bottom-7 left-1/2 transform -translate-x-1/2 space-y-10">
-            <div className="relative text-center bg-black/30 py-2  px-8 shadow-lg text-white font-semibold text-[15px] font-royalexquisite">
+          <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 space-y-10">
+            <div className="relative text-center bg-black/30 py-2  px-8 shadow-lg text-white font-semibold text-[15px] font-royalexquisite drop-shadow-lg">
               <div className="space-y-4">
-                <h1>
+                <h1 className="drop-shadow-md">
                   Kepada YTH <br />
                   Bapak/Ibu/Saudara/i
                 </h1>
 
-                <h1>Alvitto & Nindya</h1>
+                <h1 className="drop-shadow-md">Alvitto & Nindya</h1>
               </div>
 
               <Image
@@ -49,7 +49,7 @@ export default function Cindra() {
                 alt="poligon-right-banner"
                 width={18}
                 height={30}
-                className="absolute -right-[2.5px] -top-[1px]"
+                className="absolute -right-[2.5px] -top-[1px] drop-shadow-sm"
               />
 
               <Image
@@ -57,17 +57,17 @@ export default function Cindra() {
                 alt="poligon-right-banner"
                 width={18}
                 height={30}
-                className="absolute -left-[3.5px] -bottom-[4px]"
+                className="absolute -left-[3.5px] -bottom-[4px] drop-shadow-sm"
               />
             </div>
 
-            <div className="rounded-full px-0 py-2 flex justify-center bg-black/30 text center text-white font-medium text-[15px] font=">
+            <div className="rounded-full px-0 py-2 flex justify-center bg-black/30 text center text-white font-medium text-[15px] shadow-lg drop-shadow-lg">
               <h1>BUKA UNDANGAN</h1>
             </div>
           </div>
         </section>
 
-        <div className="relative z-50 -mt-1">
+        <div className="relative z-50 -mt-0">
           <Image
             src={"/assets/images/cindra/contents/splash-image-1.svg"}
             alt="iamge"
@@ -360,7 +360,7 @@ export default function Cindra() {
                     08.00-09.00
                   </p>
 
-                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-tight">
+                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-tight tracking-widest">
                     WIB
                   </h1>
                 </div>
@@ -382,7 +382,7 @@ export default function Cindra() {
                     21
                   </p>
 
-                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-none">
+                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-none tracking-widest">
                     JUNI 2025
                   </h1>
                 </div>
@@ -418,7 +418,7 @@ export default function Cindra() {
                     08.00-09.00
                   </p>
 
-                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-none">
+                  <h1 className="font-bebas-neue text-[20px] font-semibold leading-none tracking-widest">
                     WIB
                   </h1>
                 </div>
