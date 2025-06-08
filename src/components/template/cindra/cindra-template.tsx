@@ -21,19 +21,19 @@ export default function Cindra() {
             />
 
             <div>
-              <h1 className="font-newsreader text-[18px] sm:text-[20px] font-semibold">
+              <h1 className="font-newsreader text-[18px] xs:text-[20px] font-semibold">
                 Undangan Pernikahan
               </h1>
 
-              <h1 className="font-blacksword text-[26px] sm:text-[30px] font-medium">
-                Dian & Cendika
+              <h1 className="font-blacksword text-[26px] xs:text-[30px] font-medium">
+                Dian & Cindra
               </h1>
             </div>
           </div>
 
           <div className="w-[2px] h-[70%]  bg-black"></div>
 
-          <div className="absolute bottom-10 sm:bottom-24 left-1/2 transform -translate-x-1/2 w-full max-w-[280px] sm:max-w-[320px] px-4 space-y-6 sm:space-y-10">
+          <div className="absolute bottom-14 xs:bottom-24 left-1/2 transform -translate-x-1/2 w-full max-w-[250px] px-4 space-y-6 sm:space-y-10">
             <div className="relative text-center bg-black/30 py-3 px-6 sm:px-8 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
               <div className="space-y-3 sm:space-y-4">
                 <h1 className="drop-shadow-md leading-tight">
@@ -238,7 +238,7 @@ export default function Cindra() {
             alt="cindra-logo"
             width={500}
             height={500}
-            className="absolute -top-6 sm:-top-8 left-0 w-full z-50"
+            className="absolute -top-6 xs:-top-8 left-0 w-full z-50"
           />
 
           <div className="relative">
@@ -325,7 +325,7 @@ export default function Cindra() {
             alt="cindra-logo"
             width={500}
             height={500}
-            className="absolute -top-5 sm:-top-6.5 left-0 w-full z-50"
+            className="absolute -top-5 xs:-top-6.5 left-0 w-full z-50"
           />
 
           <div className="py-9 px-5">
