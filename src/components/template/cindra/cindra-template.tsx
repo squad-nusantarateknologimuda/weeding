@@ -11,13 +11,6 @@ export default function Cindra() {
 
   const handleOpenInvitation = () => {
     setOpenInvitation(true);
-
-    scroller.scrollTo("nav", {
-      duration: 800,
-      delay: 0,
-      smooth: true,
-      offset: 60,
-    });
   };
 
   const toggleMusic = () => {
@@ -50,7 +43,7 @@ export default function Cindra() {
           duration: 800,
           delay: 0,
           smooth: "easeInOutQuart",
-          offset: 120,
+          offset: 0,
         });
       }, 100);
     }
@@ -68,7 +61,7 @@ export default function Cindra() {
 
       {/* Floating music control */}
       {openInvitation && (
-        <div className="fixed bottom-7 right-4 z-50">
+        <div className="fixed bottom-8 right-4 z-50">
           <button
             onClick={toggleMusic}
             className="bg-black/70 text-white p-3 rounded-full shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -184,8 +177,8 @@ export default function Cindra() {
         </section>
 
         {openInvitation && (
-          <>
-            <div id="nav">
+          <main id="nav">
+            <div>
               <Image
                 src={"/assets/images/cindra/contents/splash-image-1.svg"}
                 alt="iamge"
@@ -901,7 +894,7 @@ export default function Cindra() {
                 </div>
               </div>
             </section>
-          </>
+          </main>
         )}
       </main>
     </main>
