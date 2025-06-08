@@ -16,7 +16,7 @@ export default function Cindra() {
       duration: 800,
       delay: 0,
       smooth: true,
-      offset: 80,
+      offset: 60,
     });
   };
 
@@ -68,7 +68,7 @@ export default function Cindra() {
 
       {/* Floating music control */}
       {openInvitation && (
-        <div className="fixed bottom-4 right-4 z-50">
+        <div className="fixed bottom-7 right-4 z-50">
           <button
             onClick={toggleMusic}
             className="bg-black/70 text-white p-3 rounded-full shadow-lg hover:bg-black/80 transition-all duration-300"
