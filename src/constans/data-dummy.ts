@@ -9,4 +9,9 @@ export const userDummay = [
     name: "Jane Doe",
     template: "Amazon",
   },
+  {
+    id: 3,
+    name: "John Doe",
+    template: "Cindra",
+  },
 ];
