@@ -469,7 +469,7 @@ export default function Cindra() {
                   Gallery Foto
                 </h1>
 
-                <p className="mt-5 text-[15px] font-minnion font-medium">
+                <p className="mt-5 text-[15px] font-minnion font-medium text-justify">
                   <span className="font-bold text-[17px] ml-10">H</span>adirmu
                   adalah jawaban atas doa yang selalu ku langitkan. Episode
                   Kehidupan yang ku tunggu dan ku serahkan sekenarionya kepada
@@ -628,7 +628,7 @@ export default function Cindra() {
                 Hadiah Penikahan
               </h1>
 
-              <p className="text-[15px] font-minnion mt-5 font-medium">
+              <p className="text-[15px] font-minnion mt-5 font-medium text-center">
                 Doa restu dan kehadiran anda di acara pernikahan kami sudah
                 cukup bagi kami. Namun jika anda ingin memberikan kado kami
                 menyediakan Amplop Digital agar lebih memudahkan anda. Terima
@@ -636,9 +636,7 @@ export default function Cindra() {
               </p>
 
               <div className="mt-5 bg-[url('/assets/images/cindra/contents/card-bg.svg')] bg-cover bg-center bg-no-repeat w-full h-[184px] rounded-3xl p-5 flex flex-col justify-between">
-                <div className="flex justify-between items-start">
-                  <h1 className="font-abe text-[20px]">Bank Mandiri</h1>
-
+                <div className="flex justify-between items-end">
                   <Image
                     src={"/assets/images/cindra/icons/mandiri.svg"}
                     alt="mandiri"
@@ -680,6 +678,7 @@ export default function Cindra() {
 
                 <textarea
                   placeholder="Sampaikan doa mu"
+                  rows={4}
                   className="bg-white/60 rounded-lg px-3 py-3 w-full font-wallyoz text-[15px]"
                 />
 
@@ -769,12 +768,12 @@ export default function Cindra() {
               </div>
             </div>
 
-            <div className="text-center mt-24 space-y-1">
+            <div className="text-center mt-24 space-y-3">
               <p className="font-newsreader text-[15px] font-bold">
                 Kami yang berbahagia
               </p>
 
-              <h1 className="font-blacksword text-[40px] text-white drop-shadow-lg">
+              <h1 className="font-blacksword text-[30px] text-white drop-shadow-lg">
                 Dian & Cindra
               </h1>
             </div>
