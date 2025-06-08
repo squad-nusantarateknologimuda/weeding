@@ -33,7 +33,7 @@ export default function Cindra() {
 
           <div className="w-[2px] h-[70%]  bg-black"></div>
 
-          <div className="absolute bottom-14 xs:bottom-24 left-1/2 transform -translate-x-1/2 w-full max-w-[250px] px-4 space-y-6 sm:space-y-10">
+          <div className="absolute bottom-10 xs:bottom-24 left-1/2 transform -translate-x-1/2 w-full max-w-[250px] px-4 space-y-6 sm:space-y-10">
             <div className="relative text-center bg-black/30 py-3 px-6 sm:px-8 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
               <div className="space-y-3 sm:space-y-4">
                 <h1 className="drop-shadow-md leading-tight">
