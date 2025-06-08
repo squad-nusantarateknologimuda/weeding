@@ -3,13 +3,13 @@ import React from "react";
 
 export default function Cindra() {
   return (
-    <main className="  bg-[url('/assets/images/cindra/contents/hero.png')]">
+    <main className=" bg-[url('/assets/images/cindra/contents/hero.png')] bg-cover bg-center bg-no-repeat">
       <main
-        className="max-w-md  
+        className="max-w-lg  
       mx-auto"
       >
         {/* Hero */}
-        <section className="h-screen relative px-12 bg-[url('/assets/images/cindra/contents/hero.png')] bg-cover bg-center bg-no-repeat text-black overflow-hidden">
+        <section className="h-[100dvh] relative px-5 xs:px-12 bg-[url('/assets/images/cindra/contents/hero.png')] bg-cover bg-center bg-no-repeat text-black overflow-hidden">
           <div className="w-[2px] h-[20%] bg-black"></div>
 
           <div className="pt-3 pb-3 space-y-5 -ml-3">
@@ -21,22 +21,22 @@ export default function Cindra() {
             />
 
             <div>
-              <h1 className="font-newsreader text-[20px] font-semibold">
+              <h1 className="font-newsreader text-[18px] sm:text-[20px] font-semibold">
                 Undangan Pernikahan
               </h1>
 
-              <h1 className="font-blacksword text-[30px] font-medium">
+              <h1 className="font-blacksword text-[26px] sm:text-[30px] font-medium">
                 Dian & Cendika
               </h1>
             </div>
           </div>
 
-          <div className="w-[2px] h-[70%] bg-black"></div>
+          <div className="w-[2px] h-[70%]  bg-black"></div>
 
-          <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 space-y-10">
-            <div className="relative text-center bg-black/30 py-2  px-8 shadow-lg text-white font-semibold text-[15px] font-royalexquisite drop-shadow-lg">
-              <div className="space-y-4">
-                <h1 className="drop-shadow-md">
+          <div className="absolute bottom-10 sm:bottom-24 left-1/2 transform -translate-x-1/2 w-full max-w-[280px] sm:max-w-[320px] px-4 space-y-6 sm:space-y-10">
+            <div className="relative text-center bg-black/30 py-3 px-6 sm:px-8 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
+              <div className="space-y-3 sm:space-y-4">
+                <h1 className="drop-shadow-md leading-tight">
                   Kepada YTH <br />
                   Bapak/Ibu/Saudara/i
                 </h1>
@@ -47,21 +47,21 @@ export default function Cindra() {
               <Image
                 src={"/assets/images/cindra/icons/poligon-right-banner.svg"}
                 alt="poligon-right-banner"
-                width={18}
-                height={30}
-                className="absolute -right-[2.5px] -top-[1px] drop-shadow-sm"
+                width={16}
+                height={26}
+                className="absolute -right-[2px] sm:-right-[2.5px] -top-[1px] drop-shadow-sm"
               />
 
               <Image
                 src={"/assets/images/cindra/icons/poligon-left-banner.svg"}
                 alt="poligon-right-banner"
-                width={18}
-                height={30}
-                className="absolute -left-[3.5px] -bottom-[4px] drop-shadow-sm"
+                width={16}
+                height={26}
+                className="absolute -left-[3px] sm:-left-[3.5px] -bottom-[3px] sm:-bottom-[4px] drop-shadow-sm"
               />
             </div>
 
-            <div className="rounded-full px-0 py-2 flex justify-center bg-black/30 text center text-white font-medium text-[15px] shadow-lg drop-shadow-lg">
+            <div className="rounded-full px-4 py-2 flex justify-center bg-black/30 text-center text-white font-medium text-[14px] sm:text-[15px] shadow-lg drop-shadow-lg">
               <h1>BUKA UNDANGAN</h1>
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function Cindra() {
             alt="cindra-logo"
             width={500}
             height={500}
-            className="absolute -top-6.5 left-0 w-full z-50"
+            className="absolute -top-6 sm:-top-8 left-0 w-full z-50"
           />
 
           <div className="relative">
@@ -325,7 +325,7 @@ export default function Cindra() {
             alt="cindra-logo"
             width={500}
             height={500}
-            className="absolute -top-6.5 left-0 w-full z-50"
+            className="absolute -top-5 sm:-top-6.5 left-0 w-full z-50"
           />
 
           <div className="py-9 px-5">
@@ -622,7 +622,7 @@ export default function Cindra() {
             className="absolute -top-6.5 left-1/2 transform -translate-x-1/2 w-full z-10"
           />
 
-          <div className="py-16 px-14">
+          <div className="py-16 px-5 xs:px-10">
             <div>
               <h1 className="font-britany text-[30px] text-center">
                 Hadiah Penikahan
