@@ -47,12 +47,7 @@ export default function TimelineCindra() {
           </AnimatedContent>
 
           <div className="grid grid-cols-3 gap-5 mt-6">
-            <AnimatedContent
-              duration={1.5}
-              direction="horizontal"
-              reverse
-              distance={100}
-            >
+            <AnimatedContent duration={1.5} direction="vertical" distance={100}>
               <div className="text-center relative">
                 <div className="flex flex-col justify-between">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
@@ -76,7 +71,7 @@ export default function TimelineCindra() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent duration={1.5} direction="vertical" distance={100}>
+            <AnimatedContent duration={1.8} direction="vertical" distance={100}>
               <div className="text-center relative">
                 <div className="flex flex-col justify-between h-full">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
@@ -114,11 +109,7 @@ export default function TimelineCindra() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent
-              duration={1.5}
-              direction="horizontal"
-              distance={100}
-            >
+            <AnimatedContent duration={2.1} direction="vertical" distance={100}>
               <div className="text-center">
                 <div className="flex flex-col justify-between h-full">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
