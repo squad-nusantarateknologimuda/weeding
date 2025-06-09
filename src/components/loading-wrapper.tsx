@@ -26,7 +26,7 @@ export default function LoadingWrapper({
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-white to-gray-50 z-[10000]">
+      <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-white to-gray-50 z-50">
         <div className="flex flex-col items-center space-y-3">
           {/* Modern Loading Spinner */}
           <Image
@@ -35,6 +35,8 @@ export default function LoadingWrapper({
             width={100}
             height={100}
             className="w-40 h-40"
+            priority
+            quality={50}
           />
 
           <div className="relative w-8 h-8">
