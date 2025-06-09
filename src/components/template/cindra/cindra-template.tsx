@@ -73,7 +73,7 @@ export default function Cindra() {
       {/* Audio element */}
       <audio
         ref={audioRef}
-        src="/assets/music/cindra/sheila.mp3"
+        src="/assets/music/cindra/DC.mp3"
         loop
         preload="auto"
       />
