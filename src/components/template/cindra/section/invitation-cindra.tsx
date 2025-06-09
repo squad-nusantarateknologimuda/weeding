@@ -5,9 +5,11 @@ import React from "react";
 export default function InvitationCindra({
   openInvitation,
   handleOpenInvitation,
+  name,
 }: {
   openInvitation: boolean;
   handleOpenInvitation: () => void;
+  name: string[];
 }) {
   return (
     <section className="h-[100dvh]  relative px-5 xs:px-12 text-black overflow-hidden">
@@ -45,14 +47,18 @@ export default function InvitationCindra({
           distance={100}
           initialOpacity={0}
         >
-          <div className="relative text-center bg-black/30 py-3 px-6 sm:px-8 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
-            <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px]">
-              <h1 className="drop-shadow-md leading-tight ">
+          <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
+            <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px] mx-4">
+              <h1 className="drop-shadow-md leading-tight">
                 Kepada YTH <br />
                 Bapak/Ibu/Saudara/i
               </h1>
 
-              <h1 className="drop-shadow-md">Alvitto & Nindya</h1>
+              <h1 className="drop-shadow-md space-x-1 break-words">
+                {name.map((item) => (
+                  <span key={item}>{item === "dan" ? "&" : item}</span>
+                ))}
+              </h1>
             </div>
 
             <Image

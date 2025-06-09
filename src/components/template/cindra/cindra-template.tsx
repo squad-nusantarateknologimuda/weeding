@@ -10,8 +10,14 @@ import CeritaKitaCindra from "./section/cerita-kita-cindra";
 import GiftCindra from "./section/gift-cindtra";
 import AnimatedContent from "@/components/animation/animated-content";
 import TimelineCindra from "./section/timeline-cindra";
+import { useSearchParams } from "next/navigation";
 
 export default function Cindra() {
+  const searchParams = useSearchParams();
+  const to = searchParams.get("to");
+
+  const invitation_name = to?.split("_");
+
   const [openInvitation, setOpenInvitation] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const audioRef = React.useRef<HTMLAudioElement>(null);
@@ -122,6 +128,7 @@ export default function Cindra() {
       >
         {/* Hero */}
         <InvitationCindra
+          name={invitation_name || []}
           openInvitation={openInvitation}
           handleOpenInvitation={handleOpenInvitation}
         />
