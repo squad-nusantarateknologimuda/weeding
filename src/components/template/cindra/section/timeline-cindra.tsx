@@ -22,10 +22,10 @@ export default function TimelineCindra() {
           className="absolute -top-5 xs:-top-6.5 left-0 w-full z-50"
         />
 
-        <div className="py-9 px-5">
+        <div className="pt-9 pb-5 px-5">
           <div className="relative">
             <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-              <p className="font-ghost text-[50px] text-white font-medium absolute -top-9 left-1/2 transform -translate-x-1/2">
+              <p className="font-ghost text-[50px]  font-medium absolute -top-9 left-1/2 transform -translate-x-1/2">
                 Acara
               </p>
             </AnimatedContent>
@@ -58,7 +58,7 @@ export default function TimelineCindra() {
                         "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
                     }}
                   >
-                    08.00-09.00
+                    08.00-10.00
                   </p>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-tight tracking-widest">
@@ -120,7 +120,7 @@ export default function TimelineCindra() {
                         "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
                     }}
                   >
-                    08.00-09.00
+                    10.00-13.00
                   </p>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-none tracking-widest">

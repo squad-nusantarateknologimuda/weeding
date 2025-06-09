@@ -3,7 +3,7 @@ import Image from "next/image";
 import React from "react";
 import FormSrvp from "./form-srvp";
 
-export default function GiftCindra() {
+export default function GiftCindra({ name }: { name: string[] }) {
   const [isCopied, setIsCopied] = React.useState(false);
 
   const copyToClipboard = () => {
@@ -15,14 +15,6 @@ export default function GiftCindra() {
   return (
     <AnimatedContent duration={1.5} direction="vertical" distance={100}>
       <section className="relative">
-        <Image
-          src={"/assets/images/cindra/contents/vector-cerita.svg"}
-          alt="cindra-logo"
-          width={500}
-          height={500}
-          className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-full z-10"
-        />
-
         <div className="py-10 px-5 xs:px-12">
           <div>
             <AnimatedContent duration={2} direction="vertical" distance={100}>
@@ -73,7 +65,7 @@ export default function GiftCindra() {
             </AnimatedContent>
           </div>
 
-          <FormSrvp />
+          <FormSrvp name={name} />
 
           <div className="text-center mt-24 space-y-3">
             <p className="font-newsreader text-[15px] font-bold">
@@ -81,7 +73,7 @@ export default function GiftCindra() {
             </p>
 
             <h1 className="font-blacksword text-[30px] text-white drop-shadow-lg">
-              Dian & Cindra
+              Dian <span className="font-paradise ml-2">&</span> Cindra
             </h1>
           </div>
         </div>

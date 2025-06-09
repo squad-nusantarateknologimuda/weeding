@@ -32,9 +32,9 @@ export default function BridgeAndGroomCindra() {
 
               <AnimatedContent duration={3.5} direction="horizontal" reverse>
                 <div className="font-ghost font-medium text-[50px]">
-                  <h1>Dian</h1>
+                  <h1>Dian </h1>
 
-                  <h1 className="-mt-12 ml-4">Septiorin</h1>
+                  <h1 className="-mt-12 ml-4">Septiorini</h1>
                 </div>
               </AnimatedContent>
 
@@ -97,7 +97,7 @@ export default function BridgeAndGroomCindra() {
                       "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
                   }}
                 >
-                  Putri ketiga dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enik
+                  Putra ketiga dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enok
                   Yulianti
                 </p>
               </AnimatedContent>

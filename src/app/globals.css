@@ -179,4 +179,7 @@
   .font-abe {
     font-family: var(--font-abe);
   }
+  .font-paradise {
+    font-family: var(--font-paradise);
+  }
 }
