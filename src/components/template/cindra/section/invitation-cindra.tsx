@@ -55,9 +55,11 @@ export default function InvitationCindra({
               </h1>
 
               <h1 className="drop-shadow-md space-x-1 break-words">
-                {name.map((item) => (
-                  <span key={item}>{item === "dan" ? "&" : item}</span>
-                ))}
+                {name.length === 0
+                  ? "Tamu"
+                  : name.map((item) => (
+                      <span key={item}>{item === "dan" ? "&" : item}</span>
+                    ))}
               </h1>
             </div>
 
