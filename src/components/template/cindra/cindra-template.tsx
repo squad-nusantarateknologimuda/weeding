@@ -141,38 +141,36 @@ export default function Cindra() {
           handleOpenInvitation={handleOpenInvitation}
         />
 
-        {openInvitation && (
-          <main id="nav">
-            <AnimatedContent direction="vertical" duration={1.5} distance={100}>
-              <div>
-                <Image
-                  src={"/assets/images/cindra/contents/splash-image-1.svg"}
-                  alt="iamge"
-                  width={500}
-                  height={500}
-                  className="rounded-none w-full"
-                  priority
-                />
-              </div>
-            </AnimatedContent>
+        <main id="nav" className={`${openInvitation ? "block" : "hidden"}`}>
+          <AnimatedContent direction="vertical" duration={1.5} distance={100}>
+            <div>
+              <Image
+                src={"/assets/images/cindra/contents/splash-image-1.svg"}
+                alt="iamge"
+                width={500}
+                height={500}
+                className="rounded-none w-full"
+                priority
+              />
+            </div>
+          </AnimatedContent>
 
-            {/* Countdown */}
-            <CountdownCindra />
+          {/* Countdown */}
+          <CountdownCindra />
 
-            {/* Bride and Groom */}
-            <BridgeAndGroomCindra />
+          {/* Bride and Groom */}
+          <BridgeAndGroomCindra />
 
-            {/* Timeline */}
-            <TimelineCindra />
+          {/* Timeline */}
+          <TimelineCindra />
 
-            {/* Cerita Kita */}
-            <CeritaKitaCindra />
+          {/* Cerita Kita */}
+          <CeritaKitaCindra />
 
-            {/* Gift */}
+          {/* Gift */}
 
-            <GiftCindra name={invitation_name || []} />
-          </main>
-        )}
+          <GiftCindra name={invitation_name || []} />
+        </main>
       </main>
     </main>
   );
