@@ -39,6 +39,23 @@ export default function CountdownCindra() {
     return () => clearInterval(timer);
   }, []);
 
+  const handleAddToCalendar = () => {
+    const startDate = "20250621T080000Z"; // 21 Juni 2025, 08:00 WIB (01:00 UTC)
+    const endDate = "20250621T090000Z"; // 21 Juni 2025, 09:00 WIB (02:00 UTC)
+    const title = "Pernikahan Dian & Cindra";
+    const details = "Resepsi Pernikahan Dian Septiorini & Cindra Mustika";
+    const location =
+      "Gelanggang Remaja Pulogadung, Jl. Raya Kedungjaya No.1, Kedungjaya, Kec. Kedungjaya, Kabupaten Kudus, Jawa Tengah 59353";
+
+    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+      title
+    )}&dates=${startDate}/${endDate}&details=${encodeURIComponent(
+      details
+    )}&location=${encodeURIComponent(location)}`;
+
+    window.open(googleCalendarUrl, "_blank");
+  };
+
   return (
     <section className="z-0 relative  text-black overflow-hidden -mt-10">
       <div className="mt-10 space-y-8 pb-10">
@@ -150,9 +167,12 @@ export default function CountdownCindra() {
             distance={100}
             initialOpacity={0}
           >
-            <h1 className="underline underline-offset-2 text-center text-[20px] font-javanese">
+            <button
+              onClick={handleAddToCalendar}
+              className="underline cursor-pointer flex justify-center items-center mx-auto underline-offset-2 text-center text-[20px] font-javanese hover:opacity-80 transition-opacity"
+            >
               Jadikan Pengingat
-            </h1>
+            </button>
           </AnimatedContent>
         </div>
 

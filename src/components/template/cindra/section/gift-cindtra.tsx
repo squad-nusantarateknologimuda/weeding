@@ -3,6 +3,14 @@ import Image from "next/image";
 import React from "react";
 
 export default function GiftCindra() {
+  const [isCopied, setIsCopied] = React.useState(false);
+
+  const copyToClipboard = () => {
+    const rekening = "1230 0103 9793 5";
+    navigator.clipboard.writeText(rekening);
+    setIsCopied(true);
+  };
+
   return (
     <AnimatedContent duration={1.5} direction="vertical" distance={100}>
       <section className="relative">
@@ -47,8 +55,11 @@ export default function GiftCindra() {
                     1230 0103 9793 5
                   </h1>
 
-                  <button className="bg-white rounded-full  px-2 py-0. text-gray-500 text-[14px] font-bebas-neue font-medium">
-                    SALIN REKENING
+                  <button
+                    onClick={copyToClipboard}
+                    className="bg-white rounded-full  px-2 py-0. text-gray-500 text-[14px] font-bebas-neue font-medium"
+                  >
+                    {isCopied ? "REKENING TELAH DISALIN" : "SALIN REKENING"}
                   </button>
                 </div>
 
@@ -185,17 +196,13 @@ export default function GiftCindra() {
           </div>
 
           <div className="text-center mt-24 space-y-3">
-            <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-              <p className="font-newsreader text-[15px] font-bold">
-                Kami yang berbahagia
-              </p>
-            </AnimatedContent>
+            <p className="font-newsreader text-[15px] font-bold">
+              Kami yang berbahagia
+            </p>
 
-            <AnimatedContent duration={2} direction="vertical" distance={100}>
-              <h1 className="font-blacksword text-[30px] text-white drop-shadow-lg">
-                Dian & Cindra
-              </h1>
-            </AnimatedContent>
+            <h1 className="font-blacksword text-[30px] text-white drop-shadow-lg">
+              Dian & Cindra
+            </h1>
           </div>
         </div>
       </section>

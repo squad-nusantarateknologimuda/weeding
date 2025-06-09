@@ -22,9 +22,9 @@ export default function CeritaKitaCindra() {
           <div className="flex gap-4 items-start">
             <AnimatedContent
               duration={2}
-              direction="horizontal"
+              direction="vertical"
               reverse
-              distance={100}
+              distance={5}
             >
               <div className="flex-shrink-0 w-28">
                 <Image
@@ -37,11 +37,7 @@ export default function CeritaKitaCindra() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent
-              duration={2.5}
-              direction="horizontal"
-              distance={100}
-            >
+            <AnimatedContent duration={2.5} direction="vertical" distance={100}>
               <div className="flex-1">
                 <p className="text-[12px] font-minnion text-justify">
                   Dian Septiorini & Cindra Mustika, dipertemukan dalam satu
@@ -57,12 +53,7 @@ export default function CeritaKitaCindra() {
           </div>
 
           <div className="flex gap-4 items-start">
-            <AnimatedContent
-              duration={2}
-              direction="horizontal"
-              reverse
-              distance={100}
-            >
+            <AnimatedContent duration={2} direction="vertical" distance={5}>
               <div className="flex-shrink-0 w-28">
                 <Image
                   src={"/assets/images/cindra/contents/cerita-1.svg"}
@@ -74,11 +65,7 @@ export default function CeritaKitaCindra() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent
-              duration={2.5}
-              direction="horizontal"
-              distance={100}
-            >
+            <AnimatedContent duration={2.5} direction="vertical" distance={100}>
               <div className="flex-1">
                 <p className="text-[12px] font-minnion text-justify">
                   Dian Septiorini & Cindra Mustika, dipertemukan dalam satu
@@ -94,12 +81,7 @@ export default function CeritaKitaCindra() {
           </div>
 
           <div className="flex gap-4 items-start">
-            <AnimatedContent
-              duration={2}
-              direction="horizontal"
-              reverse
-              distance={100}
-            >
+            <AnimatedContent duration={2} direction="vertical" distance={5}>
               <div className="flex-shrink-0 w-28">
                 <Image
                   src={"/assets/images/cindra/contents/cerita-2.svg"}
@@ -111,11 +93,7 @@ export default function CeritaKitaCindra() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent
-              duration={2.5}
-              direction="horizontal"
-              distance={100}
-            >
+            <AnimatedContent duration={2.5} direction="vertical" distance={100}>
               <div className="flex-1 space-y-4">
                 <p className="text-[12px] font-minnion">
                   Komitmen itu diwujudkan saat Cindra melamar Dian pada{" "}
