@@ -48,17 +48,20 @@ export default function InvitationCindra({
           initialOpacity={0}
         >
           <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
-            <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px] mx-4">
-              <h1 className="drop-shadow-md leading-tight">
+            <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px] text-center">
+              <h1 className="drop-shadow-md leading-tight text-center">
                 Kepada YTH <br />
                 Bapak/Ibu/Saudara/i
               </h1>
 
-              <h1 className="drop-shadow-md space-x-1 break-words">
+              <h1 className="drop-shadow-md text-center">
                 {name.length === 0
                   ? "Tamu"
-                  : name.map((item) => (
-                      <span key={item}>{item === "dan" ? "&" : item}</span>
+                  : name.map((item, index) => (
+                      <span key={item}>
+                        {item === "dan" ? " & " : item}
+                        {index < name.length - 1 && item !== "dan" && " "}
+                      </span>
                     ))}
               </h1>
             </div>
