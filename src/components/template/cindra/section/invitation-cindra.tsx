@@ -17,10 +17,10 @@ export default function InvitationCindra({
 
       <div className="pt-3 pb-3 space-y-5 -ml-3">
         <Image
-          src={"/assets/images/cindra/icons/cincin.svg"}
+          src={"/assets/images/cindra/icons/cincin.png"}
           alt="cincin"
-          width={29}
-          height={29}
+          width={40}
+          height={40}
         />
 
         <div>
