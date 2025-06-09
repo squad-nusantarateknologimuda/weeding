@@ -218,6 +218,7 @@ export default function GalleryCindra() {
                   alt={images[selectedImage].alt}
                   className="max-w-full max-h-full object-contain rounded-sm"
                   priority
+                  loading="eager"
                 />
 
                 {/* Close Button */}

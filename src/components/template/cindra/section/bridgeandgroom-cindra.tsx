@@ -13,6 +13,8 @@ export default function BridgeAndGroomCindra() {
           width={500}
           height={500}
           className="absolute -top-6 xs:-top-8 left-0 w-full z-50"
+          loading="eager"
+          priority
         />
 
         <div className="relative">

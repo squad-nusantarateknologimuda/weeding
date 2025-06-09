@@ -149,6 +149,7 @@ export default function Cindra() {
                   width={500}
                   height={500}
                   className="rounded-none w-full"
+                  priority
                 />
               </div>
             </AnimatedContent>
