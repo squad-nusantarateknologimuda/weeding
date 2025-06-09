@@ -40,6 +40,8 @@ export default function GiftCindra({ name }: { name: string[] }) {
                     alt="mandiri"
                     width={100}
                     height={41}
+                    loading="eager"
+                    priority
                   />
                 </div>
 
@@ -82,6 +84,8 @@ export default function GiftCindra({ name }: { name: string[] }) {
               alt="logo"
               width={100}
               height={100}
+              loading="eager"
+              priority
             />
           </div>
         </div>

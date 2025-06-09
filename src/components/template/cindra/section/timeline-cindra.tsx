@@ -20,6 +20,8 @@ export default function TimelineCindra() {
           width={500}
           height={500}
           className="absolute -top-5 xs:-top-6.5 left-0 w-full z-50"
+          loading="eager"
+          priority
         />
 
         <div className="pt-9 pb-5 px-5">
@@ -95,6 +97,8 @@ export default function TimelineCindra() {
                   width={2}
                   height={73}
                   className="absolute left-0 top-0 h-full w-[2px"
+                  loading="eager"
+                  priority
                 />
                 <Image
                   src={"/assets/images/cindra/icons/line.svg"}
@@ -102,6 +106,8 @@ export default function TimelineCindra() {
                   width={2}
                   height={73}
                   className="absolute right-0 top-0 h-full w-[2px"
+                  loading="eager"
+                  priority
                 />
               </div>
             </AnimatedContent>

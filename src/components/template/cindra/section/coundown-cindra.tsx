@@ -236,6 +236,7 @@ export default function CountdownCindra() {
                   height={250}
                   priority
                   className="mx-auto"
+                  loading="eager"
                 />
               </AnimatedContent>
 

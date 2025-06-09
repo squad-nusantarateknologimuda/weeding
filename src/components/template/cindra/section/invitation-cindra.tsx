@@ -21,6 +21,8 @@ export default function InvitationCindra({
           alt="cincin"
           width={40}
           height={40}
+          loading="eager"
+          priority
         />
 
         <div>
@@ -72,6 +74,8 @@ export default function InvitationCindra({
               width={16}
               height={26}
               className="absolute -right-[2px] sm:-right-[2.5px] -top-[1px] drop-shadow-sm"
+              loading="eager"
+              priority
             />
 
             <Image
@@ -80,6 +84,8 @@ export default function InvitationCindra({
               width={16}
               height={26}
               className="absolute -left-[3px] sm:-left-[3.5px] -bottom-[3px] sm:-bottom-[4px] drop-shadow-sm"
+              loading="eager"
+              priority
             />
           </div>
         </AnimatedContent>
