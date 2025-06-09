@@ -69,7 +69,7 @@ export default function Cindra() {
   }, [openInvitation]);
 
   return (
-    <main className="relative ">
+    <main className="relative  text-black">
       {/* Audio element */}
       <audio
         ref={audioRef}
@@ -123,13 +123,13 @@ export default function Cindra() {
         className="max-w-lg mx-auto z-50 fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: "url('/assets/images/cindra/contents/hero.png')",
-          zIndex: -1,
+          zIndex: -50,
         }}
       />
 
       <main
-        className={`max-w-lg mx-auto relative ${
-          !openInvitation ? "overflow-hidden h-screen" : ""
+        className={`max-w-lg mx-auto relative z-50 text-black${
+          !openInvitation ? " overflow-hidden h-screen" : ""
         }`}
       >
         {/* Hero */}
@@ -167,7 +167,7 @@ export default function Cindra() {
 
             {/* Gift */}
 
-            <GiftCindra />
+            <GiftCindra name={invitation_name || []} />
           </main>
         )}
       </main>

@@ -32,7 +32,7 @@ export default function InvitationCindra({
 
           <AnimatedContent distance={500} direction="horizontal" duration={2}>
             <h1 className="font-blacksword text-[26px] xs:text-[30px] font-medium">
-              Dian & Cindra
+              Dian <span className="font-paradise ml-2"> &</span> Cindra
             </h1>
           </AnimatedContent>
         </div>

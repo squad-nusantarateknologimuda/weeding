@@ -5,31 +5,31 @@ import { createPortal } from "react-dom";
 
 const images = [
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
     alt: "Happy couple moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
     alt: "Professional portrait",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
     alt: "Casual moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
     alt: "Casual moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
     alt: "Group photo",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
     alt: "Portrait session",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 7.webp",
     alt: "Special moment",
   },
 ];
@@ -160,7 +160,7 @@ export default function GalleryCindra() {
                       width={400}
                       height={300}
                       alt={image.alt}
-                      className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                       priority={index < 3}
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
@@ -193,7 +193,7 @@ export default function GalleryCindra() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center"
+            className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4"
             onClick={handleBackdropClick}
             role="dialog"
             aria-modal="true"
@@ -206,13 +206,13 @@ export default function GalleryCindra() {
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <div className="relative w-full h-full">
+              <div className="relative max-w-4xl max-h-full">
                 <Image
                   src={images[selectedImage].src}
                   width={800}
-                  height={800}
+                  height={1200}
                   alt={images[selectedImage].alt}
-                  className="w-full h-full object-contain"
+                  className="max-w-full max-h-full object-contain rounded-sm"
                   priority
                 />
 
