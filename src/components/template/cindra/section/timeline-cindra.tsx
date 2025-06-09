@@ -5,11 +5,8 @@ import GalleryCindra from "./gallery-cindra";
 
 export default function TimelineCindra() {
   const handleLocationClick = () => {
-    const lat = -6.922416;
-    const lng = 110.8440274;
-
-    // Create the Google Maps URL with the venue name and coordinates
-    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=ChIJWbeXCTmV7y4Rd0QIVjNGtGw`;
+    const googleMapsUrl =
+      "https://www.google.com/maps/place/Gedung+Gelanggang+Remaja+Pulogadung/@-6.1932166,106.8868853,17z/data=!4m16!1m9!3m8!1s0x2e69f4eaf1689905:0xc36a61fd0a89c1d!2sGedung+Gelanggang+Remaja+Pulogadung!8m2!3d-6.1932166!4d106.8868853!9m1!1b1!16s%2Fg%2F1ptxb9xf7!3m5!1s0x2e69f4eaf1689905:0xc36a61fd0a89c1d!8m2!3d-6.1932166!4d106.8868853!16s%2Fg%2F1ptxb9xf7?entry=ttu&g_ep=EgoyMDI1MDYwNC4wIKXMDSoASAFQAw%3D%3D";
 
     window.open(googleMapsUrl, "_blank");
   };
@@ -159,8 +156,8 @@ export default function TimelineCindra() {
                 distance={100}
               >
                 <p className="font-schib text-[15px] text-center mt-3">
-                  Jl. Raya Kedungjaya No.1, Kedungjaya, Kec. Kedungjaya,
-                  Kabupaten Kudus, Jawa Tengah 59353
+                  Jl Pemuda No 18 RT 8/RW 6 Rawamangun Kec Pulo Gadung Kota
+                  Jakarta Timur Daerah Khusus Ibukota Jakarta 13220
                 </p>
               </AnimatedContent>
             </div>
@@ -183,7 +180,7 @@ export default function TimelineCindra() {
               <AnimatedContent duration={2} direction="vertical" distance={100}>
                 <div className="mt-5">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8341861!3d-6.1944901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sGelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid&disableDefaultUI=true&gestureHandling=none&scrollwheel=false&zoomControl=false&mapTypeControl=false&scaleControl=false&streetViewControl=false&rotateControl=false&fullscreenControl=false"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4642599999997!2d106.8843000!3d-6.1932166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4eaf1689905%3A0xc36a61fd0a89c1d!2sGedung%20Gelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid&disableDefaultUI=true&gestureHandling=none&scrollwheel=false&zoomControl=false&mapTypeControl=false&scaleControl=false&streetViewControl=false&rotateControl=false&fullscreenControl=false"
                     width="100%"
                     height="250"
                     style={{ border: 1, pointerEvents: "none" }}

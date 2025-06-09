@@ -1,6 +1,7 @@
 import AnimatedContent from "@/components/animation/animated-content";
 import Image from "next/image";
 import React from "react";
+import FormSrvp from "./form-srvp";
 
 export default function GiftCindra() {
   const [isCopied, setIsCopied] = React.useState(false);
@@ -72,128 +73,7 @@ export default function GiftCindra() {
             </AnimatedContent>
           </div>
 
-          <div className="mt-14">
-            <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-              <h1 className="font-britany text-[30px] text-center">
-                Harapan Penikahan
-              </h1>
-            </AnimatedContent>
-
-            <form className="mt-10 space-y-5">
-              <AnimatedContent
-                duration={1.5}
-                direction="vertical"
-                distance={100}
-              >
-                <input
-                  type="text"
-                  id="nama"
-                  placeholder="Nama"
-                  className="bg-white/60 rounded-lg px-3 py-3 w-full font-wallyoz text-[15px]"
-                />
-              </AnimatedContent>
-
-              <AnimatedContent duration={2} direction="vertical" distance={100}>
-                <textarea
-                  placeholder="Sampaikan doa mu"
-                  rows={4}
-                  className="bg-white/60 rounded-lg px-3 py-3 w-full font-wallyoz text-[15px]"
-                />
-              </AnimatedContent>
-
-              <AnimatedContent
-                duration={2.5}
-                direction="vertical"
-                distance={100}
-              >
-                <button className="font-wallyoz text-[15px] font-medium border border-black px-6 py-1 rounded-xl">
-                  Send
-                </button>
-              </AnimatedContent>
-            </form>
-
-            <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-              <div className="mt-6 max-h-80 overflow-y-auto space-y-4">
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-
-                <div className="bg-white/60 rounded-md p-5 space-y-2 font-newsreader">
-                  <h1 className="text-[20px]  font-semibold">Katsudoto</h1>
-
-                  <p className="text-[15px]">16 May 2025, 18:00</p>
-
-                  <p className="text-[15px]">
-                    May your marriage be filled with all the right ingredients:
-                    a heap of love, a dash of humor, a touch or romance and a
-                    spoonful of understanding. May your joy last forever.
-                    Congratulation!🕊️
-                  </p>
-                </div>
-              </div>
-            </AnimatedContent>
-          </div>
+          <FormSrvp />
 
           <div className="text-center mt-24 space-y-3">
             <p className="font-newsreader text-[15px] font-bold">

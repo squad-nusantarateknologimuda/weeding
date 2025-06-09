@@ -11,7 +11,7 @@ export default function CountdownCindra() {
   });
 
   useEffect(() => {
-    const targetDate = new Date("2025-06-20T00:00:00").getTime();
+    const targetDate = new Date("2025-06-21T00:00:00").getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
@@ -45,7 +45,7 @@ export default function CountdownCindra() {
     const title = "Pernikahan Dian & Cindra";
     const details = "Resepsi Pernikahan Dian Septiorini & Cindra Mustika";
     const location =
-      "Gelanggang Remaja Pulogadung, Jl. Raya Kedungjaya No.1, Kedungjaya, Kec. Kedungjaya, Kabupaten Kudus, Jawa Tengah 59353";
+      "Gedung Gelanggang Remaja Pulogadung, Jl Pemuda No 18 RT 8/RW 6 Rawamangun Kec Pulo Gadung Kota Jakarta Timur Daerah Khusus Ibukota Jakarta 13220";
 
     const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
       title
@@ -70,7 +70,7 @@ export default function CountdownCindra() {
               <div className="font-royalexquisite">
                 <div>
                   <h1
-                    className="text-[30px] font-bold text-white tracking-widest"
+                    className="text-[35px] font-bold text-white tracking-widest"
                     style={{
                       textShadow:
                         "2px 2px 4px rgba(0,0,0,0.8), 4px 4px 8px rgba(0,0,0,0.6)",
@@ -93,7 +93,7 @@ export default function CountdownCindra() {
               <div className="font-royalexquisite">
                 <div>
                   <h1
-                    className="text-[30px] font-bold text-white tracking-widest"
+                    className="text-[35px] font-bold text-white tracking-widest"
                     style={{
                       textShadow:
                         "2px 2px 4px rgba(0,0,0,0.8), 4px 4px 8px rgba(0,0,0,0.6)",
@@ -116,7 +116,7 @@ export default function CountdownCindra() {
               <div className="font-royalexquisite">
                 <div>
                   <h1
-                    className="text-[30px] font-bold text-white tracking-widest"
+                    className="text-[35px] font-bold text-white tracking-widest"
                     style={{
                       textShadow:
                         "2px 2px 4px rgba(0,0,0,0.8), 4px 4px 8px rgba(0,0,0,0.6)",
@@ -139,7 +139,7 @@ export default function CountdownCindra() {
               <div className="font-royalexquisite">
                 <div>
                   <h1
-                    className="text-[30px] font-bold text-white tracking-widest"
+                    className="text-[35px] font-bold text-white tracking-widest"
                     style={{
                       textShadow:
                         "2px 2px 4px rgba(0,0,0,0.8), 4px 4px 8px rgba(0,0,0,0.6)",
