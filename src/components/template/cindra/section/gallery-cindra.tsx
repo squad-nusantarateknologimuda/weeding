@@ -193,7 +193,7 @@ export default function GalleryCindra() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center"
             onClick={handleBackdropClick}
             role="dialog"
             aria-modal="true"
@@ -206,13 +206,13 @@ export default function GalleryCindra() {
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <div className="relative max-w-4xl max-h-full">
+              <div className="relative w-full h-full">
                 <Image
                   src={images[selectedImage].src}
                   width={800}
                   height={800}
                   alt={images[selectedImage].alt}
-                  className="max-w-full max-h-full object-contain rounded-lg"
+                  className="w-full h-full object-contain"
                   priority
                 />
 
