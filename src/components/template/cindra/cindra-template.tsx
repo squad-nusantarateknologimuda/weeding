@@ -10,13 +10,19 @@ import CeritaKitaCindra from "./section/cerita-kita-cindra";
 import GiftCindra from "./section/gift-cindtra";
 import AnimatedContent from "@/components/animation/animated-content";
 import TimelineCindra from "./section/timeline-cindra";
-import { useSearchParams } from "next/navigation";
 
 export default function Cindra() {
-  const searchParams = useSearchParams();
-  const to = searchParams.get("to");
+  const [to, setTo] = React.useState<string[]>([]);
 
-  const invitation_name = to?.split("_");
+  React.useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const toParam = urlParams.get("to");
+    if (toParam) {
+      setTo(toParam.split("_"));
+    }
+  }, []);
+
+  const invitation_name = to;
 
   const [openInvitation, setOpenInvitation] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
