@@ -171,7 +171,7 @@ export default function TimelineCindra() {
               >
                 <button
                   onClick={handleLocationClick}
-                  className="bg-[#7E7E7E] flex justify-center w-[50%] mx-auto py-2 rounded-full font-bebas-neue text-[20px] text-white text-center hover:bg-[#6B6B6B] transition-colors duration-300"
+                  className="bg-[#7E7E7E] flex justify-center  mx-auto py-1 px-3 rounded-full font-bebas-neue text-[20px] text-white text-center hover:bg-[#6B6B6B] transition-colors duration-300"
                 >
                   PETUNJUK LOKASI
                 </button>
@@ -180,10 +180,10 @@ export default function TimelineCindra() {
               <AnimatedContent duration={2} direction="vertical" distance={100}>
                 <div className="mt-5">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4642599999997!2d106.8843000!3d-6.1932166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4eaf1689905%3A0xc36a61fd0a89c1d!2sGedung%20Gelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid&disableDefaultUI=true&gestureHandling=none&scrollwheel=false&zoomControl=false&mapTypeControl=false&scaleControl=false&streetViewControl=false&rotateControl=false&fullscreenControl=false"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4642599999997!2d106.8843000!3d-6.1932166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4eaf1689905%3A0xc36a61fd0a89c1d!2sGedung%20Gelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid"
                     width="100%"
                     height="250"
-                    style={{ border: 1, pointerEvents: "none" }}
+                    style={{ border: 1 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="rounded-lg"

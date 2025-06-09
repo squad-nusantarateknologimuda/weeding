@@ -110,7 +110,18 @@ export default function FormSrvp() {
                 {item.nama_tamu}
               </h1>
 
-              <p className="text-[15px]">16 May 2025, 18:00</p>
+              <p className="text-[15px]">
+                {new Date(item.created_at)
+                  .toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                  })
+                  .replace(",", ",")}
+              </p>
 
               <p className="text-[15px]">{item.ucapan}</p>
             </div>

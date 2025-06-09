@@ -20,10 +20,10 @@ export default function GiftCindra() {
           alt="cindra-logo"
           width={500}
           height={500}
-          className="absolute -top-6.5 left-1/2 transform -translate-x-1/2 w-full z-10"
+          className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-full z-10"
         />
 
-        <div className="py-16 px-5 xs:px-10">
+        <div className="py-10 px-5 xs:px-12">
           <div>
             <AnimatedContent duration={2} direction="vertical" distance={100}>
               <h1 className="font-britany text-[30px] text-center">

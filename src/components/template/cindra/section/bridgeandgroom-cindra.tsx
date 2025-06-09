@@ -16,7 +16,7 @@ export default function BridgeAndGroomCindra() {
         />
 
         <div className="relative">
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[375px] w-full bg-cover bg-center bg-no-repeat">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[450px] w-full bg-cover bg-center bg-no-repeat">
             <div className="py-7 px-5 relative">
               <AnimatedContent duration={3} direction="horizontal" reverse>
                 <h1
@@ -67,7 +67,7 @@ export default function BridgeAndGroomCindra() {
             </h1>
           </AnimatedContent>
 
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[375px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[450px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
             <div className="py-7 px-5">
               <AnimatedContent duration={1.5} direction="horizontal" reverse>
                 <h1
