@@ -1,5 +1,5 @@
 import AnimatedContent from "@/components/animation/animated-content";
-import FadeContent from "@/components/animation/fade-content";
+
 import Image from "next/image";
 import React from "react";
 
@@ -38,7 +38,7 @@ export default function BridgeAndGroomCindra() {
                 </div>
               </AnimatedContent>
 
-              <FadeContent duration={4}>
+              <AnimatedContent duration={4} direction="horizontal" reverse>
                 <p
                   className="font-singlet text-[15px] "
                   style={{
@@ -49,7 +49,7 @@ export default function BridgeAndGroomCindra() {
                   Putri ketiga dari <br />
                   Bapak Sudaryatno <br /> & Ibu Hj. Dayat Supriyanti
                 </p>
-              </FadeContent>
+              </AnimatedContent>
 
               {/* <Image
         src={"/assets/images/cindra/icons/poligon-mempelai-1.svg"}
