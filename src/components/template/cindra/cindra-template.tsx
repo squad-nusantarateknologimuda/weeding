@@ -69,7 +69,7 @@ export default function Cindra() {
   }, [openInvitation]);
 
   return (
-    <main className="relative  text-black">
+    <main className="relative">
       {/* Audio element */}
       <audio
         ref={audioRef}
@@ -80,7 +80,7 @@ export default function Cindra() {
 
       {/* Floating music control */}
       {openInvitation && (
-        <div className="fixed bottom-8 right-4 z-50">
+        <div className="fixed bottom-8 right-4 z-[9999]">
           <button
             onClick={toggleMusic}
             className="bg-black/70 text-white p-3 rounded-full shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -128,7 +128,7 @@ export default function Cindra() {
       />
 
       <main
-        className={`max-w-lg mx-auto relative z-50 text-black${
+        className={`max-w-lg mx-auto relative z-50 ${
           !openInvitation ? " overflow-hidden h-screen" : ""
         }`}
       >
