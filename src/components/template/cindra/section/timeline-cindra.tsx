@@ -1,8 +1,19 @@
 import AnimatedContent from "@/components/animation/animated-content";
 import Image from "next/image";
 import React from "react";
+import GalleryCindra from "./gallery-cindra";
 
 export default function TimelineCindra() {
+  const handleLocationClick = () => {
+    const lat = -6.922416;
+    const lng = 110.8440274;
+
+    // Create the Google Maps URL with the venue name and coordinates
+    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=ChIJWbeXCTmV7y4Rd0QIVjNGtGw`;
+
+    window.open(googleMapsUrl, "_blank");
+  };
+
   return (
     <AnimatedContent duration={1.5} direction="vertical" distance={100}>
       <section className="relative">
@@ -170,7 +181,10 @@ export default function TimelineCindra() {
                 direction="vertical"
                 distance={100}
               >
-                <button className="bg-[#7E7E7E] flex justify-center w-[50%] mx-auto py-2 rounded-full font-bebas-neue text-[20px] text-white text-center ">
+                <button
+                  onClick={handleLocationClick}
+                  className="bg-[#7E7E7E] flex justify-center w-[50%] mx-auto py-2 rounded-full font-bebas-neue text-[20px] text-white text-center hover:bg-[#6B6B6B] transition-colors duration-300"
+                >
                   PETUNJUK LOKASI
                 </button>
               </AnimatedContent>
@@ -178,11 +192,10 @@ export default function TimelineCindra() {
               <AnimatedContent duration={2} direction="vertical" distance={100}>
                 <div className="mt-5">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8341861!3d-6.1944901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sGelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8341861!3d-6.1944901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e67356080477!2sGelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid&disableDefaultUI=true&gestureHandling=none&scrollwheel=false&zoomControl=false&mapTypeControl=false&scaleControl=false&streetViewControl=false&rotateControl=false&fullscreenControl=false"
                     width="100%"
                     height="250"
-                    style={{ border: 1 }}
-                    allowFullScreen
+                    style={{ border: 1, pointerEvents: "none" }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="rounded-lg"
@@ -193,94 +206,10 @@ export default function TimelineCindra() {
 
             {/* Gallery */}
 
-            <div className="mt-10">
-              <AnimatedContent
-                duration={1.5}
-                direction="vertical"
-                distance={100}
-              >
-                <h1 className="text-[30px] font-britany text-center">
-                  Gallery Foto
-                </h1>
-              </AnimatedContent>
-
-              <AnimatedContent duration={2} direction="vertical" distance={100}>
-                <p className="mt-5 text-[15px] font-minnion font-medium text-justify">
-                  <span className="font-bold text-[17px] ml-10">H</span>
-                  adirmu adalah jawaban atas doa yang selalu ku langitkan.
-                  Episode Kehidupan yang ku tunggu dan ku serahkan sekenarionya
-                  kepada sang maha membolak balikkan hati manusia. Tuhan
-                  menghadirkan kamu, lebih dari apa yang ku semogakan. Ya Rabbi,
-                  izinkanlah kami menjadi hamba yang dapat mengisi menara-menara
-                  langit-Mu yang engkau janjikan akan terisi dengan mereka yang
-                  mencintai karena-Mu
-                </p>
-              </AnimatedContent>
-
-              {/* Main Scrollable Gallery */}
-              <AnimatedContent
-                duration={2}
-                direction="horizontal"
-                reverse
-                distance={300}
-              >
-                <div className="mt-4 overflow-x-auto scrollbar-hide">
-                  <div className="flex space-x-4 w-max">
-                    {images.map((image, index) => (
-                      <div
-                        key={index}
-                        className={`flex-shrink-0 group cursor-pointer 
-        w-[116] h-[150px]`}
-                      >
-                        <div className="relative w-full h-full overflow-hidden rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105">
-                          <Image
-                            src={image.src}
-                            width={500}
-                            height={500}
-                            alt={image.alt}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </AnimatedContent>
-            </div>
+            <GalleryCindra />
           </div>
         </div>
       </section>
     </AnimatedContent>
   );
 }
-
-const images = [
-  {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
-    alt: "Happy couple moment",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
-    alt: "Professional portrait",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
-    alt: "Family gathering",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
-    alt: "Casual moment",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
-    alt: "Group photo",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
-    alt: "Portrait session",
-  },
-  {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
-    alt: "Special moment",
-  },
-];
