@@ -32,6 +32,10 @@ const images = [
     src: "/assets/images/cindra/contents/gallery/GALERI 7.webp",
     alt: "Special moment",
   },
+  {
+    src: "/assets/images/cindra/contents/gallery/GALERI 8.webp",
+    alt: "Special moment",
+  },
 ];
 
 const SWIPE_THRESHOLD = 50;
@@ -209,8 +213,8 @@ export default function GalleryCindra() {
               <div className="relative max-w-4xl max-h-full">
                 <Image
                   src={images[selectedImage].src}
-                  width={800}
-                  height={1200}
+                  width={600}
+                  height={600}
                   alt={images[selectedImage].alt}
                   className="max-w-full max-h-full object-contain rounded-sm"
                   priority

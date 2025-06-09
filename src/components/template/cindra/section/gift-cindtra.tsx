@@ -72,9 +72,17 @@ export default function GiftCindra({ name }: { name: string[] }) {
               Kami yang berbahagia
             </p>
 
-            <h1 className="font-blacksword text-[30px] text-white drop-shadow-lg">
+            <h1 className="font-blacksword text-[40px] text-white drop-shadow-lg">
               Dian <span className="font-paradise ml-2">&</span> Cindra
             </h1>
+
+            <Image
+              src={"/assets/images/cindra/contents/wedesign.png"}
+              className="mx-auto"
+              alt="logo"
+              width={100}
+              height={100}
+            />
           </div>
         </div>
       </section>
