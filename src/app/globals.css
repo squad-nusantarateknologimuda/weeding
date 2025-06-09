@@ -41,6 +41,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme {
+  --breakpoint-xs: 330px;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
@@ -116,5 +120,63 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Fonts Nikahfix */
+@layer components {
+  .font-nikahfix-2 {
+    font-family: var(--font-nikahfix-2);
+  }
+  .font-nikahfix {
+    font-family: var(--font-nikahfix);
+  }
+  .font-newsreader {
+    font-family: var(--font-newsreader);
+  }
+  .font-blacksword {
+    font-family: var(--font-blacksword);
+  }
+  .font-royalexquisite {
+    font-family: var(--font-royalexquisite);
+  }
+  .font-javanese {
+    font-family: var(--font-javanese);
+  }
+  .font-photograph {
+    font-family: var(--font-photograph);
+  }
+  .font-sans-pro {
+    font-family: var(--font-sans-pro);
+  }
+  .font-times {
+    font-family: var(--font-times);
+  }
+  .font-ghost {
+    font-family: var(--font-ghost);
+  }
+  .font-singlet {
+    font-family: var(--font-singlet);
+  }
+  .font-britany {
+    font-family: var(--font-britany);
+  }
+  .font-wallyoz {
+    font-family: var(--font-wallyoz);
+  }
+  .font-bebas-neue {
+    font-family: var(--font-bebas-neue);
+  }
+  .font-libre {
+    font-family: var(--font-libre);
+  }
+  .font-schib {
+    font-family: var(--font-schib);
+  }
+  .font-minnion {
+    font-family: var(--font-minnion);
+  }
+  .font-abe {
+    font-family: var(--font-abe);
   }
 }

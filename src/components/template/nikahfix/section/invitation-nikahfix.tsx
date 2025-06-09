@@ -1,0 +1,68 @@
+// ** Import React
+import React from "react";
+
+// ** Import Next
+import Image from "next/image";
+
+// ** Constants
+import { BASE_URL_NIKAHFIX } from "@/constans/base";
+import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+export default function InvitationNikahfix() {
+  return (
+    <section className="h-screen flex justify-center gap-16 flex-col items-center">
+      <Image
+        src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
+        alt="logo"
+        width={250}
+        height={250}
+        className="mx-auto"
+      />
+
+      <div className="space-y-8">
+        <div style={{ color: COLORS_NIKAHFIX.white }} className="space-y-4">
+          <h1 className="font-nikahfix text-[16px] font-bold text-center">
+            THE WEEDING OF
+          </h1>
+
+          <h1 className="font-nikahfix-2 text-[40px] font-bold text-center">
+            Riska & Obby
+          </h1>
+        </div>
+
+        <div className="text-center space-y-10">
+          <p
+            className="text-[16px] font-nikahfix"
+            style={{ color: COLORS_NIKAHFIX.white }}
+          >
+            {`Who's`} is watching?
+          </p>
+
+          <div className="space-y-5">
+            <Image
+              src={`${BASE_URL_NIKAHFIX}/contens/invitation.svg`}
+              alt="user"
+              width={112}
+              height={112}
+              className="mx-auto"
+            />
+
+            <h5 className="text-red-600 font-nikahfix font-semibold text-[18px]">
+              Alvitto & Nindya
+            </h5>
+          </div>
+        </div>
+      </div>
+
+      <button
+        className="border px-6 py-2 text-[15px] font-nikahfix font-medium"
+        style={{
+          color: COLORS_NIKAHFIX.gray50,
+          borderColor: COLORS_NIKAHFIX.gray50,
+        }}
+      >
+        OPEN INVITATION
+      </button>
+    </section>
+  );
+}
