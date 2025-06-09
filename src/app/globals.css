@@ -6,15 +6,6 @@ html {
   color-scheme: light only;
 }
 
-body {
-  background-color: white !important;
-}
-
-/* Override semua elemen */
-* {
-  background-color: inherit !important;
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
