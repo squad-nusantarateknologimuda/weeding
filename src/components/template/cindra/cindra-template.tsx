@@ -125,9 +125,7 @@ export default function Cindra() {
           backgroundImage: "url('/assets/images/cindra/contents/hero.png')",
           zIndex: -50,
         }}
-      >
-        <div className="absolute inset-0 bg-black/10"></div>
-      </div>
+      ></div>
 
       <main
         className={`max-w-lg mx-auto relative z-50 ${
