@@ -75,14 +75,14 @@ export default function BridgeAndGroomCindra() {
             </h1>
           </AnimatedContent>
 
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[480px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[450px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
             <div className="py-7 px-5">
               <AnimatedContent duration={1.5} direction="horizontal" reverse>
                 <h1
                   className="font-times text-[15px] font-semibold"
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
                   }}
                 >
                   Mempelai Pria
@@ -94,7 +94,7 @@ export default function BridgeAndGroomCindra() {
                   className="font-ghost text-[50px] font-normal"
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
                   }}
                 >
                   <h1>Cindra</h1>
