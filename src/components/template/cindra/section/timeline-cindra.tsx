@@ -20,12 +20,14 @@ export default function TimelineCindra() {
           width={500}
           height={500}
           className="absolute -top-5 xs:-top-6.5 left-0 w-full z-50"
+          loading="eager"
+          priority
         />
 
-        <div className="py-9 px-5">
+        <div className="pt-9 pb-5 px-5">
           <div className="relative">
             <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-              <p className="font-ghost text-[50px] text-white font-medium absolute -top-9 left-1/2 transform -translate-x-1/2">
+              <p className="font-ghost text-[50px]  font-medium absolute -top-9 left-1/2 transform -translate-x-1/2">
                 Acara
               </p>
             </AnimatedContent>
@@ -46,20 +48,14 @@ export default function TimelineCindra() {
           <div className="grid grid-cols-3 gap-5 mt-6">
             <AnimatedContent duration={1.5} direction="vertical" distance={100}>
               <div className="text-center relative">
-                <div className="flex flex-col justify-between">
+                <div className="flex flex-col justify-between gap-1">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
                     Akad Nikah <br /> Pukul
                   </h1>
 
-                  <p
-                    className="font-bebas-neue text-[20px] font-semibold text-white leading-tight"
-                    style={{
-                      textShadow:
-                        "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
-                    }}
-                  >
-                    08.00-09.00
-                  </p>
+                  <div className="font-bebas-neue text-[20px] font-semibold text-white leading-tight bg-black/30 rounded-3xl w-[70%] mx-auto">
+                    08.00 - 10.00
+                  </div>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-tight tracking-widest">
                     WIB
@@ -95,6 +91,8 @@ export default function TimelineCindra() {
                   width={2}
                   height={73}
                   className="absolute left-0 top-0 h-full w-[2px"
+                  loading="eager"
+                  priority
                 />
                 <Image
                   src={"/assets/images/cindra/icons/line.svg"}
@@ -102,25 +100,21 @@ export default function TimelineCindra() {
                   width={2}
                   height={73}
                   className="absolute right-0 top-0 h-full w-[2px"
+                  loading="eager"
+                  priority
                 />
               </div>
             </AnimatedContent>
 
             <AnimatedContent duration={2.1} direction="vertical" distance={100}>
               <div className="text-center">
-                <div className="flex flex-col justify-between h-full">
+                <div className="flex flex-col justify-between h-full gap-1">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
                     Resepsi <br /> Pukul
                   </h1>
 
-                  <p
-                    className="font-bebas-neue text-[20px] font-semibold text-white leading-tight"
-                    style={{
-                      textShadow:
-                        "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
-                    }}
-                  >
-                    08.00-09.00
+                  <p className="font-bebas-neue text-[20px] font-semibold text-white leading-tight bg-black/30 rounded-3xl w-[70%] mx-auto">
+                    10.00 - 13.00
                   </p>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-none tracking-widest">
@@ -171,7 +165,7 @@ export default function TimelineCindra() {
               >
                 <button
                   onClick={handleLocationClick}
-                  className="bg-[#7E7E7E] flex justify-center w-[50%] mx-auto py-2 rounded-full font-bebas-neue text-[20px] text-white text-center hover:bg-[#6B6B6B] transition-colors duration-300"
+                  className="bg-[#7E7E7E] flex justify-center  mx-auto py-1 px-3 rounded-full font-bebas-neue text-[20px] text-white text-center hover:bg-[#6B6B6B] transition-colors duration-300"
                 >
                   PETUNJUK LOKASI
                 </button>
@@ -180,10 +174,10 @@ export default function TimelineCindra() {
               <AnimatedContent duration={2} direction="vertical" distance={100}>
                 <div className="mt-5">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4642599999997!2d106.8843000!3d-6.1932166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4eaf1689905%3A0xc36a61fd0a89c1d!2sGedung%20Gelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid&disableDefaultUI=true&gestureHandling=none&scrollwheel=false&zoomControl=false&mapTypeControl=false&scaleControl=false&streetViewControl=false&rotateControl=false&fullscreenControl=false"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4642599999997!2d106.8843000!3d-6.1932166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4eaf1689905%3A0xc36a61fd0a89c1d!2sGedung%20Gelanggang%20Remaja%20Pulogadung!5e0!3m2!1sen!2sid!4v1635724000000!5m2!1sen!2sid"
                     width="100%"
                     height="250"
-                    style={{ border: 1, pointerEvents: "none" }}
+                    style={{ border: 1 }}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="rounded-lg"

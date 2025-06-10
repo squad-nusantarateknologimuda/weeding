@@ -69,18 +69,18 @@ export default function Cindra() {
   }, [openInvitation]);
 
   return (
-    <main className="relative ">
+    <main className="relative">
       {/* Audio element */}
       <audio
         ref={audioRef}
-        src="/assets/music/cindra/sheila.mp3"
+        src="/assets/music/cindra/DC.mp3"
         loop
         preload="auto"
       />
 
       {/* Floating music control */}
       {openInvitation && (
-        <div className="fixed bottom-8 right-4 z-50">
+        <div className="fixed bottom-8 right-4 z-[9999]">
           <button
             onClick={toggleMusic}
             className="bg-black/70 text-white p-3 rounded-full shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -123,13 +123,13 @@ export default function Cindra() {
         className="max-w-lg mx-auto z-50 fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: "url('/assets/images/cindra/contents/hero.png')",
-          zIndex: -1,
+          zIndex: -50,
         }}
-      />
+      ></div>
 
       <main
-        className={`max-w-lg mx-auto relative ${
-          !openInvitation ? "overflow-hidden h-screen" : ""
+        className={`max-w-lg mx-auto relative z-50 ${
+          !openInvitation ? " overflow-hidden h-screen" : ""
         }`}
       >
         {/* Hero */}
@@ -149,6 +149,7 @@ export default function Cindra() {
                   width={500}
                   height={500}
                   className="rounded-none w-full"
+                  priority
                 />
               </div>
             </AnimatedContent>
@@ -167,7 +168,7 @@ export default function Cindra() {
 
             {/* Gift */}
 
-            <GiftCindra />
+            <GiftCindra name={invitation_name || []} />
           </main>
         )}
       </main>

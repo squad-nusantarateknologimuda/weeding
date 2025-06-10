@@ -2,13 +2,15 @@ import AnimatedContent from "@/components/animation/animated-content";
 import React from "react";
 import { Cindra } from "@/types/cindra";
 import toast from "react-hot-toast";
-export default function FormSrvp() {
+
+export default function FormSrvp({ name }: { name: string[] }) {
   const [data, setData] = React.useState<Cindra[]>([]);
   const [formData, setFormData] = React.useState({
-    nama_tamu: "",
+    nama_tamu: name?.join(" ") || "",
     ucapan: "",
   });
   const [loading, setLoading] = React.useState(false);
+  const [submitCount, setSubmitCount] = React.useState(0);
 
   React.useEffect(() => {
     const fetchData = async () => {
@@ -17,10 +19,22 @@ export default function FormSrvp() {
       setData(data.data as Cindra[]);
     };
     fetchData();
+
+    // Get submit count from localStorage
+    const count = parseInt(localStorage.getItem("cindra_submit_count") || "0");
+    setSubmitCount(count);
   }, []);
 
   const handleSend = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (submitCount >= 2) {
+      toast.error(
+        "Anda sudah mencapai batas maksimal 2 kali pengiriman ucapan"
+      );
+      return;
+    }
+
     setLoading(true);
     try {
       const response = await fetch("/api/cindra", {
@@ -39,12 +53,17 @@ export default function FormSrvp() {
         setData((prevData) => [newItem, ...prevData]);
       }
 
+      // Update submit count and save to localStorage
+      const newSubmitCount = submitCount + 1;
+      setSubmitCount(newSubmitCount);
+      localStorage.setItem("cindra_submit_count", newSubmitCount.toString());
+
       setFormData({
-        nama_tamu: "",
+        nama_tamu: name?.join(" ") || "",
         ucapan: "",
       });
 
-      toast.success("Berhasil mengirim ucapan");
+      toast.success(`Berhasil mengirim ucapan (${newSubmitCount}/2)`);
     } catch (error) {
       console.log(error);
       toast.error("Gagal mengirim ucapan");
@@ -62,7 +81,7 @@ export default function FormSrvp() {
       </AnimatedContent>
 
       <form onSubmit={handleSend} className="mt-10 space-y-5">
-        <AnimatedContent duration={1.5} direction="vertical" distance={100}>
+        <AnimatedContent duration={2} direction="vertical" distance={100}>
           <input
             onChange={(e) =>
               setFormData({ ...formData, nama_tamu: e.target.value })
@@ -70,7 +89,6 @@ export default function FormSrvp() {
             value={formData.nama_tamu}
             type="text"
             required
-            id="nama"
             placeholder="Nama"
             className="bg-white/60 rounded-lg px-3 py-3 w-full font-wallyoz text-[15px]"
           />
@@ -110,7 +128,18 @@ export default function FormSrvp() {
                 {item.nama_tamu}
               </h1>
 
-              <p className="text-[15px]">16 May 2025, 18:00</p>
+              <p className="text-[15px]">
+                {new Date(item.created_at)
+                  .toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                  })
+                  .replace(",", ",")}
+              </p>
 
               <p className="text-[15px]">{item.ucapan}</p>
             </div>

@@ -17,10 +17,12 @@ export default function InvitationCindra({
 
       <div className="pt-3 pb-3 space-y-5 -ml-3">
         <Image
-          src={"/assets/images/cindra/icons/cincin.svg"}
+          src={"/assets/images/cindra/icons/cincin.png"}
           alt="cincin"
-          width={29}
-          height={29}
+          width={40}
+          height={40}
+          loading="eager"
+          priority
         />
 
         <div>
@@ -32,7 +34,7 @@ export default function InvitationCindra({
 
           <AnimatedContent distance={500} direction="horizontal" duration={2}>
             <h1 className="font-blacksword text-[26px] xs:text-[30px] font-medium">
-              Dian & Cindra
+              Dian <span className="font-paradise ml-2"> &</span> Cindra
             </h1>
           </AnimatedContent>
         </div>
@@ -47,7 +49,7 @@ export default function InvitationCindra({
           distance={100}
           initialOpacity={0}
         >
-          <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
+          <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] rounded-tl-xl rounded-br-xl sm:text-[15px] font-royalexquisite drop-shadow-lg">
             <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px] text-center">
               <h1 className="drop-shadow-md leading-tight text-center">
                 Kepada YTH <br />
@@ -72,6 +74,8 @@ export default function InvitationCindra({
               width={16}
               height={26}
               className="absolute -right-[2px] sm:-right-[2.5px] -top-[1px] drop-shadow-sm"
+              loading="eager"
+              priority
             />
 
             <Image
@@ -80,6 +84,8 @@ export default function InvitationCindra({
               width={16}
               height={26}
               className="absolute -left-[3px] sm:-left-[3.5px] -bottom-[3px] sm:-bottom-[4px] drop-shadow-sm"
+              loading="eager"
+              priority
             />
           </div>
         </AnimatedContent>
