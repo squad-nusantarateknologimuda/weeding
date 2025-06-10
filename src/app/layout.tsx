@@ -25,7 +25,6 @@ import {
   FONT_ABE,
   FONT_PARADISE,
 } from "@/constans/fonts";
-import LoadingWrapper from "@/components/loading-wrapper";
 
 export const metadata: Metadata = {
   title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
