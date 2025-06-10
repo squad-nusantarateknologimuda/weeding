@@ -112,7 +112,7 @@ export default function BridgeAndGroomCindra() {
                       "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
                   }}
                 >
-                  Putra ketiga dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enok
+                  Putra Kedua dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enok
                   Yulianti
                 </p>
               </AnimatedContent>

@@ -25,10 +25,10 @@ export default function GiftCindra({ name }: { name: string[] }) {
 
             <AnimatedContent duration={2.5} direction="vertical" distance={100}>
               <p className="text-[15px] font-minnion mt-5 font-medium text-center">
-                Doa restu dan kehadiran anda di acara pernikahan kami sudah
-                cukup bagi kami. Namun jika anda ingin memberikan kado kami
-                menyediakan Amplop Digital agar lebih memudahkan anda. Terima
-                kasih.
+                Doa Restu Anda merupakan karunia yang sangat berarti bagi kami.
+                Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat
+                memberi kado secara cashless dengan mengirim amplop digital
+                secara transfer pada akun di bawah ini :
               </p>
             </AnimatedContent>
 
