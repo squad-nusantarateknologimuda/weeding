@@ -48,20 +48,14 @@ export default function TimelineCindra() {
           <div className="grid grid-cols-3 gap-5 mt-6">
             <AnimatedContent duration={1.5} direction="vertical" distance={100}>
               <div className="text-center relative">
-                <div className="flex flex-col justify-between">
+                <div className="flex flex-col justify-between gap-1">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
                     Akad Nikah <br /> Pukul
                   </h1>
 
-                  <p
-                    className="font-bebas-neue text-[20px] font-semibold text-white leading-tight"
-                    style={{
-                      textShadow:
-                        "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
-                    }}
-                  >
-                    08.00-10.00
-                  </p>
+                  <div className="font-bebas-neue text-[20px] font-semibold text-white leading-tight bg-black/30 rounded-3xl w-[70%] mx-auto">
+                    08.00 - 10.00
+                  </div>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-tight tracking-widest">
                     WIB
@@ -114,19 +108,13 @@ export default function TimelineCindra() {
 
             <AnimatedContent duration={2.1} direction="vertical" distance={100}>
               <div className="text-center">
-                <div className="flex flex-col justify-between h-full">
+                <div className="flex flex-col justify-between h-full gap-1">
                   <h1 className="font-wallyoz text-[20px] font-semibold leading-tight">
                     Resepsi <br /> Pukul
                   </h1>
 
-                  <p
-                    className="font-bebas-neue text-[20px] font-semibold text-white leading-tight"
-                    style={{
-                      textShadow:
-                        "1px 1px 2px rgba(0,0,0,0.3), 2px 2px 3px rgba(0,0,0,0.2)",
-                    }}
-                  >
-                    10.00-13.00
+                  <p className="font-bebas-neue text-[20px] font-semibold text-white leading-tight bg-black/30 rounded-3xl w-[70%] mx-auto">
+                    10.00 - 13.00
                   </p>
 
                   <h1 className="font-bebas-neue text-[20px] font-semibold leading-none tracking-widest">
