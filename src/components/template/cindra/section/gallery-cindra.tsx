@@ -5,31 +5,35 @@ import { createPortal } from "react-dom";
 
 const images = [
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
     alt: "Happy couple moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
     alt: "Professional portrait",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
     alt: "Casual moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
     alt: "Casual moment",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-2.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
     alt: "Group photo",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-3.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
     alt: "Portrait session",
   },
   {
-    src: "/assets/images/cindra/contents/gallery-1.svg",
+    src: "/assets/images/cindra/contents/gallery/GALERI 7.webp",
+    alt: "Special moment",
+  },
+  {
+    src: "/assets/images/cindra/contents/gallery/GALERI 8.webp",
     alt: "Special moment",
   },
 ];
@@ -40,24 +44,38 @@ export default function GalleryCindra() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [imageLoading, setImageLoading] = useState<boolean>(false);
+  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const modalRef = useRef<HTMLDivElement>(null);
 
   const nextImage = useCallback(() => {
     if (selectedImage !== null) {
-      setSelectedImage((selectedImage + 1) % images.length);
+      const nextIndex = (selectedImage + 1) % images.length;
+      const nextImageSrc = images[nextIndex].src;
+
+      if (!loadedImages.has(nextImageSrc)) {
+        setImageLoading(true);
+      }
+      setSelectedImage(nextIndex);
     }
-  }, [selectedImage]);
+  }, [selectedImage, loadedImages]);
 
   const prevImage = useCallback(() => {
     if (selectedImage !== null) {
-      setSelectedImage(
-        selectedImage === 0 ? images.length - 1 : selectedImage - 1
-      );
+      const prevIndex =
+        selectedImage === 0 ? images.length - 1 : selectedImage - 1;
+      const prevImageSrc = images[prevIndex].src;
+
+      if (!loadedImages.has(prevImageSrc)) {
+        setImageLoading(true);
+      }
+      setSelectedImage(prevIndex);
     }
-  }, [selectedImage]);
+  }, [selectedImage, loadedImages]);
 
   const closeModal = useCallback(() => {
     setSelectedImage(null);
+    setImageLoading(false);
   }, []);
 
   const onTouchStart = useCallback((e: React.TouchEvent) => {
@@ -121,9 +139,25 @@ export default function GalleryCindra() {
     [closeModal]
   );
 
-  const handleImageClick = useCallback((index: number) => {
-    setSelectedImage(index);
-  }, []);
+  const handleImageClick = useCallback(
+    (index: number) => {
+      const imageSrc = images[index].src;
+
+      if (!loadedImages.has(imageSrc)) {
+        setImageLoading(true);
+      }
+      setSelectedImage(index);
+    },
+    [loadedImages]
+  );
+
+  const handleImageLoad = useCallback(() => {
+    if (selectedImage !== null) {
+      const currentImageSrc = images[selectedImage].src;
+      setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
+    }
+    setImageLoading(false);
+  }, [selectedImage]);
 
   return (
     <div className="mt-10">
@@ -151,23 +185,26 @@ export default function GalleryCindra() {
               {images.map((image, index) => (
                 <div
                   key={`${image.src}-${index}`}
-                  className="flex-shrink-0 relative group cursor-pointer overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500"
+                  className="flex-shrink-0 relative group cursor-pointer overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
                   onClick={() => handleImageClick(index)}
                 >
                   <div className="w-[145px] h-[185px]">
                     <Image
                       src={image.src}
-                      width={400}
-                      height={300}
+                      width={145}
+                      height={185}
                       alt={image.alt}
-                      className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
                       priority={index < 3}
+                      loading={index < 3 ? "eager" : "lazy"}
+                      sizes="145px"
+                      quality={75}
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center backdrop-blur-sm">
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200" />
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                      <div className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center backdrop-blur-sm">
                         <svg
-                          className="w-5 h-5 text-gray-800"
+                          className="w-4 h-4 text-gray-800"
                           fill="currentColor"
                           viewBox="0 0 20 20"
                           aria-hidden="true"
@@ -206,24 +243,38 @@ export default function GalleryCindra() {
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <div className="relative max-w-4xl max-h-full">
+              <div
+                className="relative max-w-3xl max-h-[100vh] w-full h-full flex items-center justify-center"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Loading spinner */}
+                {imageLoading && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 z-10">
+                    <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                )}
+
                 <Image
                   src={images[selectedImage].src}
                   width={800}
-                  height={800}
+                  height={600}
                   alt={images[selectedImage].alt}
-                  className="max-w-full max-h-full object-contain rounded-lg"
+                  className="max-w-full max-h-full object-contain rounded-sm"
                   priority
+                  loading="eager"
+                  onLoad={handleImageLoad}
+                  sizes="(max-width: 768px) 90vw, 800px"
+                  quality={85}
                 />
 
                 {/* Close Button */}
                 <button
                   onClick={closeModal}
-                  className="absolute top-4 right-4 w-10 h-10 bg-white hover:bg-white/30 rounded-full flex items-center justify-center text-black text-[12px] transition-colors duration-200"
+                  className="absolute top-4 right-2 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white transition-colors duration-200 backdrop-blur-sm"
                   aria-label="Close gallery modal"
                 >
                   <svg
-                    className="w-6 h-6"
+                    className="w-5 h-5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -238,9 +289,52 @@ export default function GalleryCindra() {
                   </svg>
                 </button>
 
+                {/* Navigation arrows for desktop */}
+                <button
+                  onClick={prevImage}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full  items-center justify-center text-white transition-colors duration-200 backdrop-blur-sm hidden sm:flex"
+                  aria-label="Previous image"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+
+                <button
+                  onClick={nextImage}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full  items-center justify-center text-white transition-colors duration-200 backdrop-blur-sm hidden sm:flex"
+                  aria-label="Next image"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+
                 {/* Image Counter */}
                 <div
-                  className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-white text-sm"
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1 text-white text-sm"
                   id="modal-title"
                 >
                   {selectedImage + 1} / {images.length}

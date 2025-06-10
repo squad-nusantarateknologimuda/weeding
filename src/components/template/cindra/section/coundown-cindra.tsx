@@ -1,4 +1,5 @@
 import AnimatedContent from "@/components/animation/animated-content";
+import Image from "next/image";
 
 import React, { useState, useEffect } from "react";
 
@@ -228,9 +229,15 @@ export default function CountdownCindra() {
                 distance={100}
                 initialOpacity={0}
               >
-                <p className="font-blacksword font-semibold text-center  text-[30px]">
-                  ﷽
-                </p>
+                <Image
+                  src={"/assets/images/cindra/contents/bismillah.svg"}
+                  alt="quran"
+                  width={250}
+                  height={250}
+                  priority
+                  className="mx-auto"
+                  loading="eager"
+                />
               </AnimatedContent>
 
               <AnimatedContent

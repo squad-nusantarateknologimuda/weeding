@@ -225,3 +225,15 @@ export const FONT_ABE = localFont({
   variable: "--font-abe",
   display: "swap",
 });
+
+export const FONT_PARADISE = localFont({
+  src: [
+    {
+      path: "../../public/assets/fonts/cindra/paradise.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-paradise",
+  display: "swap",
+});

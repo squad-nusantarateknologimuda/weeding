@@ -13,17 +13,19 @@ export default function BridgeAndGroomCindra() {
           width={500}
           height={500}
           className="absolute -top-6 xs:-top-8 left-0 w-full z-50"
+          loading="eager"
+          priority
         />
 
         <div className="relative">
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[375px] w-full bg-cover bg-center bg-no-repeat">
-            <div className="py-7 px-5 relative">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[450px] w-full bg-cover bg-center bg-no-repeat">
+            <div className="pt-6 px-5 relative">
               <AnimatedContent duration={3} direction="horizontal" reverse>
                 <h1
-                  className="font-times text-[15px] font-semibold"
+                  className="font-times text-[15px] font-black"
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
                   }}
                 >
                   Mempelai Wanita
@@ -31,10 +33,16 @@ export default function BridgeAndGroomCindra() {
               </AnimatedContent>
 
               <AnimatedContent duration={3.5} direction="horizontal" reverse>
-                <div className="font-ghost font-medium text-[50px]">
-                  <h1>Dian</h1>
+                <div
+                  className="font-ghost font-medium text-[50px]"
+                  style={{
+                    textShadow:
+                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
+                  }}
+                >
+                  <h1>Dian </h1>
 
-                  <h1 className="-mt-12 ml-4">Septiorin</h1>
+                  <h1 className="-mt-12 ml-4 text-[40px]">Septiorini</h1>
                 </div>
               </AnimatedContent>
 
@@ -43,11 +51,12 @@ export default function BridgeAndGroomCindra() {
                   className="font-singlet text-[15px] "
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
                   }}
                 >
                   Putri ketiga dari <br />
-                  Bapak Sudaryatno <br /> & Ibu Hj. Dayat Supriyanti
+                  Bapak Sudaryatno <br /> & Ibu Hj. Dayat <br />
+                  Supriyanti
                 </p>
               </AnimatedContent>
 
@@ -67,14 +76,14 @@ export default function BridgeAndGroomCindra() {
             </h1>
           </AnimatedContent>
 
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[375px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[450px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
             <div className="py-7 px-5">
               <AnimatedContent duration={1.5} direction="horizontal" reverse>
                 <h1
                   className="font-times text-[15px] font-semibold"
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
                   }}
                 >
                   Mempelai Pria
@@ -82,10 +91,16 @@ export default function BridgeAndGroomCindra() {
               </AnimatedContent>
 
               <AnimatedContent duration={2} direction="horizontal" reverse>
-                <div className="font-ghost text-[50px] font-medium">
+                <div
+                  className="font-ghost text-[50px] font-normal"
+                  style={{
+                    textShadow:
+                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
+                  }}
+                >
                   <h1>Cindra</h1>
 
-                  <h1 className="-mt-12 ml-4">Mustika</h1>
+                  <h1 className="-mt-12 ml-4 text-[40px]">Mustika</h1>
                 </div>
               </AnimatedContent>
 
@@ -97,7 +112,7 @@ export default function BridgeAndGroomCindra() {
                       "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
                   }}
                 >
-                  Putri ketiga dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enik
+                  Putra ketiga dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enok
                   Yulianti
                 </p>
               </AnimatedContent>
