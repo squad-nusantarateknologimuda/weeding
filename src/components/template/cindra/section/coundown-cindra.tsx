@@ -41,8 +41,8 @@ export default function CountdownCindra() {
   }, []);
 
   const handleAddToCalendar = () => {
-    const startDate = "20250621T080000Z"; // 21 Juni 2025, 08:00 WIB (01:00 UTC)
-    const endDate = "20250621T090000Z"; // 21 Juni 2025, 09:00 WIB (02:00 UTC)
+    const startDate = "20250621T040000Z"; // 21 Juni 2025, 11:00 WIB (04:00 UTC)
+    const endDate = "20250621T060000Z"; // 21 Juni 2025, 13:00 WIB (06:00 UTC)
     const title = "Pernikahan Dian & Cindra";
     const details = "Resepsi Pernikahan Dian Septiorini & Cindra Mustika";
     const location =
