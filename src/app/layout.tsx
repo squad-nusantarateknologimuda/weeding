@@ -91,7 +91,7 @@ export default function RootLayout({
         className={`antialiased text-black ${FONT_NIKAHFIX.variable} ${FONT_NIKAHFIX_2.variable} ${FONT_NEWSREADER.variable} ${FONT_BLACKSWORD.variable} ${FONT_ROYALEXQUISITE.variable} ${FONT_JAVANESE.variable} ${FONT_PHOTOGRAPH.variable} ${FONT_SANSPRO.variable} ${FONT_GHOST.variable} ${FONT_SINGLET.variable} ${FONT_TIMES.variable} ${FONT_BRITANY.variable} ${FONT_WALLYOZ.variable} ${FONT_BEBAS_NEUE.variable} ${FONT_LIBRE.variable} ${FONT_SCHIB.variable} ${FONT_MINNION.variable} 
          ${FONT_ABE.variable} ${FONT_PARADISE.variable}`}
       >
-        <LoadingWrapper>{children}</LoadingWrapper>
+        {children}
 
         <Toaster />
       </body>
