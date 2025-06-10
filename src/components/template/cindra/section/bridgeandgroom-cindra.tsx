@@ -18,14 +18,14 @@ export default function BridgeAndGroomCindra() {
         />
 
         <div className="relative">
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[450px] w-full bg-cover bg-center bg-no-repeat">
-            <div className="py-7 px-5 relative">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[480px] w-full bg-cover bg-center bg-no-repeat">
+            <div className="pt-7 px-5 relative">
               <AnimatedContent duration={3} direction="horizontal" reverse>
                 <h1
-                  className="font-times text-[15px] font-semibold"
+                  className="font-times text-[15px] font-black"
                   style={{
                     textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
                   }}
                 >
                   Mempelai Wanita
@@ -33,7 +33,13 @@ export default function BridgeAndGroomCindra() {
               </AnimatedContent>
 
               <AnimatedContent duration={3.5} direction="horizontal" reverse>
-                <div className="font-ghost font-medium text-[50px]">
+                <div
+                  className="font-ghost font-medium text-[50px]"
+                  style={{
+                    textShadow:
+                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
+                  }}
+                >
                   <h1>Dian </h1>
 
                   <h1 className="-mt-12 ml-4">Septiorini</h1>
@@ -69,7 +75,7 @@ export default function BridgeAndGroomCindra() {
             </h1>
           </AnimatedContent>
 
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[450px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
+          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[480px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
             <div className="py-7 px-5">
               <AnimatedContent duration={1.5} direction="horizontal" reverse>
                 <h1
@@ -84,7 +90,13 @@ export default function BridgeAndGroomCindra() {
               </AnimatedContent>
 
               <AnimatedContent duration={2} direction="horizontal" reverse>
-                <div className="font-ghost text-[50px] font-medium">
+                <div
+                  className="font-ghost text-[50px] font-normal"
+                  style={{
+                    textShadow:
+                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
+                  }}
+                >
                   <h1>Cindra</h1>
 
                   <h1 className="-mt-12 ml-4">Mustika</h1>

@@ -49,7 +49,7 @@ export default function InvitationCindra({
           distance={100}
           initialOpacity={0}
         >
-          <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] sm:text-[15px] font-royalexquisite drop-shadow-lg">
+          <div className="relative text-center bg-black/30 py-4 px-8 sm:px-10 shadow-lg text-white font-semibold text-[14px] rounded-tl-xl rounded-br-xl sm:text-[15px] font-royalexquisite drop-shadow-lg">
             <div className="space-y-3 sm:space-y-4 text-[15px] xs:text-[17px] text-center">
               <h1 className="drop-shadow-md leading-tight text-center">
                 Kepada YTH <br />
