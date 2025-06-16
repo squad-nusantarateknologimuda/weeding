@@ -130,16 +130,16 @@ export default function RSVPNikahfix() {
                 AG
               </div>
 
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
+              <div className="space-y-2">
+                <div className="flex items-start gap-2">
                   <h1
-                    className="font-nikahfix text-[16px] font-bold"
+                    className="font-nikahfix text-[16px] font-bold line-clamp-2"
                     style={{ color: COLORS_NIKAHFIX.black }}
                   >
                     Alvitto Aprlian Gumay
                   </h1>
 
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
+                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
                     Hadir
                   </div>
                 </div>
@@ -155,7 +155,7 @@ export default function RSVPNikahfix() {
                   </p>
 
                   <p
-                    className="text-[14px]"
+                    className="text-[12px]"
                     style={{ color: COLORS_NIKAHFIX.gray }}
                   >
                     18 May 2025 at 13.43
@@ -174,16 +174,16 @@ export default function RSVPNikahfix() {
                 AG
               </div>
 
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
                   <h1
-                    className="font-nikahfix text-[16px] font-bold"
+                    className="font-nikahfix text-[16px] font-bold line-clamp-2"
                     style={{ color: COLORS_NIKAHFIX.black }}
                   >
-                    Alvitto Aprlian Gumay
+                    Nindya
                   </h1>
 
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
+                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
                     Hadir
                   </div>
                 </div>
@@ -199,183 +199,7 @@ export default function RSVPNikahfix() {
                   </p>
 
                   <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-          >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Alvitto Aprlian Gumay
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
-                    Hadir
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
-
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-          >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Alvitto Aprlian Gumay
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
-                    Hadir
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
-
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-          >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Alvitto Aprlian Gumay
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
-                    Hadir
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
-
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-          >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-0">
-                <div className="flex items-center gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Alvitto Aprlian Gumay
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center">
-                    Hadir
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
-
-                  <p
-                    className="text-[14px]"
+                    className="text-[12px]"
                     style={{ color: COLORS_NIKAHFIX.gray }}
                   >
                     18 May 2025 at 13.43
