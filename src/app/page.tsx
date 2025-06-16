@@ -6,62 +6,69 @@ import { Metadata } from "next";
 
 // ** Import Components
 import BaseTempalte from "@/components/template/base";
+import { DB } from "@/data/db";
 
 // ** Import Constants
-import { userDummay } from "@/constans/data-dummy";
 
-export const metadata: Metadata = {
-  title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-  description:
-    "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-  keywords:
-    "undangan pernikahan, wedding invitation, Cindra Mustika, Dian Septiorini, pernikahan 2025, jakarta timur",
-  authors: [{ name: "Cindra & Dian" }],
-  openGraph: {
-    title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-    description:
-      "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-    type: "website",
-    locale: "id_ID",
-    siteName: "Undangan Pernikahan Cindra & Dian",
-    url: "https://wedesignku.com/",
-    images: [
-      {
-        url: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
-        width: 1200,
-        height: 630,
-        alt: "Undangan Pernikahan Cindra & Dian",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-    description:
-      "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-    images: [
-      {
-        url: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
-        width: 1200,
-        height: 630,
-        alt: "Undangan Pernikahan Cindra & Dian",
-      },
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "wedesignku.com",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const findUser = DB.find((user) => user.name === "riska-dan-boby");
+
+  if (!findUser || !findUser.metadata) {
+    return {
+      title: "Undangan Pernikahan",
+      description: "Undangan Pernikahan Digital",
+      metadataBase: new URL("https://wedesignku.com"),
+    };
+  }
+
+  return {
+    title: findUser.metadata.title,
+    description: findUser.metadata.description,
+    metadataBase: new URL("https://wedesignku.com"),
+    openGraph: {
+      title: findUser.metadata.title,
+      description: findUser.metadata.description,
+      type: "website",
+      locale: "id_ID",
+      siteName: "wedesignku",
+      url: "https://wedesignku.com/",
+      images: [
+        {
+          url: findUser.metadata.image,
+          width: 1200,
+          height: 630,
+          alt: findUser.metadata.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: findUser.metadata.title,
+      description: findUser.metadata.description,
+      images: [
+        {
+          url: findUser.metadata.image,
+          width: 1200,
+          height: 630,
+          alt: findUser.metadata.title,
+        },
+      ],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    alternates: {
+      canonical: "wedesignku.com",
+    },
+  };
+}
 
 export default async function Home() {
-  const findUser = userDummay.find((user) => user.id === 3);
+  const findUser = DB.find((user) => user.name === "riska-dan-boby");
   return (
     <div>
-      <BaseTempalte data={findUser} />
+      <BaseTempalte data={findUser as { template: string }} />
     </div>
   );
 }

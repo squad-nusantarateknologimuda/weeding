@@ -10,16 +10,20 @@ import Link from "next/link";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+import { INikahfixSection3 } from "@/types/nikahfix";
 
-export default function TimelineNikahfix() {
+export default function TimelineNikahfix({
+  data,
+}: {
+  data: INikahfixSection3;
+}) {
   const [days, setDays] = useState(0);
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 100); // 100 days from now
+    const targetDate = new Date(data.countDown);
 
     const interval = setInterval(() => {
       const now = new Date();
@@ -39,7 +43,39 @@ export default function TimelineNikahfix() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [data.countDown]);
+
+  const addToGoogleCalendar = () => {
+    const eventTitle = "Pernikahan Akad & Resepsi";
+    const eventDescription = `
+      Akad Nikah:
+      Tanggal: ${data.akad.tanggal}
+      Waktu: ${data.akad.waktu}
+      Lokasi: ${data.akad.lokasi}
+      
+      Resepsi:
+      Tanggal: ${data.resepsi.tanggal} 
+      Waktu: ${data.resepsi.waktu}
+      Lokasi: ${data.resepsi.lokasi}
+    `;
+    const startDate = new Date(data.countDown)
+      .toISOString()
+      .replace(/-|:|\.\d\d\d/g, "");
+    const endDate = new Date(
+      new Date(data.countDown).getTime() + 2 * 60 * 60 * 1000
+    )
+      .toISOString()
+      .replace(/-|:|\.\d\d\d/g, "");
+    const location = data.akad.lokasi;
+
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+      eventTitle
+    )}&dates=${startDate}/${endDate}&details=${encodeURIComponent(
+      eventDescription
+    )}&location=${encodeURIComponent(location)}`;
+
+    window.open(url, "_blank");
+  };
 
   return (
     <section
@@ -72,7 +108,7 @@ export default function TimelineNikahfix() {
         <div className="space-y-3">
           <div className="flex gap-5">
             <Image
-              src={`${BASE_URL_NIKAHFIX}/contens/timeline.svg`}
+              src={data.akad.image}
               alt="timeline"
               width={160}
               height={100}
@@ -87,13 +123,13 @@ export default function TimelineNikahfix() {
               </div>
 
               <h1 className="font-nikahfix font-medium text-[14px]">
-                Minggu, 25 Desember 2025
+                {data.akad.tanggal}
               </h1>
               <p
                 style={{ color: COLORS_NIKAHFIX.gray }}
                 className="font-nikahfix text-[14px]"
               >
-                # 09:00 WIB
+                {data.akad.waktu}
               </p>
             </div>
           </div>
@@ -105,12 +141,10 @@ export default function TimelineNikahfix() {
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
             >
-              Bertempat di Kediaman Mempelai - Jl. Raden Saleh Raya No.12,
-              RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat, Daerah Khusus
-              Ibukota Jakarta 10430
+              {data.akad.lokasi}
             </p>
             <Link
-              href="https://maps.app.goo.gl/1234567890"
+              href={data.akad.map}
               target="_blank"
               className="text-[16px] font-medium"
               style={{ color: COLORS_NIKAHFIX.red }}
@@ -123,7 +157,7 @@ export default function TimelineNikahfix() {
         <div className="space-y-3">
           <div className="flex gap-5">
             <Image
-              src={`${BASE_URL_NIKAHFIX}/contens/timeline-2.svg`}
+              src={data.resepsi.image}
               alt="timeline"
               width={160}
               height={100}
@@ -139,13 +173,13 @@ export default function TimelineNikahfix() {
               </div>
 
               <h1 className="font-nikahfix font-medium text-[14px]">
-                Minggu, 25 Desember 2025
+                {data.resepsi.tanggal}
               </h1>
               <p
                 style={{ color: COLORS_NIKAHFIX.gray }}
                 className="font-nikahfix text-[14px]"
               >
-                # 09:00 WIB
+                {data.resepsi.waktu}
               </p>
             </div>
           </div>
@@ -157,12 +191,10 @@ export default function TimelineNikahfix() {
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
             >
-              Bertempat di Kediaman Mempelai - Jl. Raden Saleh Raya No.12,
-              RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat, Daerah Khusus
-              Ibukota Jakarta 10430
+              {data.resepsi.lokasi}
             </p>
             <Link
-              href="https://maps.app.goo.gl/1234567890"
+              href={data.resepsi.map}
               target="_blank"
               className="text-[16px] font-medium"
               style={{ color: COLORS_NIKAHFIX.red }}
@@ -234,6 +266,7 @@ export default function TimelineNikahfix() {
         </div>
 
         <button
+          onClick={addToGoogleCalendar}
           className="py-2.5 rounded-3xl w-full text-[16px] font-medium"
           style={{ backgroundColor: COLORS_NIKAHFIX.red }}
         >

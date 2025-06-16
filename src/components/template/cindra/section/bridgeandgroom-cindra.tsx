@@ -6,7 +6,7 @@ import React from "react";
 export default function BridgeAndGroomCindra() {
   return (
     <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-      <section className="relative bg-white">
+      <section className="relative bg-gradient-to-b from-white via-pink-50 to-white overflow-hidden">
         <Image
           src={"/assets/images/cindra/contents/vector-countdown.svg"}
           alt="cindra-logo"
@@ -17,108 +17,127 @@ export default function BridgeAndGroomCindra() {
           priority
         />
 
-        <div className="relative">
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-1.svg')] h-[450px] w-full bg-cover bg-center bg-no-repeat">
-            <div className="pt-6 px-5 relative">
+        <div className="relative pt-8">
+          {/* Mempelai Wanita */}
+          <div className="relative mb-4">
+            <Image
+              src={"/assets/images/cindra/contents/mempelai-1.svg"}
+              alt="mempelai-wanita"
+              width={500}
+              height={450}
+              className="w-full h-auto"
+            />
+
+            <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-start pt-12 px-8 space-y-4">
               <AnimatedContent duration={3} direction="horizontal" reverse>
-                <h1
-                  className="font-times text-[15px] font-black"
-                  style={{
-                    textShadow:
-                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
-                  }}
-                >
-                  Mempelai Wanita
-                </h1>
+                <div className="bg-white/70 backdrop-blur-sm rounded-lg px-4 py-2 shadow-md inline-block">
+                  <h1 className="font-times text-lg sm:text-xl font-bold text-rose-800">
+                    Mempelai Wanita
+                  </h1>
+                </div>
               </AnimatedContent>
 
               <AnimatedContent duration={3.5} direction="horizontal" reverse>
-                <div
-                  className="font-ghost font-medium text-[50px]"
-                  style={{
-                    textShadow:
-                      "2px 2px 4px rgba(255,255,255,0.8), 3px 3px 6px rgba(255,255,255,0.6), 1px 1px 0px rgba(255,255,255,1)",
-                  }}
-                >
-                  <h1>Dian </h1>
-
-                  <h1 className="-mt-12 ml-4 text-[40px]">Septiorini</h1>
+                <div className="bg-white/80 backdrop-blur-sm rounded-xl px-6 py-4 shadow-lg">
+                  <div className="font-ghost font-medium text-gray-800">
+                    <h1 className="text-5xl sm:text-6xl leading-tight text-rose-700">
+                      Dian
+                    </h1>
+                    <h1 className="-mt-6 ml-6 text-4xl sm:text-5xl text-rose-600">
+                      Septiorini
+                    </h1>
+                  </div>
                 </div>
               </AnimatedContent>
 
               <AnimatedContent duration={4} direction="horizontal" reverse>
-                <p
-                  className="font-singlet text-[15px] "
-                  style={{
-                    textShadow:
-                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
-                  }}
-                >
-                  Putri ketiga dari <br />
-                  Bapak Sudaryatno <br /> & Ibu Hj. Dayat <br />
-                  Supriyanti
-                </p>
+                <div className="bg-white/75 backdrop-blur-sm rounded-lg px-5 py-3 shadow-md max-w-xs">
+                  <p className="font-singlet text-sm sm:text-base text-gray-700 leading-relaxed">
+                    Putri ketiga dari
+                    <br />
+                    <span className="font-medium">Bapak Sudaryatno</span>
+                    <br />&{" "}
+                    <span className="font-medium">
+                      Ibu Hj. Dayat Supriyanti
+                    </span>
+                  </p>
+                </div>
               </AnimatedContent>
-
-              {/* <Image
-        src={"/assets/images/cindra/icons/poligon-mempelai-1.svg"}
-        alt="poligon-mempelai-1"
-        width={35}
-        height={38}
-        className="absolute top-56 left-40 z-50"
-      /> */}
             </div>
           </div>
 
-          <AnimatedContent duration={1.5} direction="vertical" distance={100}>
-            <h1 className="text-[40px] font-medium font-britany absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              Dengan
-            </h1>
-          </AnimatedContent>
+          {/* Separator "Dengan" dengan ornament */}
+          <div className="relative py-8">
+            <AnimatedContent duration={1.5} direction="vertical" distance={50}>
+              <div className="flex justify-center items-center relative">
+                {/* Decorative lines */}
+                <div className="absolute w-full flex items-center justify-center">
+                  <div className="h-px bg-gradient-to-r from-transparent via-rose-300 to-transparent w-3/4"></div>
+                </div>
 
-          <div className=" bg-[url('/assets/images/cindra/contents/mempelai-2.svg')] h-[450px] flex flex-col justify-end w-full bg-cover bg-center bg-no-repeat">
-            <div className="py-7 px-5">
+                {/* Main badge */}
+                <div className="relative bg-gradient-to-r from-rose-100 to-pink-100 backdrop-blur-sm rounded-full px-8 py-4 shadow-xl border border-rose-200">
+                  <h1 className="text-4xl sm:text-5xl font-medium font-britany text-rose-700 relative z-10">
+                    Dengan
+                  </h1>
+
+                  {/* Decorative elements */}
+                  <div className="absolute -top-2 -left-2 w-4 h-4 bg-rose-300 rounded-full opacity-60"></div>
+                  <div className="absolute -bottom-2 -right-2 w-3 h-3 bg-pink-300 rounded-full opacity-60"></div>
+                </div>
+              </div>
+            </AnimatedContent>
+          </div>
+
+          {/* Mempelai Pria */}
+          <div className="relative">
+            <Image
+              src={"/assets/images/cindra/contents/mempelai-2.svg"}
+              alt="mempelai-pria"
+              width={500}
+              height={450}
+              className="w-full h-auto object-cover"
+            />
+
+            <div className="absolute bottom-0 right-0 w-full flex flex-col justify-end items-end pb-12 px-8 space-y-4">
               <AnimatedContent duration={1.5} direction="horizontal" reverse>
-                <h1
-                  className="font-times text-[15px] font-semibold"
-                  style={{
-                    textShadow:
-                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
-                  }}
-                >
-                  Mempelai Pria
-                </h1>
+                <div className="bg-white/70 backdrop-blur-sm rounded-lg px-4 py-2 shadow-md">
+                  <h1 className="font-times text-lg sm:text-xl font-bold text-blue-800">
+                    Mempelai Pria
+                  </h1>
+                </div>
               </AnimatedContent>
 
               <AnimatedContent duration={2} direction="horizontal" reverse>
-                <div
-                  className="font-ghost text-[50px] font-normal"
-                  style={{
-                    textShadow:
-                      "2px 2px 4px rgba(255,255,255,0.8), 4px 4px 8px rgba(255,255,255,0.6), 6px 6px 12px rgba(255,255,255,0.4)",
-                  }}
-                >
-                  <h1>Cindra</h1>
-
-                  <h1 className="-mt-12 ml-4 text-[40px]">Mustika</h1>
+                <div className="bg-white/80 backdrop-blur-sm rounded-xl px-6 py-4 shadow-lg">
+                  <div className="font-ghost font-medium text-gray-800 text-right">
+                    <h1 className="text-5xl sm:text-6xl leading-tight text-blue-700">
+                      Cindra
+                    </h1>
+                    <h1 className="-mt-6 -mr-6 text-4xl sm:text-5xl text-blue-600">
+                      Mustika
+                    </h1>
+                  </div>
                 </div>
               </AnimatedContent>
 
               <AnimatedContent duration={2.5} direction="horizontal" reverse>
-                <p
-                  className="font-singlet text-[15px] text-black"
-                  style={{
-                    textShadow:
-                      "1px 1px 2px rgba(255,255,255,0.5), 2px 2px 4px rgba(255,255,255,0.3)",
-                  }}
-                >
-                  Putra Kedua dari <br /> Bapak Yudi Suryaman <br /> & Ibu Enok
-                  Yulianti
-                </p>
+                <div className="bg-white/75 backdrop-blur-sm rounded-lg px-5 py-3 shadow-md max-w-xs">
+                  <p className="font-singlet text-sm sm:text-base text-gray-700 leading-relaxed text-right">
+                    Putra ketiga dari
+                    <br />
+                    <span className="font-medium">Bapak Yudi Suryaman</span>
+                    <br />&{" "}
+                    <span className="font-medium">Ibu Enok Yulianti</span>
+                  </p>
+                </div>
               </AnimatedContent>
             </div>
           </div>
         </div>
+
+        {/* Bottom decorative element */}
+        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-white/80 to-transparent"></div>
       </section>
     </AnimatedContent>
   );

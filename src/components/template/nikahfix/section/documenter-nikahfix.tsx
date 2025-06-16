@@ -7,21 +7,30 @@ import Image from "next/image";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+import { INikahfixSection4 } from "@/types/nikahfix";
 
-export default function DocumenterNikahfix() {
+export default function DocumenterNikahfix({
+  data,
+  pengantin,
+}: {
+  data: INikahfixSection4;
+  pengantin: string;
+}) {
   return (
     <section
       className="px-6 pt-14  space-y-6 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <div className="space-y-3">
-        <Image
-          src={`${BASE_URL_NIKAHFIX}/contens/documenter.svg`}
-          alt="documenter"
-          width={328}
-          height={200}
-          className="w-full object-cover"
-        />
+        <iframe
+          width="100%"
+          height="200"
+          src={data.video}
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full object-cover rounded-lg"
+        ></iframe>
 
         <div className="flex items-center gap-2">
           <Image
@@ -30,12 +39,12 @@ export default function DocumenterNikahfix() {
             width={16}
             height={18}
           />
-          <p
+          <div
             className="text-[14px] font-nikahfix font-light"
             style={{ color: COLORS_NIKAHFIX.gray }}
           >
             DOCUMENTER
-          </p>
+          </div>
         </div>
 
         <div>
@@ -43,7 +52,7 @@ export default function DocumenterNikahfix() {
             style={{ color: COLORS_NIKAHFIX.white }}
             className="text-[20px] font-nikahfix font-semibold"
           >
-            Riska & Obby : Menuju Hari Bahagia
+            {pengantin} : Menuju Hari Bahagia
           </h1>
           <div className="space-y-4">
             <div className="flex gap-2 items-center">
@@ -65,7 +74,7 @@ export default function DocumenterNikahfix() {
                 className="text-[14px] font-nikahfix"
                 style={{ color: COLORS_NIKAHFIX.white }}
               >
-                2025 06 06
+                {data.tanggal_simple}
               </p>
             </div>
 
@@ -73,32 +82,16 @@ export default function DocumenterNikahfix() {
               style={{ backgroundColor: COLORS_NIKAHFIX.red }}
               className="text-[14px] font-nikahfix py-1 rounded-sm px-3 w-fit"
             >
-              Coming soon on Sunday, May 21th 2025
+              Coming soon on {data.tanggal_full}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="space-y-6">
-        <p className="text-[16px] font-nikahfix">
-          Setelah Riska & Obby dipertemukan dalam situasi yang tepat, dimana
-          keduanya telah siap untuk memulai hubungan bersama, tibalah mereka di
-          awal perjalanan baru menuju ikatan suci pernikahan.
-        </p>
-
-        <div className="space-y-3">
-          <p className="text-[16px] font-nikahfix">
-            وََمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُوْنَ
-          </p>
-          <p className="text-[16px] font-nikahfix">
-            “Segala sesuatu Kami ciptakan berpasang-pasang agar anda mengingat
-            (Kebesaran Allah)” (Q.S Az-Zariyat: 49)
-          </p>
-          <p className="text-[16px] font-nikahfix">
-            Cast: Dini Afiani, Wiedyan Hendralaksana
-          </p>
-        </div>
-      </div>
+      <div
+        dangerouslySetInnerHTML={{ __html: data.text }}
+        className="space-y-6"
+      />
     </section>
   );
 }

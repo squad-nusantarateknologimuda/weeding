@@ -7,12 +7,28 @@ import Image from "next/image";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+import { INikahfixSection1 } from "@/types/nikahfix";
 
-export default function BannerNikahfix() {
+export default function BannerNikahfix({
+  data,
+  pengantin,
+}: {
+  data: INikahfixSection1;
+  pengantin: string;
+}) {
   return (
-    <section className="h-[550px] relative flex flex-col justify-end px-6 py-7 gap-4 font-nikahfix">
+    <section
+      id="nav"
+      className="h-[550px] relative flex flex-col justify-end px-6 py-7 gap-4 font-nikahfix"
+    >
       <div className="absolute inset-0 z-0">
-        <div className="h-full w-full bg-[url('/assets/images/nikahfix/contens/banner-bg.svg')] bg-cover bg-center bg-no-repeat" />
+        <Image
+          src={data.image}
+          alt="banner background"
+          fill
+          className="object-cover"
+          priority
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70" />
       </div>
 
@@ -29,7 +45,7 @@ export default function BannerNikahfix() {
         className="relative z-10 font-semibold text-[28px] font-nikahfix"
         style={{ color: COLORS_NIKAHFIX.white }}
       >
-        <h1>Riska & Obby :</h1>
+        <h1>{pengantin}: </h1>
         <h1>Sebelum Hari Pernikahan</h1>
       </div>
 
@@ -48,11 +64,11 @@ export default function BannerNikahfix() {
           </div>
 
           <h1 className="font-semibold text-[15px] font-nikahfix">
-            21 Juni 2025
+            {data.tanggal}
           </h1>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {["#getmarried", "#nikahfix", "#wedding", "#romantic"].map((tag) => (
             <div
               key={tag}

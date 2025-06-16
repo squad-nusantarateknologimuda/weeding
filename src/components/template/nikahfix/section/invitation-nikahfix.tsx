@@ -8,15 +8,27 @@ import Image from "next/image";
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
 
-export default function InvitationNikahfix() {
+export default function InvitationNikahfix({
+  data,
+  name,
+  openInvitation,
+  handleOpenInvitation,
+}: {
+  data: string;
+  name: string[];
+  openInvitation: boolean;
+  handleOpenInvitation: () => void;
+}) {
   return (
-    <section className="h-screen flex justify-center gap-16 flex-col items-center">
+    <section className="h-[100dvh] flex justify-center  gap-5 flex-col items-center">
       <Image
         src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
         alt="logo"
         width={250}
         height={250}
         className="mx-auto"
+        loading="eager"
+        priority
       />
 
       <div className="space-y-8">
@@ -26,7 +38,7 @@ export default function InvitationNikahfix() {
           </h1>
 
           <h1 className="font-nikahfix-2 text-[40px] font-bold text-center">
-            Riska & Obby
+            {data}
           </h1>
         </div>
 
@@ -48,21 +60,31 @@ export default function InvitationNikahfix() {
             />
 
             <h5 className="text-red-600 font-nikahfix font-semibold text-[18px]">
-              Alvitto & Nindya
+              {name.length === 0
+                ? "Tamu"
+                : name.map((item, index) => (
+                    <span key={item}>
+                      {item === "dan" ? " & " : item}
+                      {index < name.length - 1 && item !== "dan" && " "}
+                    </span>
+                  ))}
             </h5>
           </div>
         </div>
       </div>
 
-      <button
-        className="border px-6 py-2 text-[15px] font-nikahfix font-medium"
-        style={{
-          color: COLORS_NIKAHFIX.gray50,
-          borderColor: COLORS_NIKAHFIX.gray50,
-        }}
-      >
-        OPEN INVITATION
-      </button>
+      {!openInvitation && (
+        <button
+          onClick={handleOpenInvitation}
+          className="border px-6 py-2 text-[15px] font-nikahfix font-medium"
+          style={{
+            color: COLORS_NIKAHFIX.gray50,
+            borderColor: COLORS_NIKAHFIX.gray50,
+          }}
+        >
+          OPEN INVITATION
+        </button>
+      )}
     </section>
   );
 }
