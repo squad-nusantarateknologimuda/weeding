@@ -1,3 +1,5 @@
+"use client";
+
 // ** React
 import React from "react";
 
@@ -14,34 +16,87 @@ import RSVPNikahfix from "./section/RSVP-nikahfix";
 import GiftNikahfix from "./section/gift-nikahfix";
 import FooterNikahfix from "./section/footer-nikahfix";
 
-export default function Nikahfix() {
+// ** Types
+import { INikahfix } from "@/types/nikahfix.type";
+
+// ** UI
+import FloatingMusic from "@/components/ui/floating-music";
+
+// ** Hooks
+import { useParamsName } from "@/hooks/use-params-name";
+import { useInvitation } from "@/hooks/use-invitation";
+import { Guest } from "@/types/guest.type";
+
+export default function Nikahfix({
+  data,
+  guest,
+}: {
+  data: INikahfix;
+  guest: Guest[];
+}) {
+  const invitation_name = useParamsName();
+  const {
+    isPlaying,
+    toggleMusic,
+    audioRef,
+    openInvitation,
+    handleOpenInvitation,
+  } = useInvitation();
+
   return (
     <main className={`bg-black h-screens`}>
+      <audio
+        ref={audioRef}
+        src="/assets/music/cindra/DC.mp3"
+        loop
+        preload="auto"
+      />
+
+      {/* Floating music control */}
+      {openInvitation && (
+        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+      )}
+
       <main
         className="max-w-md  
       mx-auto"
       >
-        <InvitationNikahfix />
+        <InvitationNikahfix
+          data={data.pengantin}
+          name={invitation_name || []}
+          openInvitation={openInvitation}
+          handleOpenInvitation={handleOpenInvitation}
+        />
+        {openInvitation && (
+          <>
+            <BannerNikahfix data={data.section_1} pengantin={data.pengantin} />
 
-        <BannerNikahfix />
+            <NewsNikahfix data={data.section_2} />
 
-        <NewsNikahfix />
+            <TimelineNikahfix data={data.section_3} />
 
-        <TimelineNikahfix />
+            <DocumenterNikahfix
+              data={data.section_4}
+              pengantin={data.pengantin}
+            />
 
-        <DocumenterNikahfix />
+            <BridgeNikahfix data={data.section_5} />
 
-        <BridgeNikahfix />
+            <LoveStoryNikahfix data={data.section_6} />
 
-        <LoveStoryNikahfix />
+            <TrendingNikahfix data={data.section_7} />
 
-        <TrendingNikahfix />
+            <RSVPNikahfix
+              guest={guest}
+              id={data.name}
+              name={invitation_name || []}
+            />
 
-        <RSVPNikahfix />
+            <GiftNikahfix data={data.gift} />
 
-        <GiftNikahfix />
-
-        <FooterNikahfix />
+            <FooterNikahfix />
+          </>
+        )}
       </main>
     </main>
   );

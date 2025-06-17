@@ -2,26 +2,50 @@
 import React from "react";
 
 // ** Import Constants
-import { userDummay } from "@/constans/data-dummy";
 
 // ** Import Templates
 import Amazon from "./amazon/amazon-template";
 import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
-interface BaseTemplateProps {
-  data: (typeof userDummay)[number] | undefined;
-}
+import { Guest } from "@/types/guest.type";
 
-const templateComponents: Record<string, React.ComponentType> = {
-  Nikahfix,
-  Amazon,
-  Cindra,
+// ** Import Types
+
+const templateComponents: Record<
+  string,
+  React.ComponentType<{ data: unknown; guest: Guest[] }>
+> = {
+  Nikahfix: Nikahfix as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  Amazon: Amazon as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  Cindra: Cindra as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
 };
 
-export default function BaseTemplate({ data }: BaseTemplateProps) {
+export default function BaseTemplate({
+  data,
+  guest,
+}: {
+  data: { template: string };
+  guest: Guest[];
+}) {
   if (!data) {
     return null;
   }
-  const TemplateComponent = templateComponents[data.template];
-  return <div>{TemplateComponent ? <TemplateComponent /> : null}</div>;
+  const TemplateComponent =
+    templateComponents[data.template as unknown as string];
+  return (
+    <div>
+      {TemplateComponent ? (
+        <TemplateComponent data={data} guest={guest} />
+      ) : null}
+    </div>
+  );
 }
