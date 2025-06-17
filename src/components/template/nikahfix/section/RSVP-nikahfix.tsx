@@ -24,6 +24,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+// ** Import Animation
+import AnimatedMotion from "@/components/animation/animated-motion";
+import FadeMotion from "@/components/animation/fade-motion";
+
 export default function RSVPNikahfix() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -33,25 +37,31 @@ export default function RSVPNikahfix() {
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <div className="space-y-3">
-        <h1 className="font-nikahfix text-[24px] font-semibold text-center">
-          KIRIM UCAPAN
-        </h1>
+        <AnimatedMotion duration={2}>
+          <h1 className="font-nikahfix text-[24px] font-semibold text-center">
+            KIRIM UCAPAN
+          </h1>
+        </AnimatedMotion>
 
-        <p className="text-[16px]  text-center">
-          Tekan tombol di bawah ini untuk mengirim ucapan dan konfirmasi
-          kehadiran
-        </p>
+        <AnimatedMotion duration={2}>
+          <p className="text-[16px]  text-center">
+            Tekan tombol di bawah ini untuk mengirim ucapan dan konfirmasi
+            kehadiran
+          </p>
+        </AnimatedMotion>
       </div>
 
       <div className="space-y-10">
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
-            <button
-              className="text-white px-6 py-3 w-[80%] flex justify-center mx-auto items-center rounded-full text-[16px] font-semibold"
-              style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-            >
-              CONFIRMATION
-            </button>
+            <AnimatedMotion duration={2}>
+              <button
+                className="text-white px-6 py-3 w-[80%] flex justify-center mx-auto items-center rounded-full text-[16px] font-semibold"
+                style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+              >
+                CONFIRMATION
+              </button>
+            </AnimatedMotion>
           </DialogTrigger>
           <DialogContent
             className="bg-black text-white border"
@@ -117,98 +127,144 @@ export default function RSVPNikahfix() {
         </Dialog>
 
         {/* Comments */}
-        <div
-          className="h-[482px] overflow-y-scroll space-y-5"
-          style={{ borderColor: COLORS_NIKAHFIX.gray }}
-        >
+        <FadeMotion duration={2}>
           <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
+            className="h-[482px] overflow-y-scroll space-y-5"
+            style={{ borderColor: COLORS_NIKAHFIX.gray }}
           >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-start gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold line-clamp-2"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Alvitto Aprlian Gumay
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
-                    Hadir
-                  </div>
+            <div
+              className="p-3 rounded-sm"
+              style={{ backgroundColor: COLORS_NIKAHFIX.white }}
+            >
+              <div className="flex items-start gap-2">
+                <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
+                  AG
                 </div>
 
                 <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
+                  <div className="flex items-start gap-2">
+                    <h1
+                      className="font-nikahfix text-[16px] font-bold line-clamp-2"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Alvitto Aprlian Gumay
+                    </h1>
 
-                  <p
-                    className="text-[12px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
+                    <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
+                      Hadir
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p
+                      className="text-[14px]"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
+                      hidup baru ka dini , semoga menjadi keluarga yang sakinah
+                      mawadah warohmah . Aamiin 🤲🥰
+                    </p>
+
+                    <p
+                      className="text-[12px]"
+                      style={{ color: COLORS_NIKAHFIX.gray }}
+                    >
+                      18 May 2025 at 13.43
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="p-3 rounded-sm"
+              style={{ backgroundColor: COLORS_NIKAHFIX.white }}
+            >
+              <div className="flex items-start gap-2">
+                <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
+                  AG
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h1
+                      className="font-nikahfix text-[16px] font-bold line-clamp-2"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Nindya
+                    </h1>
+
+                    <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
+                      Hadir
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p
+                      className="text-[14px]"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
+                      hidup baru ka dini , semoga menjadi keluarga yang sakinah
+                      mawadah warohmah . Aamiin 🤲🥰
+                    </p>
+
+                    <p
+                      className="text-[12px]"
+                      style={{ color: COLORS_NIKAHFIX.gray }}
+                    >
+                      18 May 2025 at 13.43
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="p-3 rounded-sm"
+              style={{ backgroundColor: COLORS_NIKAHFIX.white }}
+            >
+              <div className="flex items-start gap-2">
+                <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
+                  AG
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h1
+                      className="font-nikahfix text-[16px] font-bold line-clamp-2"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Nindya
+                    </h1>
+
+                    <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
+                      Hadir
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p
+                      className="text-[14px]"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
+                      hidup baru ka dini , semoga menjadi keluarga yang sakinah
+                      mawadah warohmah . Aamiin 🤲🥰
+                    </p>
+
+                    <p
+                      className="text-[12px]"
+                      style={{ color: COLORS_NIKAHFIX.gray }}
+                    >
+                      18 May 2025 at 13.43
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-
-          <div
-            className="p-3 rounded-sm"
-            style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-          >
-            <div className="flex items-start gap-2">
-              <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                AG
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <h1
-                    className="font-nikahfix text-[16px] font-bold line-clamp-2"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Nindya
-                  </h1>
-
-                  <div className="bg-sky-500 font-nikahfix text-[12px] rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
-                    Hadir
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <p
-                    className="text-[14px]"
-                    style={{ color: COLORS_NIKAHFIX.black }}
-                  >
-                    Urri Dewi Angesti Urri Dewi Angesti Hadir Selamat menempuh
-                    hidup baru ka dini , semoga menjadi keluarga yang sakinah
-                    mawadah warohmah . Aamiin 🤲🥰
-                  </p>
-
-                  <p
-                    className="text-[12px]"
-                    style={{ color: COLORS_NIKAHFIX.gray }}
-                  >
-                    18 May 2025 at 13.43
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </FadeMotion>
       </div>
     </section>
   );
