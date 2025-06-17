@@ -111,7 +111,7 @@ export default function TrendingNikahfix({
       <div>
         <div className="grid grid-cols-3 gap-3">
           {data.map((item, index) => (
-            <FadeMotion key={index} duration={2} delay={index * 0.5}>
+            <FadeMotion key={index} duration={2} delay={index * 0.3}>
               <div
                 className="relative cursor-pointer transform transition-transform duration-200 hover:scale-105"
                 onClick={() => handleImageClick(index)}

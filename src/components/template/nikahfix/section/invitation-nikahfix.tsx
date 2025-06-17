@@ -11,6 +11,7 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 // ** Components
 import FadeMotion from "@/components/animation/fade-motion";
 import AnimatedMotion from "@/components/animation/animated-motion";
+import { formatName } from "@/lib/utils";
 
 export default function InvitationNikahfix({
   data,
@@ -69,14 +70,7 @@ export default function InvitationNikahfix({
               />
 
               <h5 className="text-red-600 font-nikahfix font-semibold text-[18px]">
-                {name.length === 0
-                  ? "Tamu"
-                  : name.map((item, index) => (
-                      <span key={item}>
-                        {item === "dan" ? " & " : item}
-                        {index < name.length - 1 && item !== "dan" && " "}
-                      </span>
-                    ))}
+                {formatName(name)}
               </h5>
             </div>
           </div>
