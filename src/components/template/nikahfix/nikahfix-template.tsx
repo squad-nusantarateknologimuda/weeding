@@ -26,9 +26,6 @@ import FloatingMusic from "@/components/ui/floating-music";
 import { useParamsName } from "@/hooks/use-params-name";
 import { useInvitation } from "@/hooks/use-invitation";
 
-// ** Lib
-import { scroller } from "react-scroll";
-
 export default function Nikahfix({
   data,
   guest,
@@ -43,13 +40,7 @@ export default function Nikahfix({
     audioRef,
     openInvitation,
     handleOpenInvitation,
-  } = useInvitation(true, () => {
-    scroller.scrollTo("invitation", {
-      duration: 1000,
-      delay: 100,
-      smooth: true,
-    });
-  });
+  } = useInvitation();
 
   return (
     <main className={`bg-black h-screens`}>
