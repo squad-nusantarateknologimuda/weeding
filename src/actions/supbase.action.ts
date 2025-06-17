@@ -75,7 +75,6 @@ export async function submitGuestRSVP(
   }
 ): Promise<boolean | null> {
   try {
-    console.log(guestData, key);
     const supabase = await createClient();
 
     const { error } = await supabase.from("guest").insert({
