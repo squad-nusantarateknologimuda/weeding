@@ -12,7 +12,7 @@ export function formatName(name: string[]): string {
     : name
         .map((item, index) => {
           if (item === "dan") return " & ";
-          return item + (index < name.length - 1 && item !== "dan" ? " " : "");
+          return item + (index < name.length - 1 && item !== "dan" ? "" : "");
         })
         .join("");
 }
