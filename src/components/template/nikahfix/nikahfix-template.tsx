@@ -16,68 +16,40 @@ import RSVPNikahfix from "./section/RSVP-nikahfix";
 import GiftNikahfix from "./section/gift-nikahfix";
 import FooterNikahfix from "./section/footer-nikahfix";
 
+// ** Types
+import { GuestResponse, INikahfix } from "@/types/nikahfix";
+
+// ** UI
+import FloatingMusic from "@/components/ui/floating-music";
+
+// ** Hooks
+import { useParamsName } from "@/hooks/use-params-name";
+import { useInvitation } from "@/hooks/use-invitation";
+
 // ** Lib
 import { scroller } from "react-scroll";
 
-// ** Types
-import { INikahfix } from "@/types/nikahfix";
-
-export default function Nikahfix({ data }: { data: INikahfix }) {
-  const [to, setTo] = React.useState<string[]>([]);
-
-  React.useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const toParam = urlParams.get("to");
-    if (toParam) {
-      setTo(toParam.split("_"));
-    }
-  }, []);
-
-  const invitation_name = to;
-
-  const [openInvitation, setOpenInvitation] = React.useState(false);
-  const [isPlaying, setIsPlaying] = React.useState(false);
-  const audioRef = React.useRef<HTMLAudioElement>(null);
-
-  const handleOpenInvitation = () => {
-    setOpenInvitation(true);
-  };
-
-  const toggleMusic = () => {
-    if (audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  React.useEffect(() => {
-    if (openInvitation) {
-      // Auto play music when invitation is opened
-      if (audioRef.current) {
-        audioRef.current
-          .play()
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch((error) => {
-            console.log("Auto-play was prevented:", error);
-          });
-      }
-
-      setTimeout(() => {
-        scroller.scrollTo("nav", {
-          duration: 800,
-          delay: 0,
-          smooth: "easeInOutQuart",
-          offset: 0,
-        });
-      }, 100);
-    }
-  }, [openInvitation]);
+export default function Nikahfix({
+  data,
+  guest,
+}: {
+  data: INikahfix;
+  guest: GuestResponse[];
+}) {
+  const invitation_name = useParamsName();
+  const {
+    isPlaying,
+    toggleMusic,
+    audioRef,
+    openInvitation,
+    handleOpenInvitation,
+  } = useInvitation(true, () => {
+    scroller.scrollTo("invitation", {
+      duration: 1000,
+      delay: 100,
+      smooth: true,
+    });
+  });
 
   return (
     <main className={`bg-black h-screens`}>
@@ -90,42 +62,7 @@ export default function Nikahfix({ data }: { data: INikahfix }) {
 
       {/* Floating music control */}
       {openInvitation && (
-        <div className="fixed bottom-8 right-4 z-[9999]">
-          <button
-            onClick={toggleMusic}
-            className="bg-black/70 text-white p-3 rounded-full shadow-lg hover:bg-black/80 transition-all duration-300"
-          >
-            {isPlaying ? (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M10 9v6m4-6v6"
-                />
-              </svg>
-            ) : (
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15a2 2 0 012 2v0a2 2 0 01-2 2h-1.586a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 0010 14H9a2 2 0 01-2-2v0a2 2 0 012-2z"
-                />
-              </svg>
-            )}
-          </button>
-        </div>
+        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
       )}
 
       <main
@@ -157,7 +94,11 @@ export default function Nikahfix({ data }: { data: INikahfix }) {
 
             <TrendingNikahfix data={data.section_7} />
 
-            <RSVPNikahfix />
+            <RSVPNikahfix
+              guest={guest}
+              id={data.name}
+              name={invitation_name || []}
+            />
 
             <GiftNikahfix data={data.gift} />
 

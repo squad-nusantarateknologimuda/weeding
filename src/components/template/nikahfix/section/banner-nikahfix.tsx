@@ -25,7 +25,7 @@ export default function BannerNikahfix({
   return (
     <AnimatedMotion duration={2}>
       <section
-        id="nav"
+        id="invitation"
         className="h-[550px] relative flex flex-col justify-end px-6 py-7 gap-4 font-nikahfix"
       >
         <div className="absolute inset-0 z-0">
