@@ -6,7 +6,12 @@ import Image from "next/image";
 
 // ** Constants
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Types
 import { INikahfixSection6Item } from "@/types/nikahfix";
+
+// ** Import Animation
+import AnimatedMotion from "@/components/animation/animated-motion";
 
 export default function LoveStoryNikahfix({
   data,
@@ -18,37 +23,45 @@ export default function LoveStoryNikahfix({
       className="px-6 pt-14 space-y-7 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <h1 className="font-nikahfix text-[24px] font-semibold">
-        Our Love Story
-      </h1>
+      <AnimatedMotion duration={2}>
+        <h1 className="font-nikahfix text-[24px] font-semibold">
+          Our Love Story
+        </h1>
+      </AnimatedMotion>
 
       <div className="space-y-10">
         {data.map((item, key) => (
           <div key={key} className="space-y-3">
             <div className="grid grid-cols-2 gap-5">
-              <Image
-                src={item.image}
-                alt="love story"
-                width={250}
-                height={105}
-                className="rounded-lg"
-              />
+              <AnimatedMotion duration={2} delay={key * 0.5} direction="right">
+                <Image
+                  src={item.image}
+                  alt="love story"
+                  width={250}
+                  height={105}
+                  className="rounded-lg"
+                />
+              </AnimatedMotion>
 
-              <div className="space-y-1">
-                <h1 className="text-[16px] font-semibold font-nik">
-                  {item.title}
-                </h1>
+              <AnimatedMotion duration={2} delay={key * 0.5} direction="left">
+                <div className="space-y-1">
+                  <h1 className="text-[16px] font-semibold font-nik">
+                    {item.title}
+                  </h1>
 
-                <p
-                  className="text-[14px]"
-                  style={{ color: COLORS_NIKAHFIX.gray }}
-                >
-                  {item.date}
-                </p>
-              </div>
+                  <p
+                    className="text-[14px]"
+                    style={{ color: COLORS_NIKAHFIX.gray }}
+                  >
+                    {item.date}
+                  </p>
+                </div>
+              </AnimatedMotion>
             </div>
 
-            <div dangerouslySetInnerHTML={{ __html: item.text }} />
+            <AnimatedMotion duration={2} delay={key * 0.5}>
+              <div dangerouslySetInnerHTML={{ __html: item.text }} />
+            </AnimatedMotion>
           </div>
         ))}
       </div>

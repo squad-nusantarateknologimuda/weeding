@@ -10,7 +10,13 @@ import Link from "next/link";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Types
 import { INikahfixSection3 } from "@/types/nikahfix";
+
+// ** Import Animation
+import AnimatedMotion from "@/components/animation/animated-motion";
+import FadeMotion from "@/components/animation/fade-motion";
 
 export default function TimelineNikahfix({
   data,
@@ -82,7 +88,7 @@ export default function TimelineNikahfix({
       className="pt-14 px-6 space-y-8 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <div className="flex justify-between">
+      <AnimatedMotion duration={2} direction="right">
         <div className="flex items-center gap-2">
           <Image
             src={`${BASE_URL_NIKAHFIX}/icons/calendar.svg`}
@@ -95,54 +101,54 @@ export default function TimelineNikahfix({
             Timeline & Location
           </h1>
         </div>
-
-        <Image
-          src={`${BASE_URL_NIKAHFIX}/icons/menu.svg`}
-          alt="icon-menu"
-          width={5}
-          height={5}
-        />
-      </div>
+      </AnimatedMotion>
 
       <div className="space-y-8">
         <div className="space-y-3">
           <div className="flex gap-5">
-            <Image
-              src={data.akad.image}
-              alt="timeline"
-              width={160}
-              height={100}
-            />
+            <AnimatedMotion duration={2} direction="right">
+              <Image
+                src={data.akad.image}
+                alt="timeline"
+                width={160}
+                height={100}
+              />
+            </AnimatedMotion>
 
-            <div className="space-y-1">
-              <div
-                style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-                className="w-24 h-6 rounded-3xl text-[15px] font-nikahfix font-semibold text-center"
-              >
-                Akad Nikah
+            <AnimatedMotion duration={2} direction="left">
+              <div className="space-y-1">
+                <div
+                  style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+                  className="w-24 h-6 rounded-3xl text-[15px] font-nikahfix font-semibold text-center"
+                >
+                  Akad Nikah
+                </div>
+
+                <h1 className="font-nikahfix font-medium text-[14px]">
+                  {data.akad.tanggal}
+                </h1>
+                <p
+                  style={{ color: COLORS_NIKAHFIX.gray }}
+                  className="font-nikahfix text-[14px]"
+                >
+                  {data.akad.waktu}
+                </p>
               </div>
-
-              <h1 className="font-nikahfix font-medium text-[14px]">
-                {data.akad.tanggal}
-              </h1>
-              <p
-                style={{ color: COLORS_NIKAHFIX.gray }}
-                className="font-nikahfix text-[14px]"
-              >
-                {data.akad.waktu}
-              </p>
-            </div>
+            </AnimatedMotion>
           </div>
 
-          <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
+          <FadeMotion duration={2}>
+            <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
+          </FadeMotion>
 
-          <div>
+          <FadeMotion duration={2}>
             <p
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
             >
               {data.akad.lokasi}
             </p>
+
             <Link
               href={data.akad.map}
               target="_blank"
@@ -151,42 +157,48 @@ export default function TimelineNikahfix({
             >
               Buka Google Maps {`>>`}
             </Link>
-          </div>
+          </FadeMotion>
         </div>
 
         <div className="space-y-3">
           <div className="flex gap-5">
-            <Image
-              src={data.resepsi.image}
-              alt="timeline"
-              width={160}
-              height={100}
-              className="rounded-md"
-            />
+            <AnimatedMotion duration={2} direction="right">
+              <Image
+                src={data.resepsi.image}
+                alt="timeline"
+                width={160}
+                height={100}
+                className="rounded-md"
+              />
+            </AnimatedMotion>
 
-            <div className="space-y-1">
-              <div
-                style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-                className="w-24 h-6 rounded-3xl text-[15px] font-nikahfix font-semibold text-center"
-              >
-                Resepsi
+            <AnimatedMotion duration={2} direction="left">
+              <div className="space-y-1">
+                <div
+                  style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+                  className="w-24 h-6 rounded-3xl text-[15px] font-nikahfix font-semibold text-center"
+                >
+                  Resepsi
+                </div>
+
+                <h1 className="font-nikahfix font-medium text-[14px]">
+                  {data.resepsi.tanggal}
+                </h1>
+                <p
+                  style={{ color: COLORS_NIKAHFIX.gray }}
+                  className="font-nikahfix text-[14px]"
+                >
+                  {data.resepsi.waktu}
+                </p>
               </div>
-
-              <h1 className="font-nikahfix font-medium text-[14px]">
-                {data.resepsi.tanggal}
-              </h1>
-              <p
-                style={{ color: COLORS_NIKAHFIX.gray }}
-                className="font-nikahfix text-[14px]"
-              >
-                {data.resepsi.waktu}
-              </p>
-            </div>
+            </AnimatedMotion>
           </div>
 
-          <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
+          <FadeMotion duration={2}>
+            <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
+          </FadeMotion>
 
-          <div>
+          <FadeMotion duration={2}>
             <p
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
@@ -201,77 +213,81 @@ export default function TimelineNikahfix({
             >
               Buka Google Maps {`>>`}
             </Link>
-          </div>
+          </FadeMotion>
         </div>
       </div>
 
       {/* Countound UI */}
       <div className="space-y-5">
-        <div className="grid grid-cols-4 gap-3">
-          <div
-            className="p-2 rounded-md flex flex-col items-center"
+        <AnimatedMotion duration={2}>
+          <div className="grid grid-cols-4 gap-3">
+            <div
+              className="p-2 rounded-md flex flex-col items-center"
+              style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+            >
+              <h1
+                className="text-[20px] font-bold font-nikahfix "
+                style={{ color: COLORS_NIKAHFIX.white }}
+              >
+                {days}
+              </h1>
+
+              <p className="text-[14px] font-nikahfix font-medium">Hari</p>
+            </div>
+
+            <div
+              className="p-2 rounded-md flex flex-col items-center "
+              style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+            >
+              <h1
+                className="text-[20px] font-bold font-nikahfix "
+                style={{ color: COLORS_NIKAHFIX.white }}
+              >
+                {hours}
+              </h1>
+
+              <p className="text-[14px] font-nikahfix font-medium">jam</p>
+            </div>
+
+            <div
+              className="p-2 rounded-md flex flex-col items-center "
+              style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+            >
+              <h1
+                className="text-[20px] font-bold font-nikahfix "
+                style={{ color: COLORS_NIKAHFIX.white }}
+              >
+                {minutes}
+              </h1>
+
+              <p className="text-[14px] font-nikahfix font-medium">Menit</p>
+            </div>
+
+            <div
+              className="p-2 rounded-md flex flex-col items-center "
+              style={{ backgroundColor: COLORS_NIKAHFIX.red }}
+            >
+              <h1
+                className="text-[20px] font-bold font-nikahfix "
+                style={{ color: COLORS_NIKAHFIX.white }}
+              >
+                {seconds}
+              </h1>
+
+              <p className="text-[14px] font-nikahfix font-medium">Detik</p>
+            </div>
+          </div>
+        </AnimatedMotion>
+
+        <AnimatedMotion duration={2}>
+          <button
+            onClick={addToGoogleCalendar}
+            className="py-2.5 rounded-3xl w-full text-[16px] font-medium"
             style={{ backgroundColor: COLORS_NIKAHFIX.red }}
           >
-            <h1
-              className="text-[20px] font-bold font-nikahfix "
-              style={{ color: COLORS_NIKAHFIX.white }}
-            >
-              {days}
-            </h1>
-
-            <p className="text-[14px] font-nikahfix font-medium">Hari</p>
-          </div>
-
-          <div
-            className="p-2 rounded-md flex flex-col items-center "
-            style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-          >
-            <h1
-              className="text-[20px] font-bold font-nikahfix "
-              style={{ color: COLORS_NIKAHFIX.white }}
-            >
-              {hours}
-            </h1>
-
-            <p className="text-[14px] font-nikahfix font-medium">jam</p>
-          </div>
-
-          <div
-            className="p-2 rounded-md flex flex-col items-center "
-            style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-          >
-            <h1
-              className="text-[20px] font-bold font-nikahfix "
-              style={{ color: COLORS_NIKAHFIX.white }}
-            >
-              {minutes}
-            </h1>
-
-            <p className="text-[14px] font-nikahfix font-medium">Menit</p>
-          </div>
-
-          <div
-            className="p-2 rounded-md flex flex-col items-center "
-            style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-          >
-            <h1
-              className="text-[20px] font-bold font-nikahfix "
-              style={{ color: COLORS_NIKAHFIX.white }}
-            >
-              {seconds}
-            </h1>
-
-            <p className="text-[14px] font-nikahfix font-medium">Detik</p>
-          </div>
-        </div>
-
-        <button
-          onClick={addToGoogleCalendar}
-          className="py-2.5 rounded-3xl w-full text-[16px] font-medium"
-          style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-        >
-          Add to Calendar
-        </button>
+            Add to Calendar
+          </button>
+        </AnimatedMotion>
       </div>
     </section>
   );

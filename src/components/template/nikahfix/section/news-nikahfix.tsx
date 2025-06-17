@@ -6,7 +6,13 @@ import Image from "next/image";
 
 // ** Constants
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Types
 import { INikahfixSection2 } from "@/types/nikahfix";
+
+// ** Import Animation
+import AnimatedMotion from "@/components/animation/animated-motion";
+import FadeMotion from "@/components/animation/fade-motion";
 
 export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
   return (
@@ -14,20 +20,28 @@ export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
       className=" pt-10 px-6 space-y-7 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <h1 className="font-nikahfix font-semibold text-[24px]">BREAKING NEWS</h1>
+      <AnimatedMotion duration={2} delay={1}>
+        <h1 className="font-nikahfix font-semibold text-[24px]">
+          BREAKING NEWS
+        </h1>
+      </AnimatedMotion>
 
-      <Image
-        src={data.image}
-        alt="breaking-news"
-        width={300}
-        height={300}
-        className="w-full  object-cover"
-      />
+      <FadeMotion duration={2} delay={1}>
+        <Image
+          src={data.image}
+          alt="breaking-news"
+          width={300}
+          height={300}
+          className="w-full  object-cover"
+        />
+      </FadeMotion>
 
-      <div
-        dangerouslySetInnerHTML={{ __html: data.text }}
-        className="space-y-6 font-nikahfix text-[16px]"
-      />
+      <AnimatedMotion duration={2}>
+        <div
+          dangerouslySetInnerHTML={{ __html: data.text }}
+          className="space-y-6 font-nikahfix text-[16px]"
+        />
+      </AnimatedMotion>
     </section>
   );
 }

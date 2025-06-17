@@ -15,8 +15,12 @@ import TrendingNikahfix from "./section/trending-nikahfix";
 import RSVPNikahfix from "./section/RSVP-nikahfix";
 import GiftNikahfix from "./section/gift-nikahfix";
 import FooterNikahfix from "./section/footer-nikahfix";
-import { INikahfix } from "@/types/nikahfix";
+
+// ** Lib
 import { scroller } from "react-scroll";
+
+// ** Types
+import { INikahfix } from "@/types/nikahfix";
 
 export default function Nikahfix({ data }: { data: INikahfix }) {
   const [to, setTo] = React.useState<string[]>([]);
