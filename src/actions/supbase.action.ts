@@ -1,7 +1,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase";
-import { GuestResponse, NikahfixResponse } from "@/types/nikahfix";
+import { Guest } from "@/types/guest.type";
+import { NikahfixResponse } from "@/types/nikahfix.type";
 
 /**
  * Get customer data by name key
@@ -37,9 +38,7 @@ export async function getDataCustomer(
  * @param key - Customer identifier to filter guests
  * @returns Array of guest data or null if error
  */
-export async function getDataGuest(
-  key: string
-): Promise<GuestResponse[] | null> {
+export async function getDataGuest(key: string): Promise<Guest[] | null> {
   try {
     const supabase = await createClient();
 

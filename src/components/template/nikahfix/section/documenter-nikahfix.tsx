@@ -9,7 +9,7 @@ import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
 
 // ** Import Types
-import { INikahfixSection4 } from "@/types/nikahfix";
+import { INikahfixSection4 } from "@/types/nikahfix.type";
 
 // ** Import Animation
 import FadeMotion from "@/components/animation/fade-motion";

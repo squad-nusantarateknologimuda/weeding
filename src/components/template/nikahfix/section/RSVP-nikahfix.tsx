@@ -22,11 +22,11 @@ import {
 } from "@/components/ui/select";
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
-import { GuestResponse } from "@/types/nikahfix";
 import { submitGuestRSVP } from "@/actions/supbase.action";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { containsBadWords, formatDate, formatName } from "@/lib/utils";
+import { Guest } from "@/types/guest.type";
 
 const validationSchema = Yup.object().shape({
   nama: Yup.string()
@@ -57,7 +57,7 @@ export default function RSVPNikahfix({
   id,
   name,
 }: {
-  guest: GuestResponse[];
+  guest: Guest[];
   id: string;
   name: string[];
 }) {

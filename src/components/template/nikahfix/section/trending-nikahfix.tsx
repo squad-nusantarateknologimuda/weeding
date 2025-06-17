@@ -10,7 +10,7 @@ import Image from "next/image";
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
 import { ImageModal } from "@/components/ui/modal-image";
-import { INikahfixSection7Item } from "@/types/nikahfix";
+import { INikahfixSection7Item } from "@/types/nikahfix.type";
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
 

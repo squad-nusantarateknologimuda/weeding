@@ -9,7 +9,7 @@ import Image from "next/image";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
-import { INikahfixGift } from "@/types/nikahfix";
+import { INikahfixGift } from "@/types/nikahfix.type";
 
 // ** Import Animation
 import AnimatedMotion from "@/components/animation/animated-motion";
