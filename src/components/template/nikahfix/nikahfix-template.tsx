@@ -17,7 +17,7 @@ import GiftNikahfix from "./section/gift-nikahfix";
 import FooterNikahfix from "./section/footer-nikahfix";
 
 // ** Types
-import { GuestResponse, INikahfix } from "@/types/nikahfix";
+import { INikahfix } from "@/types/nikahfix.type";
 
 // ** UI
 import FloatingMusic from "@/components/ui/floating-music";
@@ -25,16 +25,14 @@ import FloatingMusic from "@/components/ui/floating-music";
 // ** Hooks
 import { useParamsName } from "@/hooks/use-params-name";
 import { useInvitation } from "@/hooks/use-invitation";
-
-// ** Lib
-import { scroller } from "react-scroll";
+import { Guest } from "@/types/guest.type";
 
 export default function Nikahfix({
   data,
   guest,
 }: {
   data: INikahfix;
-  guest: GuestResponse[];
+  guest: Guest[];
 }) {
   const invitation_name = useParamsName();
   const {
@@ -43,13 +41,7 @@ export default function Nikahfix({
     audioRef,
     openInvitation,
     handleOpenInvitation,
-  } = useInvitation(true, () => {
-    scroller.scrollTo("invitation", {
-      duration: 1000,
-      delay: 100,
-      smooth: true,
-    });
-  });
+  } = useInvitation();
 
   return (
     <main className={`bg-black h-screens`}>

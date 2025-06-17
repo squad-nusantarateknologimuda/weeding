@@ -8,7 +8,7 @@ import Image from "next/image";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
 
 // ** Import Types
-import { INikahfixSection2 } from "@/types/nikahfix";
+import { INikahfixSection2 } from "@/types/nikahfix.type";
 
 // ** Import Animation
 import AnimatedMotion from "@/components/animation/animated-motion";

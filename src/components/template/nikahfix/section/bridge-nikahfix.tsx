@@ -6,7 +6,7 @@ import Image from "next/image";
 
 // ** Constants
 import { COLORS_NIKAHFIX } from "@/constans/colors";
-import { INikahfixSection5 } from "@/types/nikahfix";
+import { INikahfixSection5 } from "@/types/nikahfix.type";
 // ** Import Icons
 import { FaInstagram } from "react-icons/fa";
 import Link from "next/link";

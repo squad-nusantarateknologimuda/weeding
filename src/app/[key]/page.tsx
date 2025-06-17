@@ -8,8 +8,8 @@ import { Metadata } from "next";
 import BaseTempalte from "@/components/template/base";
 
 // ** Import Types
-import { GuestResponse } from "@/types/nikahfix";
 import { getDataCustomer, getDataGuest } from "@/actions/supbase.action";
+import { Guest } from "@/types/guest.type";
 
 export async function generateMetadata({
   params,
@@ -87,7 +87,7 @@ export default async function Home({
     <div>
       <BaseTempalte
         data={data?.data as { template: string }}
-        guest={guest as GuestResponse[]}
+        guest={guest as Guest[]}
       />
     </div>
   );

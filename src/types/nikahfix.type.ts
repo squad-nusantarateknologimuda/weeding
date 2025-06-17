@@ -87,12 +87,3 @@ export interface NikahfixResponse {
   updated_at: string;
   data: INikahfix;
 }
-
-export interface GuestResponse {
-  id: number;
-  nama: string;
-  comment: string;
-  created_at: string;
-  customer: string;
-  kehadiran: "hadir" | "tidak_hadir";
-}

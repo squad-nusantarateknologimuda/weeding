@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
+import { scroller } from "react-scroll";
 
 interface UseInvitationReturn {
   isPlaying: boolean;
@@ -10,10 +11,7 @@ interface UseInvitationReturn {
   handleOpenInvitation: () => void;
 }
 
-export function useInvitation(
-  shouldAutoPlay: boolean = false,
-  scrollToSection?: () => void
-): UseInvitationReturn {
+export function useInvitation(): UseInvitationReturn {
   const [isPlaying, setIsPlaying] = useState(false);
   const [openInvitation, setOpenInvitation] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -44,10 +42,8 @@ export function useInvitation(
       if (!audioRef.current) return;
 
       try {
-        if (shouldAutoPlay) {
-          await audioRef.current.play();
-          setIsPlaying(true);
-        }
+        await audioRef.current.play();
+        setIsPlaying(true);
       } catch (error) {
         console.error("Auto-play was prevented:", error);
       }
@@ -55,10 +51,14 @@ export function useInvitation(
 
     initializeAudio();
 
-    if (scrollToSection) {
-      setTimeout(scrollToSection, 100);
-    }
-  }, [openInvitation, shouldAutoPlay, scrollToSection]);
+    setTimeout(() => {
+      scroller.scrollTo("invitation", {
+        duration: 1000,
+        delay: 100,
+        smooth: true,
+      });
+    }, 100);
+  }, [openInvitation]);
 
   return {
     isPlaying,

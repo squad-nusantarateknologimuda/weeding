@@ -7,25 +7,25 @@ import React from "react";
 import Amazon from "./amazon/amazon-template";
 import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
+import { Guest } from "@/types/guest.type";
 
 // ** Import Types
-import { GuestResponse } from "@/types/nikahfix";
 
 const templateComponents: Record<
   string,
-  React.ComponentType<{ data: unknown; guest: GuestResponse[] }>
+  React.ComponentType<{ data: unknown; guest: Guest[] }>
 > = {
   Nikahfix: Nikahfix as React.ComponentType<{
     data: unknown;
-    guest: GuestResponse[];
+    guest: Guest[];
   }>,
   Amazon: Amazon as React.ComponentType<{
     data: unknown;
-    guest: GuestResponse[];
+    guest: Guest[];
   }>,
   Cindra: Cindra as React.ComponentType<{
     data: unknown;
-    guest: GuestResponse[];
+    guest: Guest[];
   }>,
 };
 
@@ -34,7 +34,7 @@ export default function BaseTemplate({
   guest,
 }: {
   data: { template: string };
-  guest: GuestResponse[];
+  guest: Guest[];
 }) {
   if (!data) {
     return null;
