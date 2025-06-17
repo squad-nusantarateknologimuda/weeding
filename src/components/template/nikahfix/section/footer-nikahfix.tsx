@@ -12,7 +12,7 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
 
-export default function FooterNikahfix() {
+export default function FooterNikahfix({ name }: { name: string }) {
   return (
     <section
       className="px-6 pt-7 pb-10 flex flex-col justify-between gap-10 font-nikahfix"
@@ -44,7 +44,7 @@ export default function FooterNikahfix() {
 
         <AnimatedMotion duration={2}>
           <h1 className="text-[24px] font-nikahfix font-semibold text-center">
-            RISKA & OBBY
+            {name}
           </h1>
         </AnimatedMotion>
       </div>

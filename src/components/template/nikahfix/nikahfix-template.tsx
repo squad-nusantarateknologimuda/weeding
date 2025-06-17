@@ -94,7 +94,7 @@ export default function Nikahfix({
 
             <GiftNikahfix data={data.gift} />
 
-            <FooterNikahfix />
+            <FooterNikahfix name={data.pengantin} />
           </>
         )}
       </main>
