@@ -12,7 +12,7 @@ export default function CountdownCindra() {
   });
 
   useEffect(() => {
-    const targetDate = new Date("2025-06-21T00:00:00").getTime();
+    const targetDate = new Date("2025-06-21T10:00:00.000Z").getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
