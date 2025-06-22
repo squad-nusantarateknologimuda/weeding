@@ -4,6 +4,7 @@ export interface INikahfixSection1 {
 }
 
 export interface INikahfixGift {
+  bank: string;
   an: string;
   rekening: string;
 }
@@ -71,7 +72,7 @@ export interface INikahfix {
   pengantin: string;
   metadata: IMetadata;
   section_1: INikahfixSection1;
-  gift: INikahfixGift;
+  gift: INikahfixGift[];
   section_2: INikahfixSection2;
   section_3: INikahfixSection3;
   section_4: INikahfixSection4;

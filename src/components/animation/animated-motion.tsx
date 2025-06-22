@@ -10,6 +10,7 @@ interface AnimatedMotionProps {
   delay?: number;
   direction?: "up" | "down" | "left" | "right";
   distance?: number;
+  enableBlur?: boolean;
 }
 
 export default function AnimatedMotion({
@@ -18,23 +19,44 @@ export default function AnimatedMotion({
   duration = 0.5,
   delay = 0,
   direction = "up",
-  distance = 30, // Reduced distance for smoother animation
+  distance = 30,
+  enableBlur = false,
 }: AnimatedMotionProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 }); // Reduced threshold for earlier triggering
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   const getInitialPosition = () => {
     switch (direction) {
       case "up":
-        return { y: distance, opacity: 0, filter: "blur(10px)" };
+        return {
+          y: distance,
+          opacity: 0,
+          filter: enableBlur ? "blur(5px)" : "none",
+        };
       case "down":
-        return { y: -distance, opacity: 0, filter: "blur(10px)" };
+        return {
+          y: -distance,
+          opacity: 0,
+          filter: enableBlur ? "blur(5px)" : "none",
+        };
       case "left":
-        return { x: distance, opacity: 0, filter: "blur(10px)" };
+        return {
+          x: distance,
+          opacity: 0,
+          filter: enableBlur ? "blur(5px)" : "none",
+        };
       case "right":
-        return { x: -distance, opacity: 0, filter: "blur(10px)" };
+        return {
+          x: -distance,
+          opacity: 0,
+          filter: enableBlur ? "blur(5px)" : "none",
+        };
       default:
-        return { y: distance, opacity: 0, filter: "blur(10px)" };
+        return {
+          y: distance,
+          opacity: 0,
+          filter: enableBlur ? "blur(5px)" : "none",
+        };
     }
   };
 
@@ -42,12 +64,12 @@ export default function AnimatedMotion({
     switch (direction) {
       case "up":
       case "down":
-        return { y: 0, opacity: 1, filter: "blur(0px)" };
+        return { y: 0, opacity: 1, filter: "none" };
       case "left":
       case "right":
-        return { x: 0, opacity: 1, filter: "blur(0px)" };
+        return { x: 0, opacity: 1, filter: "none" };
       default:
-        return { y: 0, opacity: 1, filter: "blur(0px)" };
+        return { y: 0, opacity: 1, filter: "none" };
     }
   };
 
@@ -60,7 +82,7 @@ export default function AnimatedMotion({
       transition={{
         duration: duration,
         delay: delay,
-        ease: "easeOut", // Changed to simpler easing
+        ease: "easeOut",
       }}
       className={className}
     >
