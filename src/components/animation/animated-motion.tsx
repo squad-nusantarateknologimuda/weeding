@@ -26,15 +26,15 @@ export default function AnimatedMotion({
   const getInitialPosition = () => {
     switch (direction) {
       case "up":
-        return { y: distance, opacity: 0 }; // Removed blur filter
+        return { y: distance, opacity: 0, filter: "blur(10px)" };
       case "down":
-        return { y: -distance, opacity: 0 };
+        return { y: -distance, opacity: 0, filter: "blur(10px)" };
       case "left":
-        return { x: distance, opacity: 0 };
+        return { x: distance, opacity: 0, filter: "blur(10px)" };
       case "right":
-        return { x: -distance, opacity: 0 };
+        return { x: -distance, opacity: 0, filter: "blur(10px)" };
       default:
-        return { y: distance, opacity: 0 };
+        return { y: distance, opacity: 0, filter: "blur(10px)" };
     }
   };
 
@@ -42,12 +42,12 @@ export default function AnimatedMotion({
     switch (direction) {
       case "up":
       case "down":
-        return { y: 0, opacity: 1 };
+        return { y: 0, opacity: 1, filter: "blur(0px)" };
       case "left":
       case "right":
-        return { x: 0, opacity: 1 };
+        return { x: 0, opacity: 1, filter: "blur(0px)" };
       default:
-        return { y: 0, opacity: 1 };
+        return { y: 0, opacity: 1, filter: "blur(0px)" };
     }
   };
 

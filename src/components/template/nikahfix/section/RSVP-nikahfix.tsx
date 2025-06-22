@@ -254,7 +254,13 @@ export default function RSVPNikahfix({
                         {item.nama}
                       </h1>
 
-                      <div className="bg-sky-500 font-nikahfix text-[13px] font-medium rounded-3xl px-2 h-5 flex items-center justify-center shrink-0">
+                      <div
+                        className={`font-nikahfix text-[13px] font-medium rounded-3xl px-2 h-5 flex items-center justify-center shrink-0 ${
+                          item.kehadiran === "hadir"
+                            ? "bg-green-500"
+                            : "bg-sky-500"
+                        }`}
+                      >
                         {item.kehadiran}
                       </div>
                     </div>

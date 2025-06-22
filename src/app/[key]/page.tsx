@@ -10,6 +10,7 @@ import BaseTempalte from "@/components/template/base";
 // ** Import Types
 import { getDataCustomer, getDataGuest } from "@/actions/supbase.action";
 import { Guest } from "@/types/guest.type";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -81,7 +82,7 @@ export default async function Home({
 
   const guest = await getDataGuest(key);
 
-  if (!data) return <div>Not Found</div>;
+  if (!data) return redirect("/");
 
   return (
     <div>

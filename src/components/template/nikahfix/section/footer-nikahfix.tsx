@@ -50,9 +50,14 @@ export default function FooterNikahfix({ name }: { name: string }) {
       </div>
 
       <AnimatedMotion duration={2}>
-        <p className="text-[16px] font-medium font-nikahfix text-center">
-          Exclusive Design by wedisegnku.com
-        </p>
+        <Image
+          src={`/assets/images/logo/wedesign.png`}
+          alt="wedisignku"
+          width={100}
+          height={100}
+          className="mx-auto"
+          priority
+        />
       </AnimatedMotion>
     </section>
   );
