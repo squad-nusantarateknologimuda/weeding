@@ -35,6 +35,15 @@ export default function TimelineNikahfix({
       const now = new Date();
       const difference = targetDate.getTime() - now.getTime();
 
+      if (difference <= 0) {
+        setDays(0);
+        setHours(0);
+        setMinutes(0);
+        setSeconds(0);
+        clearInterval(interval);
+        return;
+      }
+
       const d = Math.floor(difference / (1000 * 60 * 60 * 24));
       const h = Math.floor(
         (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)

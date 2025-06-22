@@ -22,9 +22,13 @@ export default function FadeMotion({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0, filter: "blur(10px)" }}
+      animate={
+        isInView
+          ? { opacity: 1, filter: "blur(0px)" }
+          : { opacity: 0, filter: "blur(10px)" }
+      }
+      exit={{ opacity: 0, filter: "blur(10px)" }}
       transition={{
         duration: duration,
         delay: delay,

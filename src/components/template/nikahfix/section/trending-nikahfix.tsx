@@ -14,60 +14,6 @@ import { INikahfixSection7Item } from "@/types/nikahfix.type";
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
 
-interface TrendingItem {
-  src: string;
-  alt: string;
-  isBrideFavorite: boolean;
-}
-
-const trendingData: TrendingItem[] = [
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-1.svg`,
-    alt: "Trending Image 1",
-    isBrideFavorite: true,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-2.svg`,
-    alt: "Trending Image 2",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-1.svg`,
-    alt: "Trending Image 3",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-2.svg`,
-    alt: "Trending Image 4",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-1.svg`,
-    alt: "Trending Image 5",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-2.svg`,
-    alt: "Trending Image 6",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-2.svg`,
-    alt: "Trending Image 7",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-1.svg`,
-    alt: "Trending Image 8",
-    isBrideFavorite: false,
-  },
-  {
-    src: `${BASE_URL_NIKAHFIX}/contens/trending-2.svg`,
-    alt: "Trending Image 9",
-    isBrideFavorite: false,
-  },
-];
-
 export default function TrendingNikahfix({
   data,
 }: {
@@ -79,23 +25,23 @@ export default function TrendingNikahfix({
 
   const handleImageClick = useCallback(
     (index: number) => {
-      const imageSrc = trendingData[index].src;
+      const imageSrc = data[index].src;
 
       if (!loadedImages.has(imageSrc)) {
         setImageLoading(true);
       }
       setSelectedImage(index);
     },
-    [loadedImages]
+    [data, loadedImages]
   );
 
   const handleImageLoad = useCallback(() => {
     if (selectedImage !== null) {
-      const currentImageSrc = trendingData[selectedImage].src;
+      const currentImageSrc = data[selectedImage].src;
       setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
     }
     setImageLoading(false);
-  }, [selectedImage]);
+  }, [data, selectedImage]);
 
   return (
     <section
@@ -152,7 +98,7 @@ export default function TrendingNikahfix({
         <ImageModal
           selectedImage={selectedImage}
           onClose={() => setSelectedImage(null)}
-          images={trendingData}
+          images={data}
           imageLoading={imageLoading}
           onImageLoad={handleImageLoad}
         />
