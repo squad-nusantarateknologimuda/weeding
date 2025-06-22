@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ colorScheme: "light only" }}>
+    <html lang="en">
       <head>
         <meta name="color-scheme" content="light"></meta>
       </head>
