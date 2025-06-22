@@ -8,6 +8,7 @@ interface FadeProps {
   className?: string;
   duration?: number;
   delay?: number;
+  enableBlur?: boolean;
 }
 
 export default function FadeMotion({
@@ -15,6 +16,7 @@ export default function FadeMotion({
   className,
   duration = 0.5,
   delay = 0,
+  enableBlur = false,
 }: FadeProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -22,13 +24,22 @@ export default function FadeMotion({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, filter: "blur(10px)" }}
+      initial={{
+        opacity: 0,
+        filter: enableBlur ? `blur(5px)` : "none",
+      }}
       animate={
         isInView
-          ? { opacity: 1, filter: "blur(0px)" }
-          : { opacity: 0, filter: "blur(10px)" }
+          ? { opacity: 1, filter: "none" }
+          : {
+              opacity: 0,
+              filter: enableBlur ? `blur(5px)` : "none",
+            }
       }
-      exit={{ opacity: 0, filter: "blur(10px)" }}
+      exit={{
+        opacity: 0,
+        filter: enableBlur ? `blur(5px)` : "none",
+      }}
       transition={{
         duration: duration,
         delay: delay,

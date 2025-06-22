@@ -26,7 +26,7 @@ export default function InvitationNikahfix({
 }) {
   return (
     <section className="h-[100dvh] flex justify-center  gap-5 flex-col items-center">
-      <FadeMotion duration={1}>
+      <FadeMotion enableBlur duration={1}>
         <Image
           src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
           alt="logo"
@@ -39,7 +39,7 @@ export default function InvitationNikahfix({
       </FadeMotion>
 
       <div className="space-y-8">
-        <AnimatedMotion duration={1}>
+        <AnimatedMotion enableBlur duration={1}>
           <div style={{ color: COLORS_NIKAHFIX.white }} className="space-y-4">
             <h1 className="font-nikahfix text-[16px] font-bold text-center">
               THE WEEDING OF
@@ -51,7 +51,7 @@ export default function InvitationNikahfix({
           </div>
         </AnimatedMotion>
 
-        <FadeMotion duration={1}>
+        <FadeMotion enableBlur duration={1}>
           <div className="text-center space-y-10">
             <p
               className="text-[16px] font-nikahfix"
@@ -78,7 +78,7 @@ export default function InvitationNikahfix({
       </div>
 
       {!openInvitation && (
-        <FadeMotion duration={1} delay={1}>
+        <FadeMotion enableBlur duration={1} delay={1}>
           <button
             onClick={handleOpenInvitation}
             className="border px-6 py-2 text-[15px] font-nikahfix font-medium"

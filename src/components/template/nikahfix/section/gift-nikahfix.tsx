@@ -14,12 +14,14 @@ import { INikahfixGift } from "@/types/nikahfix.type";
 // ** Import Animation
 import AnimatedMotion from "@/components/animation/animated-motion";
 
-export default function GiftNikahfix({ data }: { data: INikahfixGift }) {
+export default function GiftNikahfix({ data }: { data: INikahfixGift[] }) {
   const [copied, setCopied] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState(0);
 
-  const handleCopyClick = () => {
-    navigator.clipboard.writeText(data.rekening);
+  const handleCopyClick = (rekening: string, index: number) => {
+    navigator.clipboard.writeText(rekening);
     setCopied(true);
+    setCopiedIndex(index);
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -53,35 +55,38 @@ export default function GiftNikahfix({ data }: { data: INikahfixGift }) {
         </AnimatedMotion>
       </div>
 
-      <AnimatedMotion duration={2}>
-        <div className="bg-[url('/assets/images/nikahfix/contens/bg-card.png')] bg-no-repeat bg-center bg-contain max-w-[310px] h-[184px] mx-auto py-5 px-6 flex flex-col justify-between">
-          <Image
-            src={`${BASE_URL_NIKAHFIX}/logo/bca.svg`}
-            alt="bg-card"
-            width={80}
-            height={41}
-          />
-
-          <div className="space-y-1">
-            <h1 className="font-bold text-shadow-md text-[16px]">
-              {data.rekening}
+      {data.map((item, index) => (
+        <AnimatedMotion duration={2 + index * 0.1} key={index}>
+          <div className="max-w-[310px] h-[190px] mx-auto py-5 px-6 flex flex-col justify-between rounded-[30px] bg-gradient-to-r from-gray-600 to-red-800 shadow-xl text-slate-100 ">
+            <h1 className="text-[18px] font-bold font-nikahfix text-gray-200">
+              Bank {item.bank}
             </h1>
 
-            <button
-              onClick={handleCopyClick}
-              className="bg-white/30 text-white font-semibold text-[12px] py-1 px-3 shadow-lg rounded-3xl"
-            >
-              {copied ? "Tersalin!" : "Salin Rekening"}
-            </button>
-          </div>
+            <div className="space-y-1">
+              <h1 className="font-mono font-bold tracking-wider text-[19px] text-white">
+                {item.rekening}
+              </h1>
 
-          <div className="flex justify-between font-medium">
-            <h1 className=" text-[14px]">an {data.an}</h1>
+              <button
+                onClick={() => handleCopyClick(item.rekening, index)}
+                className="bg-white/20 backdrop-blur-sm text-white font-semibold text-[12px] py-1.5 px-4 shadow-lg rounded-full hover:bg-white/30 transition-colors"
+              >
+                {copied && copiedIndex === index
+                  ? "Tersalin!"
+                  : "Salin Rekening"}
+              </button>
+            </div>
 
-            <p className="text-[12px]">20/06</p>
+            <div className="flex justify-between items-end font-medium">
+              <h1 className="text-[14px]  tracking-wide text-gray-300">
+                an {item.an}
+              </h1>
+
+              <p className="text-[12px] font-mono text-gray-300">20/06</p>
+            </div>
           </div>
-        </div>
-      </AnimatedMotion>
+        </AnimatedMotion>
+      ))}
     </section>
   );
 }

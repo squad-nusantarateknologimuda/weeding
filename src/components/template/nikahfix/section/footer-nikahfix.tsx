@@ -11,11 +11,12 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 // ** Import Animation
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
+import Link from "next/link";
 
 export default function FooterNikahfix({ name }: { name: string }) {
   return (
     <section
-      className="px-6 pt-7 pb-10 flex flex-col justify-between gap-10 font-nikahfix"
+      className="px-6 pt-28 pb-10 flex flex-col justify-between gap-10 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <FadeMotion duration={2}>
@@ -50,14 +51,16 @@ export default function FooterNikahfix({ name }: { name: string }) {
       </div>
 
       <AnimatedMotion duration={2}>
-        <Image
-          src={`/assets/images/logo/wedesign.png`}
-          alt="wedisignku"
-          width={100}
-          height={100}
-          className="mx-auto"
-          priority
-        />
+        <Link href="https://wedesignku.com" target="_blank">
+          <Image
+            src={`/assets/images/logo/wedesign.png`}
+            alt="wedisignku"
+            width={100}
+            height={100}
+            className="mx-auto"
+            priority
+          />
+        </Link>
       </AnimatedMotion>
     </section>
   );
