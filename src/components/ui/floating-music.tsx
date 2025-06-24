@@ -15,12 +15,18 @@ export default function FloatingMusic({
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const invitationSection = document.getElementById("invitation");
+      const invitationHeight = (invitationSection?.offsetHeight || 0) + 500;
 
-      if (currentScrollY > lastScrollY) {
-        // Scrolling down
-        setIsVisible(false);
+      if (currentScrollY > invitationHeight) {
+        // Only hide when scrolling down past the invitation section
+        if (currentScrollY >= lastScrollY) {
+          setIsVisible(false);
+        } else {
+          setIsVisible(true);
+        }
       } else {
-        // Scrolling up
+        // Always show when within invitation section
         setIsVisible(true);
       }
 
@@ -39,9 +45,9 @@ export default function FloatingMusic({
     >
       <button
         onClick={toggleMusic}
-        className="bg-black/70 text-white p-3 rounded-full shadow-xl hover:bg-black/80 
+        className={`bg-black/70 text-white p-3 rounded-full shadow-xl hover:bg-black/80 
           hover:scale-110 active:scale-95 transition-all duration-300 
-          backdrop-blur-lg border border-white/20"
+          backdrop-blur-lg border border-white/20`}
       >
         {isPlaying ? (
           <svg
