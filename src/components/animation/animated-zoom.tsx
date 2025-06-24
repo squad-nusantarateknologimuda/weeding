@@ -67,10 +67,6 @@ export default function AnimatedZoom({
         damping: 25, // Increased damping for less oscillation
         bounce: bounce,
       }}
-      whileHover={{
-        scale: 1.03, // Reduced hover scale
-        transition: { duration: 0.3 }, // Increased hover duration
-      }}
       className={className}
     >
       {children}

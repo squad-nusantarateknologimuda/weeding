@@ -44,7 +44,7 @@ export default function Nikahfix({
   } = useInvitation();
 
   return (
-    <main className={`bg-black h-screens`}>
+    <main className={`bg-black h-screens overflow-hidden`}>
       <audio
         ref={audioRef}
         src="/assets/music/cindra/DC.mp3"
