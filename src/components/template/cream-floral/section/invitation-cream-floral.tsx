@@ -5,6 +5,7 @@ import ImageBackground from "@/components/ui/image-background";
 // ** Import Constans
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function InvitationCreamFloral() {
   return (
@@ -19,19 +20,21 @@ export default function InvitationCreamFloral() {
         url={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
       />
 
-      <div>
-        <Text size={20} font="royalexquisite">
-          Weeding Invitation
-        </Text>
+      <AnimatedZoom type="zoomIn" delay={1}>
+        <div>
+          <Text size={20} font="royalexquisite">
+            Weeding Invitation
+          </Text>
 
-        <Text className="font-bold" size={35} font="newsreader">
-          Nindya & Alvitto
-        </Text>
+          <Text className="font-bold" size={35} font="newsreader">
+            Nindya & Alvitto
+          </Text>
 
-        <Text font="newsreader" size={15}>
-          20 07 2025
-        </Text>
-      </div>
+          <Text font="newsreader" size={15}>
+            20 07 2025
+          </Text>
+        </div>
+      </AnimatedZoom>
 
       <div className="space-y-8">
         <div>
