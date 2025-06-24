@@ -4,7 +4,6 @@ import React from "react";
 // ** Import Constants
 
 // ** Import Templates
-import Amazon from "./amazon/amazon-template";
 import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
 import { Guest } from "@/types/guest.type";
@@ -16,10 +15,6 @@ const templateComponents: Record<
   React.ComponentType<{ data: unknown; guest: Guest[] }>
 > = {
   Nikahfix: Nikahfix as React.ComponentType<{
-    data: unknown;
-    guest: Guest[];
-  }>,
-  Amazon: Amazon as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,

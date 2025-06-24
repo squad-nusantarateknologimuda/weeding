@@ -37,7 +37,7 @@ export const FONT_NIKAHFIX_2 = localFont({
 export const FONT_NEWSREADER = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/newsreader.ttf",
+      path: "../../public/assets/fonts/newsreader.ttf",
       weight: "400",
       style: "normal",
     },
@@ -49,7 +49,7 @@ export const FONT_NEWSREADER = localFont({
 export const FONT_BLACKSWORD = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/blacksword.otf",
+      path: "../../public/assets/fonts/blacksword.otf",
       weight: "400",
       style: "normal",
     },
@@ -61,7 +61,7 @@ export const FONT_BLACKSWORD = localFont({
 export const FONT_ROYALEXQUISITE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/royalexquisite.ttf",
+      path: "../../public/assets/fonts/royalexquisite.ttf",
       weight: "400",
       style: "normal",
     },
@@ -73,7 +73,7 @@ export const FONT_ROYALEXQUISITE = localFont({
 export const FONT_JAVANESE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/javanese.ttf",
+      path: "../../public/assets/fonts/javanese.ttf",
       weight: "400",
       style: "normal",
     },
@@ -85,7 +85,7 @@ export const FONT_JAVANESE = localFont({
 export const FONT_PHOTOGRAPH = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/photograph.ttf",
+      path: "../../public/assets/fonts/photograph.ttf",
       weight: "400",
       style: "normal",
     },
@@ -97,7 +97,7 @@ export const FONT_PHOTOGRAPH = localFont({
 export const FONT_SANSPRO = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/sans-pro.otf",
+      path: "../../public/assets/fonts/sans-pro.otf",
       weight: "400",
       style: "normal",
     },
@@ -109,7 +109,7 @@ export const FONT_SANSPRO = localFont({
 export const FONT_SINGLET = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/singlet.otf",
+      path: "../../public/assets/fonts/singlet.otf",
       weight: "400",
       style: "normal",
     },
@@ -121,7 +121,7 @@ export const FONT_SINGLET = localFont({
 export const FONT_GHOST = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/ghost.otf",
+      path: "../../public/assets/fonts/ghost.otf",
       weight: "400",
       style: "normal",
     },
@@ -133,7 +133,7 @@ export const FONT_GHOST = localFont({
 export const FONT_TIMES = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/times.ttf",
+      path: "../../public/assets/fonts/times.ttf",
       weight: "400",
       style: "normal",
     },
@@ -145,7 +145,7 @@ export const FONT_TIMES = localFont({
 export const FONT_BRITANY = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/britany.ttf",
+      path: "../../public/assets/fonts/britany.ttf",
       weight: "400",
       style: "normal",
     },
@@ -157,7 +157,7 @@ export const FONT_BRITANY = localFont({
 export const FONT_WALLYOZ = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/wallyoz.ttf",
+      path: "../../public/assets/fonts/wallyoz.ttf",
       weight: "400",
       style: "normal",
     },
@@ -169,7 +169,7 @@ export const FONT_WALLYOZ = localFont({
 export const FONT_BEBAS_NEUE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/bebas-neue.ttf",
+      path: "../../public/assets/fonts/bebas-neue.ttf",
       weight: "400",
       style: "normal",
     },
@@ -181,7 +181,7 @@ export const FONT_BEBAS_NEUE = localFont({
 export const FONT_LIBRE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/libre.ttf",
+      path: "../../public/assets/fonts/libre.ttf",
       weight: "400",
       style: "normal",
     },
@@ -193,7 +193,7 @@ export const FONT_LIBRE = localFont({
 export const FONT_SCHIB = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/schib.ttf",
+      path: "../../public/assets/fonts/schib.ttf",
       weight: "400",
       style: "normal",
     },
@@ -205,7 +205,7 @@ export const FONT_SCHIB = localFont({
 export const FONT_MINNION = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/minnion.woff",
+      path: "../../public/assets/fonts/minnion.woff",
       weight: "400",
       style: "normal",
     },
@@ -217,7 +217,7 @@ export const FONT_MINNION = localFont({
 export const FONT_ABE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/abe.ttf",
+      path: "../../public/assets/fonts/abe.ttf",
       weight: "400",
       style: "normal",
     },
@@ -229,11 +229,35 @@ export const FONT_ABE = localFont({
 export const FONT_PARADISE = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/cindra/paradise.ttf",
+      path: "../../public/assets/fonts/paradise.ttf",
       weight: "400",
       style: "normal",
     },
   ],
   variable: "--font-paradise",
+  display: "swap",
+});
+
+export const FONT_CONCEPT = localFont({
+  src: [
+    {
+      path: "../../public/assets/fonts/concept.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-concept",
+  display: "swap",
+});
+
+export const FONT_SFPRO = localFont({
+  src: [
+    {
+      path: "../../public/assets/fonts/sfpro.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-sfpro",
   display: "swap",
 });
