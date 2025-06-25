@@ -6,40 +6,17 @@ import { ImageModal } from "@/components/ui/modal-image";
 import Text from "@/components/ui/text";
 
 // ** Constants
-import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import { useModalImage } from "@/hooks/use-modal-image";
+import { CreamFloralGalleryType } from "@/types/cream-floral.type";
 import Image from "next/image";
 import React from "react";
 
-export default function GalleryCreamFloral() {
-  const galleryImages = [
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-1.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-2.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-1.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-2.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-1.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-2.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-1.svg`,
-    },
-    {
-      src: `${BASE_URL_CREAM_FLORAL}/contents/galery-2.svg`,
-    },
-  ];
-
+export default function GalleryCreamFloral({
+  data,
+}: {
+  data: CreamFloralGalleryType[];
+}) {
   const {
     selectedImage,
     imageLoading,
@@ -47,7 +24,7 @@ export default function GalleryCreamFloral() {
     handleImageLoad,
     setSelectedImage,
   } = useModalImage({
-    data: galleryImages,
+    data: data,
   });
 
   return (
@@ -68,7 +45,7 @@ export default function GalleryCreamFloral() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          {galleryImages.map((image, index) => (
+          {data.map((image, index) => (
             <AnimatedZoom delay={index * 0.1} key={index}>
               <Image
                 onClick={() => handleImageClick(index)}
@@ -86,7 +63,7 @@ export default function GalleryCreamFloral() {
 
       {selectedImage !== null && (
         <ImageModal
-          images={galleryImages}
+          images={data}
           selectedImage={selectedImage}
           onClose={() => setSelectedImage(null)}
           imageLoading={imageLoading}

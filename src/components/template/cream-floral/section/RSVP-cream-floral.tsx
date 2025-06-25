@@ -23,7 +23,7 @@ import { submitGuestRSVP } from "@/actions/supbase.action";
 // ** Utils
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import { guestSchema } from "@/lib/schemas/guest.schema";
-import { formatName } from "@/lib/utils";
+import { formatDate, formatName } from "@/lib/utils";
 
 // ** Formik
 import { Field, Form, Formik } from "formik";
@@ -32,13 +32,16 @@ import { Field, Form, Formik } from "formik";
 import { useRouter } from "next/navigation";
 import React from "react";
 import toast from "react-hot-toast";
+import { Guest } from "@/types/guest.type";
 
 export default function RSVPCreamFloral({
   id,
   name,
+  guest,
 }: {
   id: string;
   name: string[];
+  guest: Guest[];
 }) {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isPending, startTransition] = React.useTransition();
@@ -209,122 +212,41 @@ export default function RSVPCreamFloral({
           </Dialog>
         </div>
 
-        <div className="h-[482px] overflow-y-scroll space-y-5">
-          <div className="p-5  bg-gray-200/50 rounded-[15px] text-left">
-            <div className="space-y-1">
-              <Text
-                font="newsreader"
-                size={20}
-                color={COLORS_CREAM_FLORAL.black}
-              >
-                Alvitto Aprilian Gumay
-              </Text>
-
-              <div className="space-y-2">
+        <div
+          className={`${
+            guest.length > 0 ? "h-[482px]" : "h-0"
+          } overflow-y-scroll space-y-5`}
+        >
+          {guest.map((item) => (
+            <div
+              key={item.id}
+              className="p-5  bg-gray-200/50 rounded-[15px] text-left"
+            >
+              <div className="space-y-1">
                 <Text
                   font="newsreader"
-                  size={15}
+                  size={20}
                   color={COLORS_CREAM_FLORAL.black}
                 >
-                  May your marriage be filled with all the right ingredients: a
-                  heap of love, a dash of humor, a touch or romance and a
-                  spoonful of understanding. May your joy last forever.
-                  Congratulation!🕊️
+                  {item.nama}
                 </Text>
 
-                <Text font="newsreader" size={15} color={"#494949"}>
-                  16 May 2025, 18:00
-                </Text>
+                <div className="space-y-2">
+                  <Text
+                    font="newsreader"
+                    size={15}
+                    color={COLORS_CREAM_FLORAL.black}
+                  >
+                    {item.comment}
+                  </Text>
+
+                  <Text font="newsreader" size={15} color={"#494949"}>
+                    {formatDate(item.created_at)}
+                  </Text>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="p-5  bg-gray-200/50 rounded-[15px] text-left">
-            <div className="space-y-1">
-              <Text
-                font="newsreader"
-                size={20}
-                color={COLORS_CREAM_FLORAL.black}
-              >
-                Alvitto Aprilian Gumay
-              </Text>
-
-              <div className="space-y-2">
-                <Text
-                  font="newsreader"
-                  size={15}
-                  color={COLORS_CREAM_FLORAL.black}
-                >
-                  May your marriage be filled with all the right ingredients: a
-                  heap of love, a dash of humor, a touch or romance and a
-                  spoonful of understanding. May your joy last forever.
-                  Congratulation!🕊️
-                </Text>
-
-                <Text font="newsreader" size={15} color={"#494949"}>
-                  16 May 2025, 18:00
-                </Text>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-5  bg-gray-200/50 rounded-[15px] text-left">
-            <div className="space-y-1">
-              <Text
-                font="newsreader"
-                size={20}
-                color={COLORS_CREAM_FLORAL.black}
-              >
-                Alvitto Aprilian Gumay
-              </Text>
-
-              <div className="space-y-2">
-                <Text
-                  font="newsreader"
-                  size={15}
-                  color={COLORS_CREAM_FLORAL.black}
-                >
-                  May your marriage be filled with all the right ingredients: a
-                  heap of love, a dash of humor, a touch or romance and a
-                  spoonful of understanding. May your joy last forever.
-                  Congratulation!🕊️
-                </Text>
-
-                <Text font="newsreader" size={15} color={"#494949"}>
-                  16 May 2025, 18:00
-                </Text>
-              </div>
-            </div>
-          </div>
-
-          <div className="p-5  bg-gray-200/50 rounded-[15px] text-left">
-            <div className="space-y-1">
-              <Text
-                font="newsreader"
-                size={20}
-                color={COLORS_CREAM_FLORAL.black}
-              >
-                Alvitto Aprilian Gumay
-              </Text>
-
-              <div className="space-y-2">
-                <Text
-                  font="newsreader"
-                  size={15}
-                  color={COLORS_CREAM_FLORAL.black}
-                >
-                  May your marriage be filled with all the right ingredients: a
-                  heap of love, a dash of humor, a touch or romance and a
-                  spoonful of understanding. May your joy last forever.
-                  Congratulation!🕊️
-                </Text>
-
-                <Text font="newsreader" size={15} color={"#494949"}>
-                  16 May 2025, 18:00
-                </Text>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

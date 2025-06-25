@@ -8,12 +8,17 @@ import Text from "@/components/ui/text";
 // ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+import { CreamFloralCeritaCintaType } from "@/types/cream-floral.type";
 
 // ** UI
 import Image from "next/image";
 import React from "react";
 
-export default function CeritaCintaCreamFloral() {
+export default function CeritaCintaCreamFloral({
+  data,
+}: {
+  data: CreamFloralCeritaCintaType;
+}) {
   return (
     <section className="relative">
       <ImageBackground url={`${BASE_URL_CREAM_FLORAL}/contents/bg-1.svg`} />
@@ -54,7 +59,7 @@ export default function CeritaCintaCreamFloral() {
           </AnimatedZoom>
 
           <Image
-            src={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
+            src={data.image}
             alt="cerita-cintaku"
             width={500}
             height={500}
@@ -73,50 +78,17 @@ export default function CeritaCintaCreamFloral() {
         </div>
 
         <div className="space-y-4 text-justify">
-          <AnimatedZoom type="zoomInUp">
-            <Text
-              font="royalexquisite"
-              size={15}
-              color={COLORS_CREAM_FLORAL.black}
-            >
-              Pertemuan pertama kami terjadi di sebuah seminar kampus, dan siapa
-              sangka karena insiden sederhana soal powerbank, obrolan kecil kami
-              berubah menjadi cerita yang panjang. Sejak saat itu, kami mulai
-              saling mengenal lebih dalam, berbagi hari-hari kampus, hingga
-              akhirnya di tahun yang sama, kami menjalin komitmen sebagai
-              sepasang kekasih.
-            </Text>
-          </AnimatedZoom>
-
-          <AnimatedZoom type="zoomInUp">
-            <Text
-              font="royalexquisite"
-              size={15}
-              color={COLORS_CREAM_FLORAL.black}
-            >
-              Pertemuan pertama kami terjadi di sebuah seminar kampus, dan siapa
-              sangka karena insiden sederhana soal powerbank, obrolan kecil kami
-              berubah menjadi cerita yang panjang. Sejak saat itu, kami mulai
-              saling mengenal lebih dalam, berbagi hari-hari kampus, hingga
-              akhirnya di tahun yang sama, kami menjalin komitmen sebagai
-              sepasang kekasih.
-            </Text>
-          </AnimatedZoom>
-
-          <AnimatedZoom type="zoomInUp">
-            <Text
-              font="royalexquisite"
-              size={15}
-              color={COLORS_CREAM_FLORAL.black}
-            >
-              Pertemuan pertama kami terjadi di sebuah seminar kampus, dan siapa
-              sangka karena insiden sederhana soal powerbank, obrolan kecil kami
-              berubah menjadi cerita yang panjang. Sejak saat itu, kami mulai
-              saling mengenal lebih dalam, berbagi hari-hari kampus, hingga
-              akhirnya di tahun yang sama, kami menjalin komitmen sebagai
-              sepasang kekasih.
-            </Text>
-          </AnimatedZoom>
+          {data.cerita.map((item, index) => (
+            <AnimatedZoom key={index} delay={index * 0.2} type="zoomInUp">
+              <Text
+                font="royalexquisite"
+                size={15}
+                color={COLORS_CREAM_FLORAL.black}
+              >
+                {item}
+              </Text>
+            </AnimatedZoom>
+          ))}
         </div>
       </div>
     </section>

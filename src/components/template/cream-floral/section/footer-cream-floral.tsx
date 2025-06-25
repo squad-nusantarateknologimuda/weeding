@@ -12,13 +12,17 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-export default function FooterCreamFloral() {
+export default function FooterCreamFloral({
+  pengantin,
+}: {
+  pengantin: string;
+}) {
   return (
     <section className="py-14 px-10 text-center space-y-8">
       <div className="space-y-3">
         <AnimatedZoom>
           <Text font="newsreader" size={35} color={COLORS_CREAM_FLORAL.black}>
-            Nindya & Alvitto
+            {pengantin}
           </Text>
         </AnimatedZoom>
 

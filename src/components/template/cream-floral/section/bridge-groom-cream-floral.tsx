@@ -15,13 +15,18 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 
 // ** Utils
 import { openLink } from "@/lib/utils";
+import { CreamFloralBrideGroomType } from "@/types/cream-floral.type";
 
-export default function BridgeGroomCreamFloral() {
+export default function BridgeGroomCreamFloral({
+  data,
+}: {
+  data: CreamFloralBrideGroomType;
+}) {
   return (
     <section className="relative bg-gradient-to-b from-[#FFF7EA] to-[#AF9E81]">
       <div className="py-10">
         <ImageBackgroundInner
-          url="/assets/images/cream-floral/contents/bridge-bg.svg"
+          url={data.background}
           className="text-center py-10"
         >
           <AnimatedZoom type="zoomIn">
@@ -38,7 +43,7 @@ export default function BridgeGroomCreamFloral() {
             <div className="space-y-4">
               <AnimatedZoom type="zoomIn">
                 <Image
-                  src={`${BASE_URL_CREAM_FLORAL}/contents/bridge.svg`}
+                  src={data.wanita.image}
                   alt="Bridge & Groom"
                   width={150}
                   height={150}
@@ -52,7 +57,7 @@ export default function BridgeGroomCreamFloral() {
                   color={COLORS_CREAM_FLORAL.yellow}
                   size={25}
                 >
-                  Nindya Putri
+                  {data.wanita.name}
                 </Text>
               </AnimatedZoom>
 
@@ -64,16 +69,20 @@ export default function BridgeGroomCreamFloral() {
                     size={15}
                     className="px-20"
                   >
-                    Anak keempat dari <br /> Bapak Ahyat mullama <br /> & Ibu
-                    Cici Shartani
+                    {data.wanita.desc.split("\n").map((text, index) => (
+                      <React.Fragment key={index}>
+                        {text}
+                        {index !== data.wanita.desc.split("\n").length - 1 && (
+                          <br />
+                        )}
+                      </React.Fragment>
+                    ))}
                   </Text>
                 </AnimatedZoom>
 
                 <AnimatedZoom type="zoomIn">
                   <button
-                    onClick={() =>
-                      openLink("https://www.instagram.com/nindya_putri")
-                    }
+                    onClick={() => openLink(data.wanita.instagram)}
                     className="px-2  rounded-full text-[15px] font-newsreader "
                     style={{
                       backgroundColor: COLORS_CREAM_FLORAL.yellow,
@@ -98,7 +107,7 @@ export default function BridgeGroomCreamFloral() {
               <div className="space-y-4">
                 <AnimatedZoom type="zoomIn">
                   <Image
-                    src={`${BASE_URL_CREAM_FLORAL}/contents/bridge.svg`}
+                    src={data.pria.image}
                     alt="Bridge & Groom"
                     width={150}
                     height={150}
@@ -112,7 +121,7 @@ export default function BridgeGroomCreamFloral() {
                     color={COLORS_CREAM_FLORAL.yellow}
                     size={25}
                   >
-                    Alvitto Gumay
+                    {data.pria.name}
                   </Text>
                 </AnimatedZoom>
 
@@ -124,16 +133,20 @@ export default function BridgeGroomCreamFloral() {
                       size={15}
                       className="px-20"
                     >
-                      Anak keempat dari <br /> Bapak Ahyat mullama <br /> & Ibu
-                      Cici Shartani
+                      {data.pria.desc.split("\n").map((text, index) => (
+                        <React.Fragment key={index}>
+                          {text}
+                          {index !== data.pria.desc.split("\n").length - 1 && (
+                            <br />
+                          )}
+                        </React.Fragment>
+                      ))}
                     </Text>
                   </AnimatedZoom>
 
                   <AnimatedZoom type="zoomIn">
                     <button
-                      onClick={() =>
-                        openLink("https://www.instagram.com/alvittoag")
-                      }
+                      onClick={() => openLink(data.pria.instagram)}
                       className="px-2  rounded-full text-[15px] font-newsreader "
                       style={{
                         backgroundColor: COLORS_CREAM_FLORAL.yellow,

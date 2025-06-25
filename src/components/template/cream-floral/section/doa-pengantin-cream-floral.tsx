@@ -8,12 +8,17 @@ import Text from "@/components/ui/text";
 // ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+import { CreamFloralDoaPengantinType } from "@/types/cream-floral.type";
 
 // ** UI
 import Image from "next/image";
 import React from "react";
 
-export default function DoaPengantinCreamFloral() {
+export default function DoaPengantinCreamFloral({
+  data,
+}: {
+  data: CreamFloralDoaPengantinType;
+}) {
   return (
     <section className="relative">
       <ImageBackground url={`${BASE_URL_CREAM_FLORAL}/contents/bg-1.svg`} />
@@ -21,7 +26,7 @@ export default function DoaPengantinCreamFloral() {
       <div className="py-10 px-10 space-y-8">
         <AnimatedZoom>
           <Image
-            src={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
+            src={data.image}
             alt="cerita-cintaku"
             width={500}
             height={500}
@@ -59,8 +64,7 @@ export default function DoaPengantinCreamFloral() {
               size={24}
               color={COLORS_CREAM_FLORAL.black}
             >
-              بَارَكَ اللهُ لَكَ أَوْ بَارَكَ اللَّهُ عَلَيْكَ وَجَمَعَ
-              بَيْنَكُمَا فِي خَيْرٍ
+              {data.doa}
             </Text>
           </AnimatedZoom>
 
@@ -70,8 +74,7 @@ export default function DoaPengantinCreamFloral() {
               size={15}
               color={COLORS_CREAM_FLORAL.black}
             >
-              “Semoga Allah memberkahimu dalam suka dan duka dan semoga Allah
-              mengumpulkan kalian berdua di dalam kebaikan.”
+              {data.arti}
             </Text>
           </AnimatedZoom>
         </div>

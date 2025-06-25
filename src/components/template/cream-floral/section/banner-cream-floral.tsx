@@ -12,7 +12,15 @@ import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
 
-export default function BannerCreamFloral() {
+export default function BannerCreamFloral({
+  video,
+  pengantin,
+  tanggal_pernikahan,
+}: {
+  video: string;
+  pengantin: string;
+  tanggal_pernikahan: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -20,6 +28,8 @@ export default function BannerCreamFloral() {
       videoRef.current.play();
     }
   }, []);
+
+  const tanggal = new Date(tanggal_pernikahan);
 
   return (
     <section
@@ -32,7 +42,7 @@ export default function BannerCreamFloral() {
         playsInline
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover -z-50"
-        src="/assets/videos/cream-floral/banner-invitation.mp4"
+        src={video}
       />
 
       <div className="xs:-mt-14">
@@ -50,7 +60,7 @@ export default function BannerCreamFloral() {
         <div className="space-y-4 mt-9">
           <AnimatedZoom type="zoomInUp" delay={12.2}>
             <Text font="paradise" size={55} color={COLORS_CREAM_FLORAL.yellow}>
-              Nindya
+              {pengantin.split("&")[0].trim()}
             </Text>
           </AnimatedZoom>
 
@@ -66,7 +76,7 @@ export default function BannerCreamFloral() {
 
           <AnimatedZoom type="zoomInUp" delay={12.6}>
             <Text font="paradise" size={55} color={COLORS_CREAM_FLORAL.yellow}>
-              Alvitto
+              {pengantin.split("&")[1].trim()}
             </Text>
           </AnimatedZoom>
 
@@ -77,7 +87,7 @@ export default function BannerCreamFloral() {
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                20
+                {tanggal.getUTCMonth() + 1}
               </Text>
               <Line vertical width={1.5} height={16} />
 
@@ -86,7 +96,7 @@ export default function BannerCreamFloral() {
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                07
+                {tanggal.getUTCDate()}
               </Text>
 
               <Line vertical width={1.5} height={16} />
@@ -96,7 +106,7 @@ export default function BannerCreamFloral() {
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                2025
+                {tanggal.getFullYear()}
               </Text>
             </div>
           </AnimatedZoom>

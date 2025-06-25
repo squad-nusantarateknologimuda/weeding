@@ -3,20 +3,26 @@ import Text from "@/components/ui/text";
 import ImageBackground from "@/components/ui/image-background";
 
 // ** Import Constans
-import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import AnimatedZoom from "@/components/animation/animated-zoom";
 import { formatName } from "@/lib/utils";
 import FadeMotion from "@/components/animation/fade-motion";
+import { CreamFloralInvitationType } from "@/types/cream-floral.type";
 
 export default function InvitationCreamFloral({
   tamu,
   openInvitation,
   handleOpenInvitation,
+  data,
+  pengantin,
+  tanggal_pernikahan,
 }: {
   tamu: string[];
   openInvitation: boolean;
   handleOpenInvitation: () => void;
+  data: CreamFloralInvitationType;
+  pengantin: string;
+  tanggal_pernikahan: string;
 }) {
   return (
     <section
@@ -24,11 +30,7 @@ export default function InvitationCreamFloral({
       px-5 text-center"
       style={{ color: COLORS_CREAM_FLORAL.white }}
     >
-      <ImageBackground
-        isDark
-        opacity={0.7}
-        url={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
-      />
+      <ImageBackground isDark opacity={0.7} url={data.image} />
 
       <AnimatedZoom type="zoomInUp" delay={0.5}>
         <div>
@@ -37,11 +39,18 @@ export default function InvitationCreamFloral({
           </Text>
 
           <Text className="font-bold" size={35} font="newsreader">
-            Nindya & Alvitto
+            {pengantin}
           </Text>
 
           <Text font="newsreader" size={15}>
-            20 07 2025
+            {new Date(tanggal_pernikahan)
+              .toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+              })
+              .split("/")
+              .join(" ")}
           </Text>
         </div>
       </AnimatedZoom>

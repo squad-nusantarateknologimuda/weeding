@@ -14,11 +14,35 @@ import { useCountdown } from "@/hooks/use-countdown";
 
 // ** Utils
 import { addToGoogleCalendar } from "@/lib/utils";
+import { CreamFloralAkadResepsiType } from "@/types/cream-floral.type";
 
 import React from "react";
 
-export default function CountdownCreamFloral() {
-  const { days, hours, minutes, seconds } = useCountdown("2026-07-01T00:00:00");
+export default function CountdownCreamFloral({
+  tanggal,
+  akad_resepsi,
+  pengantin,
+}: {
+  tanggal: string;
+  akad_resepsi: CreamFloralAkadResepsiType;
+  pengantin: string;
+}) {
+  const { days, hours, minutes, seconds } = useCountdown(tanggal);
+
+  const formatTanggal = (tanggal: string) => {
+    const date = new Date(tanggal);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+  };
+
+  const formatWaktu = (waktu: string) => {
+    const date = new Date(waktu);
+    const hour = date.getHours().toString().padStart(2, "0");
+    const minute = date.getMinutes().toString().padStart(2, "0");
+    return `${hour}:${minute}`;
+  };
 
   return (
     <section className="relative h-[609px] flex flex-col   justify-end py-16 px-5">
@@ -114,17 +138,17 @@ export default function CountdownCreamFloral() {
           <button
             onClick={() =>
               addToGoogleCalendar(
-                "2026-07-01T00:00:00",
-                "Alvitto & Nindya",
+                akad_resepsi.resepsi.tanggal,
+                pengantin,
                 {
-                  tanggal: "2026-07-01",
-                  waktu: "00:00",
-                  lokasi: "Jl. Imam Bonjol",
+                  tanggal: formatTanggal(akad_resepsi.akad.tanggal),
+                  waktu: formatWaktu(akad_resepsi.akad.tanggal),
+                  lokasi: akad_resepsi.akad.lokasi,
                 },
                 {
-                  tanggal: "2026-07-01",
-                  waktu: "00:00",
-                  lokasi: "Jl. Imam Bonjol",
+                  tanggal: formatTanggal(akad_resepsi.resepsi.tanggal),
+                  waktu: formatWaktu(akad_resepsi.resepsi.tanggal),
+                  lokasi: akad_resepsi.resepsi.lokasi,
                 }
               )
             }

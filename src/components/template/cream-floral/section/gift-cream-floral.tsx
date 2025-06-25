@@ -9,12 +9,19 @@ import Text from "@/components/ui/text";
 // ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+import { useCopy } from "@/hooks/use-copy";
+import { CreamFloralGiftType } from "@/types/cream-floral.type";
 
 // ** UI
 import Image from "next/image";
 import React from "react";
 
-export default function GiftCreamFloral() {
+export default function GiftCreamFloral({
+  data,
+}: {
+  data: CreamFloralGiftType[];
+}) {
+  const { copied, copiedIndex, handleCopy } = useCopy();
   return (
     <section className="bg-gradient-to-b  from-[#FFF7EA] to-[#AF9E81]">
       <div className="pt-8 pb-16 px-14 space-y-10">
@@ -50,57 +57,38 @@ export default function GiftCreamFloral() {
         </div>
 
         <div className="space-y-8">
-          <AnimatedZoom type="zoomInUp">
-            <div className="max-w-[310px] h-[190px] mx-auto py-5 px-6 flex flex-col justify-between rounded-[30px] bg-gradient-to-tr from-gray-600 to-[#E6CD9F] shadow-inner text-slate-100 ">
-              <h1 className="text-[18px] font-bold font-nikahfix text-gray-200">
-                Bank Mandiri
-              </h1>
-
-              <div className="space-y-1">
-                <h1 className="font-mono font-bold tracking-wider text-[19px] text-white">
-                  123456789
+          {data.map((item, index) => (
+            <AnimatedZoom key={index} delay={index * 0.2} type="zoomInUp">
+              <div className="max-w-[310px] h-[190px] mx-auto py-5 px-6 flex flex-col justify-between rounded-[30px] bg-gradient-to-tr from-gray-600 to-[#E6CD9F] shadow-inner text-slate-100 ">
+                <h1 className="text-[18px] font-bold font-nikahfix text-gray-200">
+                  Bank {item.bank}
                 </h1>
 
-                <button className="bg-white/20 backdrop-blur-sm text-white font-semibold text-[12px] py-1.5 px-4 shadow-lg rounded-full hover:bg-white/30 transition-colors">
-                  Salin Rekening
-                </button>
+                <div className="space-y-1">
+                  <h1 className="font-mono font-bold tracking-wider text-[19px] text-white">
+                    {item.rekening}
+                  </h1>
+
+                  <button
+                    onClick={() => handleCopy(item.rekening, index)}
+                    className="bg-white/20 backdrop-blur-sm text-white font-semibold text-[12px] py-1.5 px-4 shadow-lg rounded-full hover:bg-white/30 transition-colors"
+                  >
+                    {copied && copiedIndex === index
+                      ? "Tersalin!"
+                      : "Salin Rekening"}
+                  </button>
+                </div>
+
+                <div className="flex justify-between items-end font-medium">
+                  <h1 className="text-[14px]  tracking-wide text-gray-200">
+                    an {item.an}
+                  </h1>
+
+                  <p className="text-[12px] font-mono text-gray-100">20/06</p>
+                </div>
               </div>
-
-              <div className="flex justify-between items-end font-medium">
-                <h1 className="text-[14px]  tracking-wide text-gray-200">
-                  an Alvitto
-                </h1>
-
-                <p className="text-[12px] font-mono text-gray-100">20/06</p>
-              </div>
-            </div>
-          </AnimatedZoom>
-
-          <AnimatedZoom type="zoomInUp" delay={0.8}>
-            <div className="max-w-[310px] h-[190px] mx-auto py-5 px-6 flex flex-col justify-between rounded-[30px] bg-gradient-to-tr from-gray-600 to-[#E6CD9F]  shadow-inner text-slate-100 ">
-              <h1 className="text-[18px] font-bold font-nikahfix text-gray-200">
-                Bank Mandiri
-              </h1>
-
-              <div className="space-y-1">
-                <h1 className="font-mono font-bold tracking-wider text-[19px] text-white">
-                  123456789
-                </h1>
-
-                <button className="bg-white/20 backdrop-blur-sm text-white font-semibold text-[12px] py-1.5 px-4 shadow-lg rounded-full hover:bg-white/30 transition-colors">
-                  Salin Rekening
-                </button>
-              </div>
-
-              <div className="flex justify-between items-end font-medium">
-                <h1 className="text-[14px]  tracking-wide text-gray-200">
-                  an Alvitto
-                </h1>
-
-                <p className="text-[12px] font-mono text-gray-100">20/06</p>
-              </div>
-            </div>
-          </AnimatedZoom>
+            </AnimatedZoom>
+          ))}
         </div>
       </div>
     </section>

@@ -11,8 +11,13 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+import { CreamFloralReferensiCintaType } from "@/types/cream-floral.type";
 
-export default function ReferensiCreamFloral() {
+export default function ReferensiCreamFloral({
+  data,
+}: {
+  data: CreamFloralReferensiCintaType;
+}) {
   return (
     <section className="relative">
       <AnimatedZoom type="zoomInRight" className="relative z-[999]">
@@ -39,7 +44,7 @@ export default function ReferensiCreamFloral() {
 
       <div className="pt-16">
         <Image
-          src={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
+          src={data.image}
           alt="image"
           width={297}
           height={430}
@@ -65,9 +70,7 @@ export default function ReferensiCreamFloral() {
             color={COLORS_CREAM_FLORAL.black}
             className="px-16"
           >
-            وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا
-            لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً
-            ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ
+            {data.ayat}
           </Text>
         </AnimatedZoom>
 
@@ -78,11 +81,7 @@ export default function ReferensiCreamFloral() {
             size={15}
             color={COLORS_CREAM_FLORAL.black}
           >
-            “Dan diantara tanda-tanda kekuasaanNya ialah Dia menciptakan untukmu
-            isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa
-            tenteram kepadanya, dan dijadikanNya diantaramu rasa kasih dan
-            sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat
-            tanda-tanda bagi kaum yang berpikir.”
+            {data.arti}
           </Text>
         </AnimatedZoom>
       </div>

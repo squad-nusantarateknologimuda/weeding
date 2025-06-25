@@ -11,11 +11,33 @@ import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 
 // ** Utils
 import { openGoogleMaps } from "@/lib/utils";
+import { CreamFloralAkadResepsiType } from "@/types/cream-floral.type";
 
 import Image from "next/image";
 import React from "react";
 
-export default function AkadResepiCreamFloral() {
+export default function AkadResepiCreamFloral({
+  data,
+}: {
+  data: CreamFloralAkadResepsiType;
+}) {
+  const formatTanggal = (date: Date) => {
+    const hari = date.toLocaleDateString("id-ID", { weekday: "long" });
+    const tanggal = date.getDate();
+    const bulan = date.toLocaleDateString("id-ID", { month: "long" });
+    const tahun = date.getFullYear();
+    const jam = date.toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    return {
+      hari,
+      tanggal: `${tanggal} ${bulan} ${tahun}`,
+      jam,
+    };
+  };
+
   return (
     <section className="relative  bg-gradient-to-b from-[#FFE6BB] to-[#FFDDAB]">
       <div className="py-10 space-y-10">
@@ -31,7 +53,7 @@ export default function AkadResepiCreamFloral() {
           </AnimatedZoom>
 
           <ImageBackgroundInner
-            url="/assets/images/cream-floral/contents/akad-bg.svg"
+            url={data.akad.image}
             className="flex flex-col justify-center items-center h-full px-6 text-center space-y-9 text-white relative z-[1]"
             height={756}
           >
@@ -64,19 +86,19 @@ export default function AkadResepiCreamFloral() {
             <div className="space-y-2">
               <AnimatedZoom>
                 <Text font="royalexquisite" size={20}>
-                  Sabtu
+                  {formatTanggal(new Date(data.akad.tanggal)).hari}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={20} className="font-bold -mt-1">
-                  14 Juni 2025
+                  {formatTanggal(new Date(data.akad.tanggal)).tanggal}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={15}>
-                  Pukul 09.00 WIB
+                  Pukul {formatTanggal(new Date(data.akad.tanggal)).jam} WIB
                 </Text>
               </AnimatedZoom>
             </div>
@@ -101,19 +123,14 @@ export default function AkadResepiCreamFloral() {
 
                 <AnimatedZoom>
                   <Text font="newsreader" size={15} className="px-8">
-                    Jl. Pemuda No.18, RT.8/RW.6, Rawamangun, Kec. Pulo Gadung,
-                    Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13220
+                    {data.akad.lokasi}
                   </Text>
                 </AnimatedZoom>
               </div>
 
               <AnimatedZoom>
                 <button
-                  onClick={() =>
-                    openGoogleMaps(
-                      "https://www.google.com/maps/place/Jl.+Pemuda+No.18,+RT.8%2FRW.6,+Rawamangun,+Kec.+Pulo+Gadung,+Kota+Jakarta+Timur,+Daerah+Khusus+Ibukota+Jakarta+13220"
-                    )
-                  }
+                  onClick={() => openGoogleMaps(data.akad.map)}
                   className="px-9 py-1  rounded-full text-[20px] mx-auto flex justify-center items-center font-royalexquisite bg-"
                   style={{
                     backgroundColor: COLORS_CREAM_FLORAL.yellow,
@@ -153,7 +170,7 @@ export default function AkadResepiCreamFloral() {
           </AnimatedZoom>
 
           <ImageBackgroundInner
-            url="/assets/images/cream-floral/contents/akad-bg.svg"
+            url={data.resepsi.image}
             className="flex flex-col justify-center items-center h-full px-6 text-center space-y-9 text-white relative z-[1]"
             height={756}
           >
@@ -186,19 +203,19 @@ export default function AkadResepiCreamFloral() {
             <div className="space-y-2">
               <AnimatedZoom>
                 <Text font="royalexquisite" size={20}>
-                  Sabtu
+                  {formatTanggal(new Date(data.resepsi.tanggal)).hari}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={20} className="font-bold -mt-1">
-                  14 Juni 2025
+                  {formatTanggal(new Date(data.resepsi.tanggal)).tanggal}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={15}>
-                  Pukul 09.00 WIB
+                  Pukul {formatTanggal(new Date(data.resepsi.tanggal)).jam} WIB
                 </Text>
               </AnimatedZoom>
             </div>
@@ -224,18 +241,14 @@ export default function AkadResepiCreamFloral() {
 
                 <AnimatedZoom>
                   <Text font="newsreader" size={15} className="px-8">
-                    {" "}
-                    Jl. Pemuda No.18, RT.8/RW.6, Rawamangun, Kec. Pulo Gadung,
-                    Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13220
+                    {data.resepsi.lokasi}
                   </Text>
                 </AnimatedZoom>
               </div>
 
               <AnimatedZoom>
                 <button
-                  onClick={() =>
-                    openGoogleMaps("https://goo.gl/maps/1234567890")
-                  }
+                  onClick={() => openGoogleMaps(data.resepsi.map)}
                   className="px-9 py-1  rounded-full text-[20px] mx-auto flex justify-center items-center font-royalexquisite bg-"
                   style={{
                     backgroundColor: COLORS_CREAM_FLORAL.yellow,

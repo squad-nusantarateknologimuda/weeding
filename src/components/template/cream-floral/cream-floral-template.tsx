@@ -18,8 +18,16 @@ import FloatingMusic from "@/components/ui/floating-music";
 // ** Hooks
 import { useParamsName } from "@/hooks/use-params-name";
 import { useInvitation } from "@/hooks/use-invitation";
+import { CreamFloralDataType } from "@/types/cream-floral.type";
+import { Guest } from "@/types/guest.type";
 
-export default function CreamFloralTemplate() {
+export default function CreamFloral({
+  data,
+  guest,
+}: {
+  data: CreamFloralDataType;
+  guest: Guest[];
+}) {
   const invitation_name = useParamsName();
 
   const {
@@ -31,18 +39,16 @@ export default function CreamFloralTemplate() {
   } = useInvitation();
   return (
     <main className="max-w-md mx-auto overflow-hidden">
-      <audio
-        ref={audioRef}
-        src="/assets/music/cindra/DC.mp3"
-        loop
-        preload="auto"
-      />
+      <audio ref={audioRef} src={data.music} loop preload="auto" />
 
       {/* Floating music control */}
       {openInvitation && (
         <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
       )}
       <InvitationCreamFloral
+        data={data.invitation}
+        pengantin={data.pengantin}
+        tanggal_pernikahan={data.tanggal_pernikahan}
         tamu={invitation_name || []}
         openInvitation={openInvitation}
         handleOpenInvitation={handleOpenInvitation}
@@ -50,27 +56,39 @@ export default function CreamFloralTemplate() {
 
       {openInvitation && (
         <>
-          <BannerCreamFloral />
+          <BannerCreamFloral
+            video={data.banner.video}
+            pengantin={data.pengantin}
+            tanggal_pernikahan={data.tanggal_pernikahan}
+          />
 
-          <ReferensiCreamFloral />
+          <ReferensiCreamFloral data={data.referensi_cinta} />
 
-          <BridgeGroomCreamFloral />
+          <BridgeGroomCreamFloral data={data.bridge_groom} />
 
-          <CountdownCreamFloral />
+          <CountdownCreamFloral
+            pengantin={data.pengantin}
+            tanggal={data.tanggal_pernikahan}
+            akad_resepsi={data.akad_resepsi}
+          />
 
-          <AkadResepiCreamFloral />
+          <AkadResepiCreamFloral data={data.akad_resepsi} />
 
-          <GalleryCreamFloral />
+          <GalleryCreamFloral data={data.gallery} />
 
-          <CeritaCintaCreamFloral />
+          <CeritaCintaCreamFloral data={data.cerita_cintaku} />
 
-          <GiftCreamFloral />
+          <GiftCreamFloral data={data.gift} />
 
-          <DoaPengantinCreamFloral />
+          <DoaPengantinCreamFloral data={data.doa_pengantin} />
 
-          <RSVPCreamFloral id={"123"} name={invitation_name || []} />
+          <RSVPCreamFloral
+            id={data.name}
+            name={invitation_name || []}
+            guest={guest || []}
+          />
 
-          <FooterCreamFloral />
+          <FooterCreamFloral pengantin={data.pengantin} />
         </>
       )}
     </main>

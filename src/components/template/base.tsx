@@ -7,6 +7,7 @@ import React from "react";
 import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
 import { Guest } from "@/types/guest.type";
+import CreamFloral from "./cream-floral/cream-floral-template";
 
 // ** Import Types
 
@@ -19,6 +20,10 @@ const templateComponents: Record<
     guest: Guest[];
   }>,
   Cindra: Cindra as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  CreamFloral: CreamFloral as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,
