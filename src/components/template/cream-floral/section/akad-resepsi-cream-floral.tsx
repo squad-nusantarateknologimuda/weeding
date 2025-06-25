@@ -1,9 +1,17 @@
+// ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** UI
 import ImageBackgroundInner from "@/components/ui/image-background-inner";
 import Text from "@/components/ui/text";
+
+// ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+
+// ** Utils
 import { openGoogleMaps } from "@/lib/utils";
+
 import Image from "next/image";
 import React from "react";
 

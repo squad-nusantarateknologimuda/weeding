@@ -1,7 +1,6 @@
 "use client";
 
 // ** Components
-import { useInvitation } from "@/hooks/use-invitation";
 import AkadResepiCreamFloral from "./section/akad-resepsi-cream-floral";
 import BannerCreamFloral from "./section/banner-cream-floral";
 import BridgeGroomCreamFloral from "./section/bridge-groom-cream-floral";
@@ -14,8 +13,11 @@ import GiftCreamFloral from "./section/gift-cream-floral";
 import InvitationCreamFloral from "./section/invitation-cream-floral";
 import ReferensiCreamFloral from "./section/referensi-cream-floral";
 import RSVPCreamFloral from "./section/RSVP-cream-floral";
-import { useParamsName } from "@/hooks/use-params-name";
 import FloatingMusic from "@/components/ui/floating-music";
+
+// ** Hooks
+import { useParamsName } from "@/hooks/use-params-name";
+import { useInvitation } from "@/hooks/use-invitation";
 
 export default function CreamFloralTemplate() {
   const invitation_name = useParamsName();
@@ -66,7 +68,7 @@ export default function CreamFloralTemplate() {
 
           <DoaPengantinCreamFloral />
 
-          <RSVPCreamFloral />
+          <RSVPCreamFloral id={"123"} name={invitation_name || []} />
 
           <FooterCreamFloral />
         </>

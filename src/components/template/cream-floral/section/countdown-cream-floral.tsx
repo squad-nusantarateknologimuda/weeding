@@ -1,12 +1,20 @@
 "use client";
 
+// ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
 import ImageBackground from "@/components/ui/image-background";
 import Text from "@/components/ui/text";
+
+// ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+
+// ** Hooks
 import { useCountdown } from "@/hooks/use-countdown";
+
+// ** Utils
 import { addToGoogleCalendar } from "@/lib/utils";
+
 import React from "react";
 
 export default function CountdownCreamFloral() {

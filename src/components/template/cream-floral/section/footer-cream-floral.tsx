@@ -1,6 +1,13 @@
+// ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** UI
 import Text from "@/components/ui/text";
+
+// ** Constants
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+
+// ** UI
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";

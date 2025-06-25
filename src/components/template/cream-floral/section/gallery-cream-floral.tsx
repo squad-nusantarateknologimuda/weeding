@@ -1,6 +1,11 @@
+// ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** UI
 import { ImageModal } from "@/components/ui/modal-image";
 import Text from "@/components/ui/text";
+
+// ** Constants
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import { useModalImage } from "@/hooks/use-modal-image";

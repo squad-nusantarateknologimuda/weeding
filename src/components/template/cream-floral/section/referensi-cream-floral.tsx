@@ -8,6 +8,8 @@ import Text from "@/components/ui/text";
 // ** Constans
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
+
+// ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function ReferensiCreamFloral() {
