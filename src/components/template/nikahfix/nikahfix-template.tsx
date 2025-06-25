@@ -45,12 +45,7 @@ export default function Nikahfix({
 
   return (
     <main className={`bg-black h-screens overflow-hidden`}>
-      <audio
-        ref={audioRef}
-        src="/assets/music/cindra/DC.mp3"
-        loop
-        preload="auto"
-      />
+      <audio ref={audioRef} src={data.music} loop preload="auto" />
 
       {/* Floating music control */}
       {openInvitation && (

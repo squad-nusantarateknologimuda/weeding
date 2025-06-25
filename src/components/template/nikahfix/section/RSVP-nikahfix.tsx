@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useTransition } from "react";
-import { Formik, Form, Field } from "formik";
-import * as Yup from "yup";
-import { COLORS_NIKAHFIX } from "@/constans/colors";
+import { useRouter } from "next/navigation";
+
+// ** Import Components
 import {
   Dialog,
   DialogContent,
@@ -20,37 +20,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import AnimatedMotion from "@/components/animation/animated-motion";
-import FadeMotion from "@/components/animation/fade-motion";
+
+// ** Import Actions
 import { submitGuestRSVP } from "@/actions/supbase.action";
-import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
-import { containsBadWords, formatDate, formatName } from "@/lib/utils";
+
+// ** Import Constants
+import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Utils
+import { formatDate, formatName } from "@/lib/utils";
+
+// ** Import Types
 import { Guest } from "@/types/guest.type";
 
-const validationSchema = Yup.object().shape({
-  nama: Yup.string()
-    .required("Nama harus diisi")
-    .min(3, "Nama minimal 3 karakter")
-    .max(50, "Nama maksimal 50 karakter")
-    .test(
-      "no-bad-words",
-      "Nama mengandung kata yang tidak pantas",
-      (value) => !containsBadWords(value || "")
-    ),
-  kehadiran: Yup.string()
-    .required("Kehadiran harus dipilih")
-    .notOneOf(["pilih"], "Silakan pilih kehadiran"),
-  comment: Yup.string()
-    .required("Ucapan harus diisi")
-    .min(10, "Ucapan minimal 10 karakter")
-    .max(200, "Ucapan maksimal 200 karakter")
-    .test(
-      "no-bad-words",
-      "Ucapan mengandung kata yang tidak pantas",
-      (value) => !containsBadWords(value || "")
-    ),
-});
+// ** Import Schema
+import { guestSchema } from "@/lib/schemas/guest.schema";
+
+// ** Import Lib
+import { Formik, Form, Field } from "formik";
+import toast from "react-hot-toast";
 
 export default function RSVPNikahfix({
   guest,
@@ -95,18 +83,14 @@ export default function RSVPNikahfix({
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <div className="space-y-3">
-        <AnimatedMotion duration={2}>
-          <h1 className="font-nikahfix text-[24px] font-semibold text-center">
-            KIRIM UCAPAN
-          </h1>
-        </AnimatedMotion>
+        <h1 className="font-nikahfix text-[24px] font-semibold text-center">
+          KIRIM UCAPAN
+        </h1>
 
-        <AnimatedMotion duration={2}>
-          <p className="text-[16px] text-center">
-            Tekan tombol di bawah ini untuk mengirim ucapan dan konfirmasi
-            kehadiran
-          </p>
-        </AnimatedMotion>
+        <p className="text-[16px] text-center">
+          Tekan tombol di bawah ini untuk mengirim ucapan dan konfirmasi
+          kehadiran
+        </p>
       </div>
 
       <div className="space-y-10">
@@ -129,7 +113,7 @@ export default function RSVPNikahfix({
 
             <Formik
               initialValues={initialValues}
-              validationSchema={validationSchema}
+              validationSchema={guestSchema}
               onSubmit={handleSubmit}
             >
               {({ errors, touched, values, setFieldValue }) => (
@@ -229,63 +213,63 @@ export default function RSVPNikahfix({
         </Dialog>
 
         {/* Comments */}
-        <FadeMotion duration={2}>
-          <div
-            className="h-[482px] overflow-y-scroll space-y-5"
-            style={{ borderColor: COLORS_NIKAHFIX.gray }}
-          >
-            {guest.map((item, index) => (
-              <div
-                key={index}
-                className="p-3 rounded-sm"
-                style={{ backgroundColor: COLORS_NIKAHFIX.white }}
-              >
-                <div className="flex items-start gap-2">
-                  <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
-                    {item.nama.charAt(0)}
+        <div
+          className={` ${
+            guest.length > 0 ? "h-[482px] " : ""
+          } space-y-5 overflow-y-scroll`}
+          style={{ borderColor: COLORS_NIKAHFIX.gray }}
+        >
+          {guest.map((item, index) => (
+            <div
+              key={index}
+              className="p-3 rounded-sm"
+              style={{ backgroundColor: COLORS_NIKAHFIX.white }}
+            >
+              <div className="flex items-start gap-2">
+                <div className="bg-red-500 font-nikahfix text-[16px] rounded-full p-2 w-8 h-8 flex items-center justify-center">
+                  {item.nama.charAt(0)}
+                </div>
+
+                <div className="space-y-0 w-full">
+                  <div className="flex items-start justify-between gap-2">
+                    <h1
+                      className="font-nikahfix text-[16px] font-bold line-clamp-2"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      {item.nama}
+                    </h1>
+
+                    <div
+                      className={`font-nikahfix text-[13px] font-medium rounded-3xl px-2 h-5 flex items-center justify-center shrink-0 ${
+                        item.kehadiran === "hadir"
+                          ? "bg-green-500"
+                          : "bg-sky-500"
+                      }`}
+                    >
+                      {item.kehadiran}
+                    </div>
                   </div>
 
-                  <div className="space-y-0 w-full">
-                    <div className="flex items-start justify-between gap-2">
-                      <h1
-                        className="font-nikahfix text-[16px] font-bold line-clamp-2"
-                        style={{ color: COLORS_NIKAHFIX.black }}
-                      >
-                        {item.nama}
-                      </h1>
+                  <div className="space-y-1">
+                    <p
+                      className="text-[14px]"
+                      style={{ color: COLORS_NIKAHFIX.black }}
+                    >
+                      {item.comment}
+                    </p>
 
-                      <div
-                        className={`font-nikahfix text-[13px] font-medium rounded-3xl px-2 h-5 flex items-center justify-center shrink-0 ${
-                          item.kehadiran === "hadir"
-                            ? "bg-green-500"
-                            : "bg-sky-500"
-                        }`}
-                      >
-                        {item.kehadiran}
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p
-                        className="text-[14px]"
-                        style={{ color: COLORS_NIKAHFIX.black }}
-                      >
-                        {item.comment}
-                      </p>
-
-                      <p
-                        className="text-[12px] font-medium"
-                        style={{ color: COLORS_NIKAHFIX.gray }}
-                      >
-                        {formatDate(item.created_at)}
-                      </p>
-                    </div>
+                    <p
+                      className="text-[12px] font-medium"
+                      style={{ color: COLORS_NIKAHFIX.gray }}
+                    >
+                      {formatDate(item.created_at)}
+                    </p>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </FadeMotion>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

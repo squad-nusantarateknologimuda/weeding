@@ -9,11 +9,18 @@ import Image from "next/image";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Components
 import { ImageModal } from "@/components/ui/modal-image";
+
+// ** Import Types
 import { INikahfixSection7Item } from "@/types/nikahfix.type";
-import AnimatedMotion from "@/components/animation/animated-motion";
-import FadeMotion from "@/components/animation/fade-motion";
+
+// ** Import Hooks
 import { useModalImage } from "@/hooks/use-modal-image";
+
+// ** Import Animation
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function TrendingNikahfix({
   data,
@@ -35,16 +42,16 @@ export default function TrendingNikahfix({
       className="px-6 pt-14 space-y-7"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <AnimatedMotion duration={2}>
+      <AnimatedZoom type="zoomInLeft">
         <h1 className="font-nikahfix text-[24px] font-semibold">
           Trending Now
         </h1>
-      </AnimatedMotion>
+      </AnimatedZoom>
 
       <div>
         <div className="grid grid-cols-3 gap-3">
           {data.map((item, index) => (
-            <FadeMotion key={index} duration={2} delay={index * 0.3}>
+            <AnimatedZoom key={index} delay={index * 0.2}>
               <div
                 className="relative cursor-pointer transform transition-transform duration-200 hover:scale-105"
                 onClick={() => handleImageClick(index)}
@@ -76,7 +83,7 @@ export default function TrendingNikahfix({
                   />
                 )}
               </div>
-            </FadeMotion>
+            </AnimatedZoom>
           ))}
         </div>
       </div>

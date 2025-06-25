@@ -113,3 +113,14 @@ export const parseDetailDate = (dateTimeString: string) => {
     day: dayName,
   };
 };
+
+export const splitParagraphs = (text: string) => {
+  const paragraphs = text.split("</p>");
+  return paragraphs
+    .map((paragraph) => {
+      const trimmed = paragraph.trim();
+      if (!trimmed) return null;
+      return trimmed.replace("<p>", "");
+    })
+    .filter(Boolean) as string[];
+};

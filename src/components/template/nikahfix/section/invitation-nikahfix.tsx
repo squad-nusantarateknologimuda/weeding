@@ -10,7 +10,8 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 
 // ** Components
 import FadeMotion from "@/components/animation/fade-motion";
-import AnimatedMotion from "@/components/animation/animated-motion";
+
+// ** Utils
 import { formatName } from "@/lib/utils";
 
 export default function InvitationNikahfix({
@@ -26,7 +27,7 @@ export default function InvitationNikahfix({
 }) {
   return (
     <section className="h-[100dvh] flex justify-center  gap-5 flex-col items-center">
-      <FadeMotion enableBlur duration={1}>
+      <FadeMotion enableBlur delay={0.5}>
         <Image
           src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
           alt="logo"
@@ -39,7 +40,7 @@ export default function InvitationNikahfix({
       </FadeMotion>
 
       <div className="space-y-8">
-        <AnimatedMotion enableBlur duration={1}>
+        <FadeMotion enableBlur delay={0.7}>
           <div style={{ color: COLORS_NIKAHFIX.white }} className="space-y-4">
             <h1 className="font-nikahfix text-[16px] font-bold text-center">
               THE WEEDING OF
@@ -49,9 +50,9 @@ export default function InvitationNikahfix({
               {data}
             </h1>
           </div>
-        </AnimatedMotion>
+        </FadeMotion>
 
-        <FadeMotion enableBlur duration={1}>
+        <FadeMotion enableBlur delay={0.9}>
           <div className="text-center space-y-10">
             <p
               className="text-[16px] font-nikahfix"
@@ -78,7 +79,7 @@ export default function InvitationNikahfix({
       </div>
 
       {!openInvitation && (
-        <FadeMotion enableBlur duration={1} delay={1}>
+        <FadeMotion enableBlur delay={1.1}>
           <button
             onClick={handleOpenInvitation}
             className="border px-6 py-2 text-[15px] font-nikahfix font-medium"

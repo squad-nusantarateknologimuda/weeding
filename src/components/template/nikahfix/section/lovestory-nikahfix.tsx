@@ -11,7 +11,7 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 import { INikahfixSection6Item } from "@/types/nikahfix.type";
 
 // ** Import Animation
-import AnimatedMotion from "@/components/animation/animated-motion";
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function LoveStoryNikahfix({
   data,
@@ -23,17 +23,17 @@ export default function LoveStoryNikahfix({
       className="px-6 pt-14 space-y-7 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <AnimatedMotion duration={2}>
+      <AnimatedZoom type="zoomInLeft">
         <h1 className="font-nikahfix text-[24px] font-semibold">
           Our Love Story
         </h1>
-      </AnimatedMotion>
+      </AnimatedZoom>
 
       <div className="space-y-10">
         {data.map((item, key) => (
           <div key={key} className="space-y-3">
             <div className="grid grid-cols-2 gap-5">
-              <AnimatedMotion duration={2} delay={key * 0.5} direction="right">
+              <AnimatedZoom delay={key * 0.5}>
                 <Image
                   src={item.image}
                   alt="love story"
@@ -41,9 +41,9 @@ export default function LoveStoryNikahfix({
                   height={105}
                   className="rounded-lg"
                 />
-              </AnimatedMotion>
+              </AnimatedZoom>
 
-              <AnimatedMotion duration={2} delay={key * 0.5} direction="left">
+              <AnimatedZoom delay={key * 0.5}>
                 <div className="space-y-1">
                   <h1 className="text-[16px] font-semibold font-nik">
                     {item.title}
@@ -56,12 +56,12 @@ export default function LoveStoryNikahfix({
                     {item.date}
                   </p>
                 </div>
-              </AnimatedMotion>
+              </AnimatedZoom>
             </div>
 
-            <AnimatedMotion duration={2} delay={key * 0.5}>
+            <AnimatedZoom delay={key * 0.5}>
               <div dangerouslySetInnerHTML={{ __html: item.text }} />
-            </AnimatedMotion>
+            </AnimatedZoom>
           </div>
         ))}
       </div>

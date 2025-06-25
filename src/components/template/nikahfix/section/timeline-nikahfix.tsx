@@ -15,12 +15,13 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 import { INikahfixSection3 } from "@/types/nikahfix.type";
 
 // ** Import Animation
-import AnimatedMotion from "@/components/animation/animated-motion";
-import FadeMotion from "@/components/animation/fade-motion";
-import { useCountdown } from "@/hooks/use-countdown";
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 // ** Import Utils
 import { addToGoogleCalendar } from "@/lib/utils";
+
+// ** Import Hooks
+import { useCountdown } from "@/hooks/use-countdown";
 
 export default function TimelineNikahfix({
   pengantin,
@@ -36,7 +37,7 @@ export default function TimelineNikahfix({
       className="pt-14 px-6 space-y-8 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <AnimatedMotion duration={2} direction="right">
+      <AnimatedZoom type="zoomInLeft">
         <div className="flex items-center gap-2">
           <Image
             src={`${BASE_URL_NIKAHFIX}/icons/calendar.svg`}
@@ -49,21 +50,22 @@ export default function TimelineNikahfix({
             Timeline & Location
           </h1>
         </div>
-      </AnimatedMotion>
+      </AnimatedZoom>
 
       <div className="space-y-8">
         <div className="space-y-3">
-          <div className="flex gap-5">
-            <AnimatedMotion duration={2} direction="right">
+          <div className="flex  gap-5">
+            <AnimatedZoom>
               <Image
                 src={data.akad.image}
                 alt="timeline"
                 width={160}
                 height={100}
+                className="rounded-lg"
               />
-            </AnimatedMotion>
+            </AnimatedZoom>
 
-            <AnimatedMotion duration={2} direction="left">
+            <AnimatedZoom>
               <div className="space-y-1">
                 <div
                   style={{ backgroundColor: COLORS_NIKAHFIX.red }}
@@ -82,14 +84,14 @@ export default function TimelineNikahfix({
                   {data.akad.waktu}
                 </p>
               </div>
-            </AnimatedMotion>
+            </AnimatedZoom>
           </div>
 
-          <FadeMotion duration={2}>
+          <AnimatedZoom>
             <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
-          </FadeMotion>
+          </AnimatedZoom>
 
-          <FadeMotion duration={2}>
+          <AnimatedZoom>
             <p
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
@@ -105,12 +107,12 @@ export default function TimelineNikahfix({
             >
               Buka Google Maps {`>>`}
             </Link>
-          </FadeMotion>
+          </AnimatedZoom>
         </div>
 
         <div className="space-y-3">
           <div className="flex gap-5">
-            <AnimatedMotion duration={2} direction="right">
+            <AnimatedZoom>
               <Image
                 src={data.resepsi.image}
                 alt="timeline"
@@ -118,9 +120,9 @@ export default function TimelineNikahfix({
                 height={100}
                 className="rounded-md"
               />
-            </AnimatedMotion>
+            </AnimatedZoom>
 
-            <AnimatedMotion duration={2} direction="left">
+            <AnimatedZoom>
               <div className="space-y-1">
                 <div
                   style={{ backgroundColor: COLORS_NIKAHFIX.red }}
@@ -139,14 +141,14 @@ export default function TimelineNikahfix({
                   {data.resepsi.waktu}
                 </p>
               </div>
-            </AnimatedMotion>
+            </AnimatedZoom>
           </div>
 
-          <FadeMotion duration={2}>
+          <AnimatedZoom>
             <hr style={{ borderColor: COLORS_NIKAHFIX.gray }} />
-          </FadeMotion>
+          </AnimatedZoom>
 
-          <FadeMotion duration={2}>
+          <AnimatedZoom>
             <p
               className="font-nikahfix text-[15px]"
               style={{ color: COLORS_NIKAHFIX.gray }}
@@ -161,13 +163,13 @@ export default function TimelineNikahfix({
             >
               Buka Google Maps {`>>`}
             </Link>
-          </FadeMotion>
+          </AnimatedZoom>
         </div>
       </div>
 
       {/* Countound UI */}
       <div className="space-y-5">
-        <AnimatedMotion duration={2}>
+        <AnimatedZoom>
           <div className="grid grid-cols-4 gap-3">
             <div
               className="p-2 rounded-md flex flex-col items-center"
@@ -225,9 +227,9 @@ export default function TimelineNikahfix({
               <p className="text-[14px] font-nikahfix font-medium">Detik</p>
             </div>
           </div>
-        </AnimatedMotion>
+        </AnimatedZoom>
 
-        <AnimatedMotion duration={2}>
+        <AnimatedZoom>
           <button
             onClick={() =>
               addToGoogleCalendar(
@@ -242,7 +244,7 @@ export default function TimelineNikahfix({
           >
             Add to Calendar
           </button>
-        </AnimatedMotion>
+        </AnimatedZoom>
       </div>
     </section>
   );
