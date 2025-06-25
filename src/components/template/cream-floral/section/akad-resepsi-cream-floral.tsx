@@ -1,3 +1,6 @@
+import Image from "next/image";
+import React from "react";
+
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
 
@@ -10,33 +13,31 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 
 // ** Utils
-import { openGoogleMaps } from "@/lib/utils";
-import { CreamFloralAkadResepsiType } from "@/types/cream-floral.type";
+import { openGoogleMaps, parseDetailDate } from "@/lib/utils";
 
-import Image from "next/image";
-import React from "react";
+// ** Import Types
+import { CreamFloralAkadResepsiType } from "@/types/cream-floral.type";
 
 export default function AkadResepiCreamFloral({
   data,
 }: {
   data: CreamFloralAkadResepsiType;
 }) {
-  const formatTanggal = (date: Date) => {
-    const hari = date.toLocaleDateString("id-ID", { weekday: "long" });
-    const tanggal = date.getDate();
-    const bulan = date.toLocaleDateString("id-ID", { month: "long" });
-    const tahun = date.getFullYear();
-    const jam = date.toLocaleTimeString("id-ID", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+  const {
+    day: dayAkad,
+    date: dateAkad,
+    monthName: monthAkad,
+    year: yearAkad,
+    time: timeAkad,
+  } = parseDetailDate(data.akad.tanggal);
 
-    return {
-      hari,
-      tanggal: `${tanggal} ${bulan} ${tahun}`,
-      jam,
-    };
-  };
+  const {
+    day: dayResepsi,
+    date: dateResepsi,
+    monthName: monthResepsi,
+    year: yearResepsi,
+    time: timeResepsi,
+  } = parseDetailDate(data.resepsi.tanggal);
 
   return (
     <section className="relative  bg-gradient-to-b from-[#FFE6BB] to-[#FFDDAB]">
@@ -86,19 +87,19 @@ export default function AkadResepiCreamFloral({
             <div className="space-y-2">
               <AnimatedZoom>
                 <Text font="royalexquisite" size={20}>
-                  {formatTanggal(new Date(data.akad.tanggal)).hari}
+                  {dayAkad}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={20} className="font-bold -mt-1">
-                  {formatTanggal(new Date(data.akad.tanggal)).tanggal}
+                  {dateAkad} {monthAkad} {yearAkad}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={15}>
-                  Pukul {formatTanggal(new Date(data.akad.tanggal)).jam} WIB
+                  Pukul {timeAkad} WIB
                 </Text>
               </AnimatedZoom>
             </div>
@@ -203,19 +204,19 @@ export default function AkadResepiCreamFloral({
             <div className="space-y-2">
               <AnimatedZoom>
                 <Text font="royalexquisite" size={20}>
-                  {formatTanggal(new Date(data.resepsi.tanggal)).hari}
+                  {dayResepsi}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={20} className="font-bold -mt-1">
-                  {formatTanggal(new Date(data.resepsi.tanggal)).tanggal}
+                  {dateResepsi} {monthResepsi} {yearResepsi}
                 </Text>
               </AnimatedZoom>
 
               <AnimatedZoom>
                 <Text font="minnion" size={15}>
-                  Pukul {formatTanggal(new Date(data.resepsi.tanggal)).jam} WIB
+                  Pukul {timeResepsi} WIB
                 </Text>
               </AnimatedZoom>
             </div>

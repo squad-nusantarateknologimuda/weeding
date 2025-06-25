@@ -12,6 +12,9 @@ import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
 
+// ** Utils
+import { parseDetailDate } from "@/lib/utils";
+
 export default function BannerCreamFloral({
   video,
   pengantin,
@@ -29,7 +32,7 @@ export default function BannerCreamFloral({
     }
   }, []);
 
-  const tanggal = new Date(tanggal_pernikahan);
+  const { date, month, year } = parseDetailDate(tanggal_pernikahan);
 
   return (
     <section
@@ -87,7 +90,7 @@ export default function BannerCreamFloral({
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                {tanggal.getUTCMonth() + 1}
+                {date}
               </Text>
               <Line vertical width={1.5} height={16} />
 
@@ -96,7 +99,7 @@ export default function BannerCreamFloral({
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                {tanggal.getUTCDate()}
+                {month}
               </Text>
 
               <Line vertical width={1.5} height={16} />
@@ -106,7 +109,7 @@ export default function BannerCreamFloral({
                 size={20}
                 color={COLORS_CREAM_FLORAL.black}
               >
-                {tanggal.getFullYear()}
+                {year}
               </Text>
             </div>
           </AnimatedZoom>

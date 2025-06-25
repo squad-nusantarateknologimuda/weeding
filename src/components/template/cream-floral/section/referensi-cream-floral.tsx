@@ -11,6 +11,8 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** Import Types
 import { CreamFloralReferensiCintaType } from "@/types/cream-floral.type";
 
 export default function ReferensiCreamFloral({

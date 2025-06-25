@@ -4,9 +4,15 @@ import ImageBackground from "@/components/ui/image-background";
 
 // ** Import Constans
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+
+// ** Import Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
-import { formatName } from "@/lib/utils";
 import FadeMotion from "@/components/animation/fade-motion";
+
+// ** Import Utils
+import { formatName, parseDetailDate } from "@/lib/utils";
+
+// ** Import Types
 import { CreamFloralInvitationType } from "@/types/cream-floral.type";
 
 export default function InvitationCreamFloral({
@@ -24,6 +30,7 @@ export default function InvitationCreamFloral({
   pengantin: string;
   tanggal_pernikahan: string;
 }) {
+  const { date, month, year } = parseDetailDate(tanggal_pernikahan);
   return (
     <section
       className="relative h-screen flex flex-col items-center justify-center gap-36 xs:gap-72 
@@ -43,14 +50,7 @@ export default function InvitationCreamFloral({
           </Text>
 
           <Text font="newsreader" size={15}>
-            {new Date(tanggal_pernikahan)
-              .toLocaleDateString("id-ID", {
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric",
-              })
-              .split("/")
-              .join(" ")}
+            {date} {month} {year}
           </Text>
         </div>
       </AnimatedZoom>

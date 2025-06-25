@@ -74,3 +74,42 @@ export const addToGoogleCalendar = (
 export const openGoogleMaps = (lokasi: string) => {
   window.open(lokasi, "_blank");
 };
+
+export const parseDetailDate = (dateTimeString: string) => {
+  const date = new Date(dateTimeString);
+
+  // Get day name in Indonesian
+  const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const dayName = days[date.getDay()];
+
+  // Get month name in Indonesian
+  const months = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+  ];
+  const monthName = months[date.getMonth()];
+
+  // Format time as HH:mm
+  const hours = date.getHours().toString().padStart(2, "0");
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+  const time = `${hours}:${minutes}`;
+
+  return {
+    date: date.getDate().toString().padStart(2, "0"),
+    month: (date.getMonth() + 1).toString().padStart(2, "0"),
+    monthName,
+    year: date.getFullYear().toString(),
+    time,
+    day: dayName,
+  };
+};

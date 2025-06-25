@@ -15,6 +15,8 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 
 // ** Utils
 import { openLink } from "@/lib/utils";
+
+// ** Import Types
 import { CreamFloralBrideGroomType } from "@/types/cream-floral.type";
 
 export default function BridgeGroomCreamFloral({
