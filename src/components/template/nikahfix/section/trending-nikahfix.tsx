@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useState, useCallback } from "react";
+import React from "react";
 
 // ** Import Next
 import Image from "next/image";
@@ -13,35 +13,22 @@ import { ImageModal } from "@/components/ui/modal-image";
 import { INikahfixSection7Item } from "@/types/nikahfix.type";
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
+import { useModalImage } from "@/hooks/use-modal-image";
 
 export default function TrendingNikahfix({
   data,
 }: {
   data: INikahfixSection7Item[];
 }) {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
-  const [imageLoading, setImageLoading] = useState<boolean>(false);
-
-  const handleImageClick = useCallback(
-    (index: number) => {
-      const imageSrc = data[index].src;
-
-      if (!loadedImages.has(imageSrc)) {
-        setImageLoading(true);
-      }
-      setSelectedImage(index);
-    },
-    [data, loadedImages]
-  );
-
-  const handleImageLoad = useCallback(() => {
-    if (selectedImage !== null) {
-      const currentImageSrc = data[selectedImage].src;
-      setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
-    }
-    setImageLoading(false);
-  }, [data, selectedImage]);
+  const {
+    selectedImage,
+    imageLoading,
+    handleImageClick,
+    handleImageLoad,
+    setSelectedImage,
+  } = useModalImage({
+    data,
+  });
 
   return (
     <section

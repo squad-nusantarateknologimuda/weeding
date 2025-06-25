@@ -1,4 +1,7 @@
+"use client";
+
 // ** Components
+import { useInvitation } from "@/hooks/use-invitation";
 import AkadResepiCreamFloral from "./section/akad-resepsi-cream-floral";
 import BannerCreamFloral from "./section/banner-cream-floral";
 import BridgeGroomCreamFloral from "./section/bridge-groom-cream-floral";
@@ -11,33 +14,63 @@ import GiftCreamFloral from "./section/gift-cream-floral";
 import InvitationCreamFloral from "./section/invitation-cream-floral";
 import ReferensiCreamFloral from "./section/referensi-cream-floral";
 import RSVPCreamFloral from "./section/RSVP-cream-floral";
+import { useParamsName } from "@/hooks/use-params-name";
+import FloatingMusic from "@/components/ui/floating-music";
 
 export default function CreamFloralTemplate() {
+  const invitation_name = useParamsName();
+
+  const {
+    isPlaying,
+    toggleMusic,
+    audioRef,
+    openInvitation,
+    handleOpenInvitation,
+  } = useInvitation();
   return (
     <main className="max-w-md mx-auto overflow-hidden">
-      <InvitationCreamFloral />
+      <audio
+        ref={audioRef}
+        src="/assets/music/cindra/DC.mp3"
+        loop
+        preload="auto"
+      />
 
-      <BannerCreamFloral />
+      {/* Floating music control */}
+      {openInvitation && (
+        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+      )}
+      <InvitationCreamFloral
+        tamu={invitation_name || []}
+        openInvitation={openInvitation}
+        handleOpenInvitation={handleOpenInvitation}
+      />
 
-      <ReferensiCreamFloral />
+      {openInvitation && (
+        <>
+          <BannerCreamFloral />
 
-      <BridgeGroomCreamFloral />
+          <ReferensiCreamFloral />
 
-      <CountdownCreamFloral />
+          <BridgeGroomCreamFloral />
 
-      <AkadResepiCreamFloral />
+          <CountdownCreamFloral />
 
-      <GalleryCreamFloral />
+          <AkadResepiCreamFloral />
 
-      <CeritaCintaCreamFloral />
+          <GalleryCreamFloral />
 
-      <GiftCreamFloral />
+          <CeritaCintaCreamFloral />
 
-      <DoaPengantinCreamFloral />
+          <GiftCreamFloral />
 
-      <RSVPCreamFloral />
+          <DoaPengantinCreamFloral />
 
-      <FooterCreamFloral />
+          <RSVPCreamFloral />
+
+          <FooterCreamFloral />
+        </>
+      )}
     </main>
   );
 }

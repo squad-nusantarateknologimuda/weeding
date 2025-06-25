@@ -7,7 +7,7 @@ const SWIPE_THRESHOLD = 50;
 interface ImageModalProps {
   selectedImage: number;
   onClose: () => void;
-  images: { src: string; alt: string }[];
+  images: { src: string }[];
   imageLoading: boolean;
   onImageLoad: () => void;
 }
@@ -114,7 +114,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
             src={images[currentIndex].src}
             width={800}
             height={600}
-            alt={images[currentIndex].alt}
+            alt={`image-${currentIndex}`}
             className="max-w-full max-h-full object-contain rounded-sm"
             priority
             loading="eager"

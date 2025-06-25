@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { motion, useInView } from "framer-motion";
+import { ReactNode, useRef } from "react";
 
 interface AnimatedZoomProps {
   children: ReactNode;
@@ -21,50 +21,54 @@ interface AnimatedZoomProps {
 
 export default function AnimatedZoom({
   children,
-  delay = 0,
-  duration = 1, // Increased duration for smoother animation
+  delay = 0.5,
+  duration = 1,
   className,
   type = "zoomIn",
-  scale = 0.5, // Increased initial scale for smoother zoom
-  bounce = 0.3, // Reduced bounce for smoother motion
+  scale = 0.5,
+  bounce = 0.3,
 }: AnimatedZoomProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+
   const animations = {
     zoomIn: {
       initial: { opacity: 0, scale },
       animate: { opacity: 1, scale: 1 },
     },
     zoomInUp: {
-      initial: { opacity: 0, scale, y: 100 }, // Reduced distance
+      initial: { opacity: 0, scale, y: 100 },
       animate: { opacity: 1, scale: 1, y: 0 },
     },
     zoomInDown: {
-      initial: { opacity: 0, scale, y: -100 }, // Reduced distance
+      initial: { opacity: 0, scale, y: -100 },
       animate: { opacity: 1, scale: 1, y: 0 },
     },
     zoomInLeft: {
-      initial: { opacity: 0, scale, x: -100 }, // Reduced distance
+      initial: { opacity: 0, scale, x: -100 },
       animate: { opacity: 1, scale: 1, x: 0 },
     },
     zoomInRight: {
-      initial: { opacity: 0, scale, x: 100 }, // Reduced distance
+      initial: { opacity: 0, scale, x: 100 },
       animate: { opacity: 1, scale: 1, x: 0 },
     },
     zoomInRotate: {
-      initial: { opacity: 0, scale, rotate: -120 }, // Reduced rotation
+      initial: { opacity: 0, scale, rotate: -120 },
       animate: { opacity: 1, scale: 1, rotate: 0 },
     },
   };
 
   return (
     <motion.div
+      ref={ref}
       initial={animations[type].initial}
-      animate={animations[type].animate}
+      animate={isInView ? animations[type].animate : animations[type].initial}
       transition={{
         duration: duration,
         delay: delay,
         type: "spring",
-        stiffness: 150, // Reduced stiffness for smoother spring
-        damping: 25, // Increased damping for less oscillation
+        stiffness: 150,
+        damping: 25,
         bounce: bounce,
       }}
       className={className}

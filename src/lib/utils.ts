@@ -31,3 +31,46 @@ export const containsBadWords = (text: string) => {
   const lowercaseText = text.toLowerCase();
   return badWords.some((word) => lowercaseText.includes(word));
 };
+
+export const openLink = (link: string) => {
+  window.open(link, "_blank");
+};
+
+export const addToGoogleCalendar = (
+  countDown: string | Date,
+  pengantin: string,
+  akad: { tanggal: string; waktu: string; lokasi: string },
+  resepsi: { tanggal: string; waktu: string; lokasi: string }
+) => {
+  const eventTitle = `Acara Pernikahan ${pengantin}`;
+  const eventDescription = `
+    Akad Nikah:
+    Tanggal: ${akad.tanggal}
+    Waktu: ${akad.waktu}
+    Lokasi: ${akad.lokasi}
+    
+    Resepsi:
+    Tanggal: ${resepsi.tanggal} 
+    Waktu: ${resepsi.waktu}
+    Lokasi: ${resepsi.lokasi}
+  `;
+  const startDate = new Date(countDown)
+    .toISOString()
+    .replace(/-|:|\.\d\d\d/g, "");
+  const endDate = new Date(new Date(countDown).getTime() + 2 * 60 * 60 * 1000)
+    .toISOString()
+    .replace(/-|:|\.\d\d\d/g, "");
+  const location = akad.lokasi;
+
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    eventTitle
+  )}&dates=${startDate}/${endDate}&details=${encodeURIComponent(
+    eventDescription
+  )}&location=${encodeURIComponent(location)}`;
+
+  window.open(url, "_blank");
+};
+
+export const openGoogleMaps = (lokasi: string) => {
+  window.open(lokasi, "_blank");
+};

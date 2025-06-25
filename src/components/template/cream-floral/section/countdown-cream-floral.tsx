@@ -1,10 +1,17 @@
+"use client";
+
+import AnimatedZoom from "@/components/animation/animated-zoom";
 import ImageBackground from "@/components/ui/image-background";
 import Text from "@/components/ui/text";
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
+import { useCountdown } from "@/hooks/use-countdown";
+import { addToGoogleCalendar } from "@/lib/utils";
 import React from "react";
 
 export default function CountdownCreamFloral() {
+  const { days, hours, minutes, seconds } = useCountdown("2026-07-01T00:00:00");
+
   return (
     <section className="relative h-[609px] flex flex-col   justify-end py-16 px-5">
       <ImageBackground
@@ -14,86 +21,114 @@ export default function CountdownCreamFloral() {
       />
 
       <div className="space-y-8">
-        <Text
-          font="royalexquisite"
-          size={25}
-          color={COLORS_CREAM_FLORAL.white}
-          className="text-center"
-        >
-          The Days
-        </Text>
+        <AnimatedZoom type="zoomInUp">
+          <Text
+            font="royalexquisite"
+            size={25}
+            color={COLORS_CREAM_FLORAL.white}
+            className="text-center"
+          >
+            The Days
+          </Text>
+        </AnimatedZoom>
 
         <div className="grid grid-cols-4 gap-3">
-          <div className="text-center py-2 rounded-lg bg-gray-100/40">
-            <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
-              20
-            </Text>
+          <AnimatedZoom>
+            <div className="text-center py-2 rounded-lg bg-gray-100/40">
+              <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
+                {days}
+              </Text>
 
-            <Text
-              font="minnion"
-              className="-mt-2"
-              size={15}
-              color={COLORS_CREAM_FLORAL.white}
-            >
-              Hari
-            </Text>
-          </div>
+              <Text
+                font="minnion"
+                className="-mt-2"
+                size={15}
+                color={COLORS_CREAM_FLORAL.white}
+              >
+                Hari
+              </Text>
+            </div>
+          </AnimatedZoom>
 
-          <div className="text-center py-2 rounded-lg bg-gray-100/40">
-            <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
-              20
-            </Text>
+          <AnimatedZoom delay={0.6}>
+            <div className="text-center py-2 rounded-lg bg-gray-100/40">
+              <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
+                {hours}
+              </Text>
 
-            <Text
-              font="minnion"
-              className="-mt-2"
-              size={15}
-              color={COLORS_CREAM_FLORAL.white}
-            >
-              Hari
-            </Text>
-          </div>
+              <Text
+                font="minnion"
+                className="-mt-2"
+                size={15}
+                color={COLORS_CREAM_FLORAL.white}
+              >
+                Jam
+              </Text>
+            </div>
+          </AnimatedZoom>
 
-          <div className="text-center py-2 rounded-lg bg-gray-100/40">
-            <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
-              20
-            </Text>
+          <AnimatedZoom delay={0.7}>
+            <div className="text-center py-2 rounded-lg bg-gray-100/40">
+              <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
+                {minutes}
+              </Text>
 
-            <Text
-              font="minnion"
-              className="-mt-2"
-              size={15}
-              color={COLORS_CREAM_FLORAL.white}
-            >
-              Hari
-            </Text>
-          </div>
+              <Text
+                font="minnion"
+                className="-mt-2"
+                size={15}
+                color={COLORS_CREAM_FLORAL.white}
+              >
+                Menit
+              </Text>
+            </div>
+          </AnimatedZoom>
 
-          <div className="text-center py-2 rounded-lg bg-gray-100/40">
-            <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
-              20
-            </Text>
+          <AnimatedZoom delay={0.8}>
+            <div className="text-center py-2 rounded-lg bg-gray-100/40">
+              <Text font="minnion" size={30} color={COLORS_CREAM_FLORAL.white}>
+                {seconds}
+              </Text>
 
-            <Text
-              font="minnion"
-              className="-mt-2"
-              size={15}
-              color={COLORS_CREAM_FLORAL.white}
-            >
-              Hari
-            </Text>
-          </div>
+              <Text
+                font="minnion"
+                className="-mt-2"
+                size={15}
+                color={COLORS_CREAM_FLORAL.white}
+              >
+                Detik
+              </Text>
+            </div>
+          </AnimatedZoom>
         </div>
 
-        <button
-          className="px-5 py-1  rounded-full text-[20px] mx-auto flex justify-center items-center font-royalexquisite bg-"
-          style={{
-            backgroundColor: COLORS_CREAM_FLORAL.yellow,
-            color: COLORS_CREAM_FLORAL.white,
-          }}
-        >
-          Save The Date
-        </button>
+        <AnimatedZoom>
+          <button
+            onClick={() =>
+              addToGoogleCalendar(
+                "2026-07-01T00:00:00",
+                "Alvitto & Nindya",
+                {
+                  tanggal: "2026-07-01",
+                  waktu: "00:00",
+                  lokasi: "Jl. Imam Bonjol",
+                },
+                {
+                  tanggal: "2026-07-01",
+                  waktu: "00:00",
+                  lokasi: "Jl. Imam Bonjol",
+                }
+              )
+            }
+            className="px-5 py-1  rounded-full text-[20px] mx-auto flex justify-center items-center font-royalexquisite bg-"
+            style={{
+              backgroundColor: COLORS_CREAM_FLORAL.yellow,
+              color: COLORS_CREAM_FLORAL.white,
+            }}
+          >
+            Save The Date
+          </button>
+        </AnimatedZoom>
       </div>
     </section>
   );

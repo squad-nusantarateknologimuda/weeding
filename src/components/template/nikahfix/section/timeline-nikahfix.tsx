@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 // ** Import Next
 import Image from "next/image";
@@ -17,80 +17,19 @@ import { INikahfixSection3 } from "@/types/nikahfix.type";
 // ** Import Animation
 import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
+import { useCountdown } from "@/hooks/use-countdown";
+
+// ** Import Utils
+import { addToGoogleCalendar } from "@/lib/utils";
 
 export default function TimelineNikahfix({
+  pengantin,
   data,
 }: {
+  pengantin: string;
   data: INikahfixSection3;
 }) {
-  const [days, setDays] = useState(0);
-  const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    const targetDate = new Date(data.countDown);
-
-    const interval = setInterval(() => {
-      const now = new Date();
-      const difference = targetDate.getTime() - now.getTime();
-
-      if (difference <= 0) {
-        setDays(0);
-        setHours(0);
-        setMinutes(0);
-        setSeconds(0);
-        clearInterval(interval);
-        return;
-      }
-
-      const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const h = Math.floor(
-        (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((difference % (1000 * 60)) / 1000);
-
-      setDays(d);
-      setHours(h);
-      setMinutes(m);
-      setSeconds(s);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [data.countDown]);
-
-  const addToGoogleCalendar = () => {
-    const eventTitle = "Pernikahan Akad & Resepsi";
-    const eventDescription = `
-      Akad Nikah:
-      Tanggal: ${data.akad.tanggal}
-      Waktu: ${data.akad.waktu}
-      Lokasi: ${data.akad.lokasi}
-      
-      Resepsi:
-      Tanggal: ${data.resepsi.tanggal} 
-      Waktu: ${data.resepsi.waktu}
-      Lokasi: ${data.resepsi.lokasi}
-    `;
-    const startDate = new Date(data.countDown)
-      .toISOString()
-      .replace(/-|:|\.\d\d\d/g, "");
-    const endDate = new Date(
-      new Date(data.countDown).getTime() + 2 * 60 * 60 * 1000
-    )
-      .toISOString()
-      .replace(/-|:|\.\d\d\d/g, "");
-    const location = data.akad.lokasi;
-
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-      eventTitle
-    )}&dates=${startDate}/${endDate}&details=${encodeURIComponent(
-      eventDescription
-    )}&location=${encodeURIComponent(location)}`;
-
-    window.open(url, "_blank");
-  };
+  const { days, hours, minutes, seconds } = useCountdown(data.countDown);
 
   return (
     <section
@@ -290,7 +229,14 @@ export default function TimelineNikahfix({
 
         <AnimatedMotion duration={2}>
           <button
-            onClick={addToGoogleCalendar}
+            onClick={() =>
+              addToGoogleCalendar(
+                data.countDown,
+                pengantin,
+                data.akad,
+                data.resepsi
+              )
+            }
             className="py-2.5 rounded-3xl w-full text-[16px] font-medium"
             style={{ backgroundColor: COLORS_NIKAHFIX.red }}
           >

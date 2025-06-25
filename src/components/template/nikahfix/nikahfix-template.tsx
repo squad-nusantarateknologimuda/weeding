@@ -73,7 +73,10 @@ export default function Nikahfix({
 
             <NewsNikahfix data={data.section_2} />
 
-            <TimelineNikahfix data={data.section_3} />
+            <TimelineNikahfix
+              pengantin={data.pengantin}
+              data={data.section_3}
+            />
 
             <DocumenterNikahfix
               data={data.section_4}

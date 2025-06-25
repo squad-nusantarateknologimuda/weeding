@@ -6,8 +6,18 @@ import ImageBackground from "@/components/ui/image-background";
 import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 import { COLORS_CREAM_FLORAL } from "@/constans/colors";
 import AnimatedZoom from "@/components/animation/animated-zoom";
+import { formatName } from "@/lib/utils";
+import FadeMotion from "@/components/animation/fade-motion";
 
-export default function InvitationCreamFloral() {
+export default function InvitationCreamFloral({
+  tamu,
+  openInvitation,
+  handleOpenInvitation,
+}: {
+  tamu: string[];
+  openInvitation: boolean;
+  handleOpenInvitation: () => void;
+}) {
   return (
     <section
       className="relative h-screen flex flex-col items-center justify-center gap-36 xs:gap-72 
@@ -20,7 +30,7 @@ export default function InvitationCreamFloral() {
         url={`${BASE_URL_CREAM_FLORAL}/contents/bg-invitation.svg`}
       />
 
-      <AnimatedZoom type="zoomIn" delay={1}>
+      <AnimatedZoom type="zoomInUp" delay={0.5}>
         <div>
           <Text size={20} font="royalexquisite">
             Weeding Invitation
@@ -37,25 +47,32 @@ export default function InvitationCreamFloral() {
       </AnimatedZoom>
 
       <div className="space-y-8">
-        <div>
-          <Text size={15} font="newsreader" color={COLORS_CREAM_FLORAL.gray}>
-            Kepada YTH
-          </Text>
+        <FadeMotion enableBlur delay={1}>
+          <div>
+            <Text size={15} font="newsreader" color={COLORS_CREAM_FLORAL.gray}>
+              Kepada YTH
+            </Text>
 
-          <Text size={20} className="font-bold" font="newsreader">
-            Tim Klakklik
-          </Text>
-        </div>
+            <Text size={20} className="font-bold" font="newsreader">
+              {formatName(tamu)}
+            </Text>
+          </div>
+        </FadeMotion>
 
-        <button
-          className="px-5 py-2 rounded-full text-[15px] font-newsreader "
-          style={{
-            backgroundColor: COLORS_CREAM_FLORAL.yellow,
-            color: COLORS_CREAM_FLORAL.white,
-          }}
-        >
-          Buka Undangan
-        </button>
+        {!openInvitation && (
+          <AnimatedZoom type="zoomIn" delay={1.5}>
+            <button
+              onClick={handleOpenInvitation}
+              className="px-5 py-2 rounded-full text-[15px] font-newsreader "
+              style={{
+                backgroundColor: COLORS_CREAM_FLORAL.yellow,
+                color: COLORS_CREAM_FLORAL.white,
+              }}
+            >
+              Buka Undangan
+            </button>
+          </AnimatedZoom>
+        )}
       </div>
     </section>
   );
