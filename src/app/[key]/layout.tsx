@@ -21,6 +21,8 @@ import {
   FONT_MINNION,
   FONT_ABE,
   FONT_PARADISE,
+  FONT_CONCEPT,
+  FONT_SFPRO,
 } from "@/constans/fonts";
 
 export default function RootLayout({
@@ -48,6 +50,8 @@ export default function RootLayout({
     FONT_MINNION.variable,
     FONT_ABE.variable,
     FONT_PARADISE.variable,
+    FONT_CONCEPT.variable,
+    FONT_SFPRO.variable,
   ].join(" ");
 
   return <main className={fontClasses}>{children}</main>;

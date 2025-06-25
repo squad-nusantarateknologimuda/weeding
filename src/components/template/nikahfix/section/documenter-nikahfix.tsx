@@ -12,8 +12,10 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 import { INikahfixSection4 } from "@/types/nikahfix.type";
 
 // ** Import Animation
-import FadeMotion from "@/components/animation/fade-motion";
-import AnimatedMotion from "@/components/animation/animated-motion";
+import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** Import Utils
+import { splitParagraphs } from "@/lib/utils";
 
 export default function DocumenterNikahfix({
   data,
@@ -28,7 +30,7 @@ export default function DocumenterNikahfix({
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <div className="space-y-3">
-        <FadeMotion duration={2}>
+        <AnimatedZoom>
           <iframe
             width="100%"
             height="200"
@@ -38,9 +40,9 @@ export default function DocumenterNikahfix({
             allowFullScreen
             className="w-full object-cover rounded-lg"
           ></iframe>
-        </FadeMotion>
+        </AnimatedZoom>
 
-        <AnimatedMotion duration={2} direction="right">
+        <AnimatedZoom>
           <div className="flex items-center gap-2">
             <Image
               src={`${BASE_URL_NIKAHFIX}/logo/nikahfix-single.svg`}
@@ -55,20 +57,20 @@ export default function DocumenterNikahfix({
               DOCUMENTER
             </div>
           </div>
-        </AnimatedMotion>
+        </AnimatedZoom>
 
         <div>
-          <AnimatedMotion duration={2} direction="right">
+          <AnimatedZoom>
             <h1
               style={{ color: COLORS_NIKAHFIX.white }}
               className="text-[20px] font-nikahfix font-semibold"
             >
               {pengantin} : Menuju Hari Bahagia
             </h1>
-          </AnimatedMotion>
+          </AnimatedZoom>
 
-          <AnimatedMotion duration={2} direction="right">
-            <div className="space-y-4">
+          <div className="space-y-4">
+            <AnimatedZoom delay={0.6}>
               <div className="flex gap-2 items-center">
                 <p
                   className="text-[14px] font-nikahfix"
@@ -91,24 +93,25 @@ export default function DocumenterNikahfix({
                   {data.tanggal_simple}
                 </p>
               </div>
+            </AnimatedZoom>
 
+            <AnimatedZoom delay={0.8}>
               <div
                 style={{ backgroundColor: COLORS_NIKAHFIX.red }}
                 className="text-[14px] font-nikahfix py-1 rounded-sm px-3 w-fit"
               >
                 Coming soon on {data.tanggal_full}
               </div>
-            </div>
-          </AnimatedMotion>
+            </AnimatedZoom>
+          </div>
         </div>
       </div>
 
-      <AnimatedMotion duration={2}>
-        <div
-          dangerouslySetInnerHTML={{ __html: data.text }}
-          className="space-y-6"
-        />
-      </AnimatedMotion>
+      {splitParagraphs(data.text).map((paragraph, index) => (
+        <AnimatedZoom type="zoomInUp" key={index} delay={0.2 * index}>
+          <p dangerouslySetInnerHTML={{ __html: paragraph }} />
+        </AnimatedZoom>
+      ))}
     </section>
   );
 }

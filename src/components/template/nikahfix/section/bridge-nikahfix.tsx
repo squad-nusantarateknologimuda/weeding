@@ -12,30 +12,25 @@ import { FaInstagram } from "react-icons/fa";
 import Link from "next/link";
 
 // ** Import Animation
-import AnimatedMotion from "@/components/animation/animated-motion";
 import FadeMotion from "@/components/animation/fade-motion";
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
   return (
     <>
       <section className="px-6 pt-14 space-y-6 font-nikahfix">
-        <AnimatedMotion duration={2}>
+        <AnimatedZoom type="zoomInLeft">
           <h1
             className="font-nikahfix text-[24px] font-semibold"
             style={{ color: COLORS_NIKAHFIX.white }}
           >
             Bridge & Groom
           </h1>
-        </AnimatedMotion>
+        </AnimatedZoom>
 
         <div className="grid grid-cols-2 gap-4">
           {data.multi.map((item, key) => (
-            <AnimatedMotion
-              duration={2}
-              delay={key * 0.5}
-              direction={key === 1 ? "left" : "right"}
-              key={key}
-            >
+            <AnimatedZoom delay={key * 0.3} key={key}>
               <div
                 key={key}
                 className="space-y-4"
@@ -46,18 +41,18 @@ export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
                 <Image src={item.image} alt="bridal" width={153} height={184} />
 
                 <div className="space-y-2">
-                  <FadeMotion duration={2} delay={key * 0.5}>
+                  <FadeMotion enableBlur delay={key * 0.5}>
                     <h1 className="font-nikahfix text-[20px] font-semibold">
                       {item.name}
                     </h1>
                   </FadeMotion>
 
                   <div className="space-y-3">
-                    <FadeMotion duration={2} delay={key * 0.5}>
+                    <FadeMotion delay={key * 0.5}>
                       <div dangerouslySetInnerHTML={{ __html: item.text }} />
                     </FadeMotion>
 
-                    <FadeMotion duration={2} delay={key * 0.5}>
+                    <FadeMotion delay={key * 0.5}>
                       <Link
                         href={item.instagram}
                         target="_blank"
@@ -72,13 +67,13 @@ export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
                   </div>
                 </div>
               </div>
-            </AnimatedMotion>
+            </AnimatedZoom>
           ))}
         </div>
       </section>
 
       <section className="px-6 pt-14">
-        <AnimatedMotion duration={2}>
+        <AnimatedZoom>
           <Image
             src={data.single}
             alt="bacgkround"
@@ -86,7 +81,7 @@ export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
             height={200}
             className="w-full object-cover"
           />
-        </AnimatedMotion>
+        </AnimatedZoom>
       </section>
     </>
   );

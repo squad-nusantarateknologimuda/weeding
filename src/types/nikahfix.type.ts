@@ -71,6 +71,7 @@ export interface INikahfix {
   template: string;
   pengantin: string;
   metadata: IMetadata;
+  music: string;
   section_1: INikahfixSection1;
   gift: INikahfixGift[];
   section_2: INikahfixSection2;

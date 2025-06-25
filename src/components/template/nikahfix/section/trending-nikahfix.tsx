@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useState, useCallback } from "react";
+import React from "react";
 
 // ** Import Next
 import Image from "next/image";
@@ -9,55 +9,49 @@ import Image from "next/image";
 // ** Constants
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
+
+// ** Import Components
 import { ImageModal } from "@/components/ui/modal-image";
+
+// ** Import Types
 import { INikahfixSection7Item } from "@/types/nikahfix.type";
-import AnimatedMotion from "@/components/animation/animated-motion";
-import FadeMotion from "@/components/animation/fade-motion";
+
+// ** Import Hooks
+import { useModalImage } from "@/hooks/use-modal-image";
+
+// ** Import Animation
+import AnimatedZoom from "@/components/animation/animated-zoom";
 
 export default function TrendingNikahfix({
   data,
 }: {
   data: INikahfixSection7Item[];
 }) {
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
-  const [imageLoading, setImageLoading] = useState<boolean>(false);
-
-  const handleImageClick = useCallback(
-    (index: number) => {
-      const imageSrc = data[index].src;
-
-      if (!loadedImages.has(imageSrc)) {
-        setImageLoading(true);
-      }
-      setSelectedImage(index);
-    },
-    [data, loadedImages]
-  );
-
-  const handleImageLoad = useCallback(() => {
-    if (selectedImage !== null) {
-      const currentImageSrc = data[selectedImage].src;
-      setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
-    }
-    setImageLoading(false);
-  }, [data, selectedImage]);
+  const {
+    selectedImage,
+    imageLoading,
+    handleImageClick,
+    handleImageLoad,
+    setSelectedImage,
+  } = useModalImage({
+    data,
+  });
 
   return (
     <section
       className="px-6 pt-14 space-y-7"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <AnimatedMotion duration={2}>
+      <AnimatedZoom type="zoomInLeft">
         <h1 className="font-nikahfix text-[24px] font-semibold">
           Trending Now
         </h1>
-      </AnimatedMotion>
+      </AnimatedZoom>
 
       <div>
         <div className="grid grid-cols-3 gap-3">
           {data.map((item, index) => (
-            <FadeMotion key={index} duration={2} delay={index * 0.3}>
+            <AnimatedZoom key={index} delay={index * 0.2}>
               <div
                 className="relative cursor-pointer transform transition-transform duration-200 hover:scale-105"
                 onClick={() => handleImageClick(index)}
@@ -89,7 +83,7 @@ export default function TrendingNikahfix({
                   />
                 )}
               </div>
-            </FadeMotion>
+            </AnimatedZoom>
           ))}
         </div>
       </div>

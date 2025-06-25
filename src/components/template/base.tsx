@@ -4,10 +4,10 @@ import React from "react";
 // ** Import Constants
 
 // ** Import Templates
-import Amazon from "./amazon/amazon-template";
 import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
 import { Guest } from "@/types/guest.type";
+import CreamFloral from "./cream-floral/cream-floral-template";
 
 // ** Import Types
 
@@ -19,11 +19,11 @@ const templateComponents: Record<
     data: unknown;
     guest: Guest[];
   }>,
-  Amazon: Amazon as React.ComponentType<{
+  Cindra: Cindra as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,
-  Cindra: Cindra as React.ComponentType<{
+  CreamFloral: CreamFloral as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,

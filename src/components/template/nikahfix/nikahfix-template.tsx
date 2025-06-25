@@ -44,13 +44,8 @@ export default function Nikahfix({
   } = useInvitation();
 
   return (
-    <main className={`bg-black h-screens`}>
-      <audio
-        ref={audioRef}
-        src="/assets/music/cindra/DC.mp3"
-        loop
-        preload="auto"
-      />
+    <main className={`bg-black h-screens overflow-hidden`}>
+      <audio ref={audioRef} src={data.music} loop preload="auto" />
 
       {/* Floating music control */}
       {openInvitation && (
@@ -73,7 +68,10 @@ export default function Nikahfix({
 
             <NewsNikahfix data={data.section_2} />
 
-            <TimelineNikahfix data={data.section_3} />
+            <TimelineNikahfix
+              pengantin={data.pengantin}
+              data={data.section_3}
+            />
 
             <DocumenterNikahfix
               data={data.section_4}

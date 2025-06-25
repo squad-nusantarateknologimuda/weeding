@@ -11,8 +11,10 @@ import { COLORS_NIKAHFIX } from "@/constans/colors";
 import { INikahfixSection2 } from "@/types/nikahfix.type";
 
 // ** Import Animation
-import AnimatedMotion from "@/components/animation/animated-motion";
-import FadeMotion from "@/components/animation/fade-motion";
+import AnimatedZoom from "@/components/animation/animated-zoom";
+
+// ** Import Utils
+import { splitParagraphs } from "@/lib/utils";
 
 export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
   return (
@@ -20,13 +22,13 @@ export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
       className=" pt-10 px-6 space-y-7 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
-      <AnimatedMotion duration={2} delay={1}>
+      <AnimatedZoom>
         <h1 className="font-nikahfix font-semibold text-[24px]">
           BREAKING NEWS
         </h1>
-      </AnimatedMotion>
+      </AnimatedZoom>
 
-      <FadeMotion duration={2} delay={1}>
+      <AnimatedZoom>
         <Image
           src={data.image}
           alt="breaking-news"
@@ -34,14 +36,15 @@ export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
           height={300}
           className="w-full  object-cover"
         />
-      </FadeMotion>
+      </AnimatedZoom>
 
-      <AnimatedMotion duration={2}>
-        <div
-          dangerouslySetInnerHTML={{ __html: data.text }}
-          className="space-y-6 font-nikahfix text-[16px]"
-        />
-      </AnimatedMotion>
+      <div className="space-y-6 font-nikahfix text-[16px]">
+        {splitParagraphs(data.text).map((paragraph, index) => (
+          <AnimatedZoom type="zoomInUp" key={index} delay={0.2 * index}>
+            <p dangerouslySetInnerHTML={{ __html: paragraph }} />
+          </AnimatedZoom>
+        ))}
+      </div>
     </section>
   );
 }
