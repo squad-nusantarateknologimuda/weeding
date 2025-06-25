@@ -21,37 +21,38 @@ export default function ReferensiCreamFloral({
   data: CreamFloralReferensiCintaType;
 }) {
   return (
-    <section className="relative">
-      <AnimatedZoom type="zoomInRight" className="relative z-[999]">
-        <Image
-          src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
-          alt="flower"
-          width={190}
-          height={369}
-          className="absolute -right-10 top-0  h-[369px]"
-        />
-      </AnimatedZoom>
-
+    <section className="relative ">
       <ImageBackground url={`${BASE_URL_CREAM_FLORAL}/contents/bg-1.svg`} />
 
-      <AnimatedZoom type="zoomInLeft" className="relative z-[999]">
-        <Image
-          src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
-          alt="flower"
-          width={190}
-          height={369}
-          className="absolute -left-10 top-44  h-[369px]"
-        />
-      </AnimatedZoom>
+      <div className="pt-16 relative">
+        <AnimatedZoom type="zoomInRight" delay={1} className="relative z-[999]">
+          <Image
+            src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
+            alt="flower"
+            width={190}
+            height={369}
+            className="absolute -right-10 top-0  h-[369px]"
+          />
+        </AnimatedZoom>
+        <AnimatedZoom>
+          <Image
+            src={data.image}
+            alt="image"
+            width={297}
+            height={430}
+            className="border border-gray-100 mx-auto rounded-[60px] h-[430px] object-cover object -center "
+          />
+        </AnimatedZoom>
 
-      <div className="pt-16">
-        <Image
-          src={data.image}
-          alt="image"
-          width={297}
-          height={430}
-          className="border border-gray-100 mx-auto rounded-[60px] h-[430px] object-cover object -center"
-        />
+        <AnimatedZoom type="zoomInLeft" delay={1} className="relative z-[999]">
+          <Image
+            src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
+            alt="flower"
+            width={190}
+            height={369}
+            className="absolute -left-10 -bottom-20  h-[369px]"
+          />
+        </AnimatedZoom>
       </div>
 
       <div className="text-center mt-8 space-y-4 pb-10">
