@@ -64,24 +64,15 @@ export default function TrendingNikahfix({
                   className="w-full rounded-lg h-[150px] object-cover object-center"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
 
-                {item.isBrideFavorite ? (
-                  <div
-                    className="px-2 py-1 rounded-3xl absolute bottom-1.5 left-1/2 transform -translate-x-1/2 text-[7px] font-semibold font-nikahfix flex items-center justify-center text-center  w-[70%]"
-                    style={{ backgroundColor: COLORS_NIKAHFIX.red }}
-                  >
-                    {`BRIDE'S FAVORITE`}
-                  </div>
-                ) : (
-                  <Image
-                    src={`${BASE_URL_NIKAHFIX}/logo/nikahfix-series.svg`}
-                    alt="logo"
-                    width={100}
-                    height={100}
-                    className="absolute bottom-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 mx-auto"
-                  />
-                )}
+                <Image
+                  src={`${BASE_URL_NIKAHFIX}/logo/nikahfix-series.svg`}
+                  alt="logo"
+                  width={100}
+                  height={100}
+                  className="absolute bottom-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 mx-auto drop-shadow-2xl shadow-lg"
+                />
               </div>
             </AnimatedZoom>
           ))}
