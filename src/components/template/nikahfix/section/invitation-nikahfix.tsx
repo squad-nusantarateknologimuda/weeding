@@ -8,61 +8,90 @@ import Image from "next/image";
 import { BASE_URL_NIKAHFIX } from "@/constans/base";
 import { COLORS_NIKAHFIX } from "@/constans/colors";
 
-export default function InvitationNikahfix() {
+// ** Components
+import FadeMotion from "@/components/animation/fade-motion";
+
+// ** Utils
+import { formatName } from "@/lib/utils";
+
+export default function InvitationNikahfix({
+  data,
+  name,
+  openInvitation,
+  handleOpenInvitation,
+}: {
+  data: string;
+  name: string[];
+  openInvitation: boolean;
+  handleOpenInvitation: () => void;
+}) {
   return (
-    <section className="h-screen flex justify-center gap-16 flex-col items-center">
-      <Image
-        src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
-        alt="logo"
-        width={250}
-        height={250}
-        className="mx-auto"
-      />
+    <section className="h-[100dvh] flex justify-center  gap-5 flex-col items-center">
+      <FadeMotion enableBlur delay={0.5}>
+        <Image
+          src={`${BASE_URL_NIKAHFIX}/logo/nikahfix.svg`}
+          alt="logo"
+          width={250}
+          height={250}
+          className="mx-auto"
+          loading="eager"
+          priority
+        />
+      </FadeMotion>
 
       <div className="space-y-8">
-        <div style={{ color: COLORS_NIKAHFIX.white }} className="space-y-4">
-          <h1 className="font-nikahfix text-[16px] font-bold text-center">
-            THE WEEDING OF
-          </h1>
+        <FadeMotion enableBlur delay={0.7}>
+          <div style={{ color: COLORS_NIKAHFIX.white }} className="space-y-4">
+            <h1 className="font-nikahfix text-[16px] font-bold text-center">
+              THE WEEDING OF
+            </h1>
 
-          <h1 className="font-nikahfix-2 text-[40px] font-bold text-center">
-            Riska & Obby
-          </h1>
-        </div>
-
-        <div className="text-center space-y-10">
-          <p
-            className="text-[16px] font-nikahfix"
-            style={{ color: COLORS_NIKAHFIX.white }}
-          >
-            {`Who's`} is watching?
-          </p>
-
-          <div className="space-y-5">
-            <Image
-              src={`${BASE_URL_NIKAHFIX}/contens/invitation.svg`}
-              alt="user"
-              width={112}
-              height={112}
-              className="mx-auto"
-            />
-
-            <h5 className="text-red-600 font-nikahfix font-semibold text-[18px]">
-              Alvitto & Nindya
-            </h5>
+            <h1 className="font-nikahfix-2 text-[40px] font-bold text-center">
+              {data}
+            </h1>
           </div>
-        </div>
+        </FadeMotion>
+
+        <FadeMotion enableBlur delay={0.9}>
+          <div className="text-center space-y-10">
+            <p
+              className="text-[16px] font-nikahfix"
+              style={{ color: COLORS_NIKAHFIX.white }}
+            >
+              {`Who's`} is watching?
+            </p>
+
+            <div className="space-y-5">
+              <Image
+                src={`${BASE_URL_NIKAHFIX}/contens/invitation.svg`}
+                alt="user"
+                width={112}
+                height={112}
+                className="mx-auto"
+              />
+
+              <h5 className="text-red-600 font-nikahfix font-semibold text-[18px]">
+                {formatName(name)}
+              </h5>
+            </div>
+          </div>
+        </FadeMotion>
       </div>
 
-      <button
-        className="border px-6 py-2 text-[15px] font-nikahfix font-medium"
-        style={{
-          color: COLORS_NIKAHFIX.gray50,
-          borderColor: COLORS_NIKAHFIX.gray50,
-        }}
-      >
-        OPEN INVITATION
-      </button>
+      {!openInvitation && (
+        <FadeMotion enableBlur delay={1.1}>
+          <button
+            onClick={handleOpenInvitation}
+            className="border px-6 py-2 text-[15px] font-nikahfix font-medium"
+            style={{
+              color: COLORS_NIKAHFIX.gray50,
+              borderColor: COLORS_NIKAHFIX.gray50,
+            }}
+          >
+            OPEN INVITATION
+          </button>
+        </FadeMotion>
+      )}
     </section>
   );
 }

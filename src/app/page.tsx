@@ -1,67 +1,48 @@
-// ** Import React
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 
-// ** Import Next
-import { Metadata } from "next";
-
-// ** Import Components
-import BaseTempalte from "@/components/template/base";
-
-// ** Import Constants
-import { userDummay } from "@/constans/data-dummy";
-
-export const metadata: Metadata = {
-  title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-  description:
-    "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-  keywords:
-    "undangan pernikahan, wedding invitation, Cindra Mustika, Dian Septiorini, pernikahan 2025, jakarta timur",
-  authors: [{ name: "Cindra & Dian" }],
-  openGraph: {
-    title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-    description:
-      "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-    type: "website",
-    locale: "id_ID",
-    siteName: "Undangan Pernikahan Cindra & Dian",
-    url: "https://wedesignku.com/",
-    images: [
-      {
-        url: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
-        width: 1200,
-        height: 630,
-        alt: "Undangan Pernikahan Cindra & Dian",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Undangan Pernikahan Cindra & Dian - 21 Juni 2025",
-    description:
-      "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Cindra Mustika & Dian Septiorini yang akan diselenggarakan pada Sabtu, 21 Juni 2025 di Gedung Gelanggang Remaja Pulogadung, Jakarta Timur.",
-    images: [
-      {
-        url: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
-        width: 1200,
-        height: 630,
-        alt: "Undangan Pernikahan Cindra & Dian",
-      },
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "wedesignku.com",
-  },
-};
-
-export default async function Home() {
-  const findUser = userDummay.find((user) => user.id === 3);
+export default function Page() {
   return (
-    <div>
-      <BaseTempalte data={findUser} />
-    </div>
+    <main className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-rose-100 to-rose-200 p-8">
+      <div className="max-w-2xl w-full text-center space-y-8">
+        <h1 className="text-4xl md:text-6xl font-bold text-gray-800">
+          Digital Wedding Invitation
+        </h1>
+
+        <p className="text-lg text-gray-600">
+          Buat undangan pernikahan digitalmu dengan desain yang elegan dan
+          menarik
+        </p>
+
+        <div className="flex flex-col md:flex-row gap-4 justify-center">
+          <Link
+            href="/templates"
+            className="bg-orange-500 text-white px-8 py-3 rounded-full font-medium hover:bg-orange-600 transition-colors"
+          >
+            Lihat Shopee
+          </Link>
+
+          <Link
+            href="https://app.botnotify.com/Wn5AnqYlOv"
+            target="_blank"
+            className="bg-white text-rose-500 px-8 py-3 rounded-full font-medium hover:bg-gray-50 transition-colors"
+          >
+            Hubungi Kami
+          </Link>
+        </div>
+
+        <div className="pt-12">
+          <Image
+            src="/assets/images/logo/wedesign.png"
+            alt="Wedesign Logo"
+            width={120}
+            height={120}
+            className="mx-auto"
+            priority
+          />
+        </div>
+      </div>
+    </main>
   );
 }
