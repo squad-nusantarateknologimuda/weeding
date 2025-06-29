@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, useRef } from "react";
 
 interface UseModalImageProps<T extends { src: string }> {
   data: T[];
@@ -16,25 +16,35 @@ export function useModalImage<T extends { src: string }>({
   data,
 }: UseModalImageProps<T>): UseModalImageReturn {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [imageLoading, setImageLoading] = useState<boolean>(false);
 
+  // Use a ref to store loaded images to avoid unnecessary re-renders
+  const loadedImagesRef = useRef<Set<string>>(new Set());
+
+  // Perbaikan: setSelectedImage langsung, loader hanya jika image belum pernah dimuat
   const handleImageClick = useCallback(
     (index: number) => {
       const imageSrc = data[index].src;
 
-      if (!loadedImages.has(imageSrc)) {
-        setImageLoading(true);
+      // Jika sudah pernah dimuat, langsung tampilkan tanpa delay/loader
+      if (loadedImagesRef.current.has(imageSrc)) {
+        setSelectedImage(index);
+        setImageLoading(false);
+        return;
       }
+
+      // Jika belum pernah dimuat, tampilkan loader, lalu setSelectedImage
+      setImageLoading(true);
       setSelectedImage(index);
     },
-    [data, loadedImages]
+    [data]
   );
 
+  // Dipanggil saat <Image /> onLoad, tandai sudah dimuat dan matikan loader
   const handleImageLoad = useCallback(() => {
     if (selectedImage !== null) {
       const currentImageSrc = data[selectedImage].src;
-      setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
+      loadedImagesRef.current.add(currentImageSrc);
     }
     setImageLoading(false);
   }, [data, selectedImage]);
