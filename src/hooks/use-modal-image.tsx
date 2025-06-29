@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useState, useRef } from "react";
 
 interface UseModalImageProps<T extends { src: string }> {
   data: T[];
@@ -16,34 +16,37 @@ export function useModalImage<T extends { src: string }>({
   data,
 }: UseModalImageProps<T>): UseModalImageReturn {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [imageLoading, setImageLoading] = useState<boolean>(false);
 
-  const handleImageClick = useCallback(
-    (index: number) => {
-      const imageSrc = data[index].src;
+  // Store loaded images to avoid unnecessary re-renders
+  const loadedImagesRef = useRef<Set<string>>(new Set());
 
-      if (!loadedImages.has(imageSrc)) {
-        setImageLoading(true);
-      }
-      setSelectedImage(index);
-    },
-    [data, loadedImages]
-  );
+  // Always show loader immediately when changing image, even if already loaded
+  const handleImageClick = useCallback((index: number) => {
+    setSelectedImage(index);
+    setImageLoading(true);
+  }, []);
 
+  // Called on <Image /> onLoad, mark as loaded and hide loader
   const handleImageLoad = useCallback(() => {
     if (selectedImage !== null) {
       const currentImageSrc = data[selectedImage].src;
-      setLoadedImages((prev) => new Set(prev).add(currentImageSrc));
+      loadedImagesRef.current.add(currentImageSrc);
     }
     setImageLoading(false);
   }, [data, selectedImage]);
+
+  // If user closes modal, also stop loader
+  const customSetSelectedImage = useCallback((index: number | null) => {
+    setSelectedImage(index);
+    if (index === null) setImageLoading(false);
+  }, []);
 
   return {
     selectedImage,
     imageLoading,
     handleImageClick,
     handleImageLoad,
-    setSelectedImage,
+    setSelectedImage: customSetSelectedImage,
   };
 }

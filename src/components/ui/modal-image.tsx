@@ -116,8 +116,6 @@ export const ImageModal: React.FC<ImageModalProps> = ({
             height={600}
             alt={`image-${currentIndex}`}
             className="max-w-full max-h-full object-contain rounded-sm"
-            priority
-            loading="eager"
             onLoad={onImageLoad}
             sizes="(max-width: 768px) 90vw, 800px"
             quality={85}
