@@ -38,7 +38,13 @@ export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
                   color: COLORS_NIKAHFIX.white,
                 }}
               >
-                <Image src={item.image} alt="bridal" width={153} height={184} />
+                <Image
+                  src={item.image}
+                  alt="bridal"
+                  width={153}
+                  height={184}
+                  className="rounded-lg h-[184px] object-cover object-center"
+                />
 
                 <div className="space-y-2">
                   <FadeMotion enableBlur delay={key * 0.5}>
@@ -79,7 +85,7 @@ export default function BridgeNikahfix({ data }: { data: INikahfixSection5 }) {
             alt="bacgkround"
             width={328}
             height={200}
-            className="w-full object-cover"
+            className="w-full h-[280px] rounded-xl object-cover object-center"
           />
         </AnimatedZoom>
       </section>
