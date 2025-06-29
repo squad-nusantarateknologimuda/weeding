@@ -54,5 +54,14 @@ export default function RootLayout({
     FONT_SFPRO.variable,
   ].join(" ");
 
-  return <main className={fontClasses}>{children}</main>;
+  return (
+    <main
+      style={{
+        colorScheme: "light",
+      }}
+      className={fontClasses}
+    >
+      {children}
+    </main>
+  );
 }
