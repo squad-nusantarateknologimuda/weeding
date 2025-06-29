@@ -19,7 +19,6 @@ export default function RootLayout({
       }}
       // Also add class to force light mode in Tailwind and fallback
       data-theme="light"
-      suppressHydrationWarning
       className="light"
     >
       <body>

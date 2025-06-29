@@ -65,33 +65,8 @@ export default function RootLayout({
       }}
       // Also add class to force light mode in Tailwind and fallback
       data-theme="light"
-      suppressHydrationWarning
     >
       {children}
-      <style jsx global>{`
-        html,
-        body,
-        main {
-          background: #fff !important;
-          color: #222 !important;
-          color-scheme: light !important;
-          -webkit-text-fill-color: #222 !important;
-          -webkit-background-color: #fff !important;
-          forced-color-adjust: none !important;
-        }
-        @media (prefers-color-scheme: dark) {
-          html,
-          body,
-          main {
-            background: #fff !important;
-            color: #222 !important;
-            color-scheme: light !important;
-            -webkit-text-fill-color: #222 !important;
-            -webkit-background-color: #fff !important;
-            forced-color-adjust: none !important;
-          }
-        }
-      `}</style>
     </main>
   );
 }
