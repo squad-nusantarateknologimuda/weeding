@@ -61,14 +61,14 @@ export default function TrendingNikahfix({
                   alt={item.alt}
                   width={130}
                   height={130}
-                  className="w-full h-full object-cover"
+                  className="w-full rounded-lg h-[150px] object-cover object-center"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
                 {item.isBrideFavorite ? (
                   <div
-                    className="px-2 rounded-3xl absolute bottom-1 left-1/2 transform -translate-x-1/2 text-[8px] font-semibold font-nikahfix flex items-center justify-center text-center"
+                    className="px-2 py-1 rounded-3xl absolute bottom-1.5 left-1/2 transform -translate-x-1/2 text-[7px] font-semibold font-nikahfix flex items-center justify-center text-center  w-[70%]"
                     style={{ backgroundColor: COLORS_NIKAHFIX.red }}
                   >
                     {`BRIDE'S FAVORITE`}

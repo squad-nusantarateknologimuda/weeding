@@ -61,7 +61,7 @@ export default function TimelineNikahfix({
                 alt="timeline"
                 width={160}
                 height={100}
-                className="rounded-lg"
+                className="rounded-lg h-[120px] object-cover object-center"
               />
             </AnimatedZoom>
 
@@ -118,7 +118,7 @@ export default function TimelineNikahfix({
                 alt="timeline"
                 width={160}
                 height={100}
-                className="rounded-md"
+                className="rounded-lg h-[120px] object-cover object-center"
               />
             </AnimatedZoom>
 

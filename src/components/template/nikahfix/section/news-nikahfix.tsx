@@ -34,7 +34,7 @@ export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
           alt="breaking-news"
           width={300}
           height={300}
-          className="w-full  object-cover"
+          className="w-full h-[280px] rounded-xl object-cover object-center"
         />
       </AnimatedZoom>
 
