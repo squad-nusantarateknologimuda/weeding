@@ -25,7 +25,7 @@ export default function BannerNikahfix({
   return (
     <section
       id="invitation"
-      className="h-[550px] relative flex flex-col justify-end px-6 py-7 gap-4 font-nikahfix"
+      className="h-[750px] relative flex flex-col justify-end px-6 py-7 gap-4 font-nikahfix"
     >
       <div className="absolute inset-0 z-0">
         <Image
@@ -35,7 +35,7 @@ export default function BannerNikahfix({
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/50" />
       </div>
 
       <div className="relative z-10">
