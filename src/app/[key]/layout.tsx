@@ -54,5 +54,19 @@ export default function RootLayout({
     FONT_SFPRO.variable,
   ].join(" ");
 
-  return <main className={fontClasses}>{children}</main>;
+  return (
+    <main
+      className={fontClasses}
+      style={{
+        colorScheme: "light",
+        forcedColorAdjust: "none",
+        // Prevent browser color scheme overrides
+        // For Samsung, Safari, Chrome, Firefox, Edge, etc.
+      }}
+      // Also add class to force light mode in Tailwind and fallback
+      data-theme="light"
+    >
+      {children}
+    </main>
+  );
 }
