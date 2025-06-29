@@ -30,7 +30,6 @@ export default function BannerCreamFloral({
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play();
-      setIsPlaying(true);
     }
   }, []);
 
@@ -43,9 +42,8 @@ export default function BannerCreamFloral({
     >
       <video
         ref={videoRef}
-        onPlay={() => setIsPlaying(true)}
+        onPlaying={() => setIsPlaying(true)}
         muted
-        playsInline
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover -z-50"
         src={video}
