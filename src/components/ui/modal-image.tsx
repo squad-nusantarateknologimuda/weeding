@@ -2,7 +2,7 @@ import Image from "next/image";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 
-const SWIPE_THRESHOLD = 50;
+const SWIPE_THRESHOLD = 5;
 
 interface ImageModalProps {
   selectedImage: number;
