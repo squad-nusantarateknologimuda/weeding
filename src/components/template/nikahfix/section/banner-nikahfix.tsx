@@ -102,7 +102,7 @@ export default function BannerNikahfix({
         </div>
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/95" />
     </section>
   );
 }
