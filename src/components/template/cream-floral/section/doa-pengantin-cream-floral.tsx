@@ -61,7 +61,7 @@ export default function DoaPengantinCreamFloral({
           <AnimatedZoom type="zoomInUp">
             <Text
               font="royalexquisite"
-              size={24}
+              size={20}
               color={COLORS_CREAM_FLORAL.black}
             >
               {data.doa}
