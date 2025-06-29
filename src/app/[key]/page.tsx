@@ -42,8 +42,8 @@ export async function generateMetadata({
       images: [
         {
           url: findUser.data.metadata.image,
-          width: 1200,
-          height: 630,
+          width: 328,
+          height: 200,
           alt: findUser.data.metadata.title,
         },
       ],
@@ -55,8 +55,8 @@ export async function generateMetadata({
       images: [
         {
           url: findUser.data.metadata.image,
-          width: 1200,
-          height: 630,
+          width: 328,
+          height: 200,
           alt: findUser.data.metadata.title,
         },
       ],
