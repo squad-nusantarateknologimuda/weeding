@@ -58,12 +58,12 @@ export default function GiftNikahfix({ data }: { data: INikahfixGift[] }) {
         <AnimatedZoom delay={0.8 + index * 0.1} key={index}>
           <div className="max-w-[310px] h-[190px] mx-auto py-5 px-6 flex flex-col justify-between rounded-[30px] bg-gradient-to-r from-gray-600 to-red-800 shadow-xl text-slate-100 ">
             <h1 className="text-[18px] font-bold font-nikahfix text-gray-200">
-              Bank {item.bank}
+              {item.type === "bank" ? "Bank -" : "E-Wallet -"} {item.bank}
             </h1>
 
             <div className="space-y-1">
               <h1 className="font-mono font-bold tracking-wider text-[19px] text-white">
-                {item.rekening}
+                {item.rekening.replace(/(.{4})/g, "$1-").replace(/-$/, "")}
               </h1>
 
               <button

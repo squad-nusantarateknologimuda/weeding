@@ -7,6 +7,7 @@ export interface INikahfixGift {
   bank: string;
   an: string;
   rekening: string;
+  type: "bank" | "ewallet";
 }
 
 export interface INikahfixSection2 {
