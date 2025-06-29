@@ -80,7 +80,9 @@ export default function Nikahfix({
 
             <BridgeNikahfix data={data.section_5} />
 
-            <LoveStoryNikahfix data={data.section_6} />
+            {data.section_6.show && (
+              <LoveStoryNikahfix data={data.section_6.cerita} />
+            )}
 
             <TrendingNikahfix data={data.section_7} />
 

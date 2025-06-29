@@ -79,7 +79,10 @@ export interface INikahfix {
   section_3: INikahfixSection3;
   section_4: INikahfixSection4;
   section_5: INikahfixSection5;
-  section_6: Array<INikahfixSection6Item>;
+  section_6: {
+    show: boolean;
+    cerita: Array<INikahfixSection6Item>;
+  };
   section_7: Array<INikahfixSection7Item>;
 }
 
