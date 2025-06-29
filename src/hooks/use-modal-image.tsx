@@ -21,11 +21,19 @@ export function useModalImage<T extends { src: string }>({
   // Store loaded images to avoid unnecessary re-renders
   const loadedImagesRef = useRef<Set<string>>(new Set());
 
-  // Always show loader immediately when changing image, even if already loaded
-  const handleImageClick = useCallback((index: number) => {
-    setSelectedImage(index);
-    setImageLoading(true);
-  }, []);
+  // Show loader only if image belum pernah di-load
+  const handleImageClick = useCallback(
+    (index: number) => {
+      setSelectedImage(index);
+      const src = data[index]?.src;
+      if (src && !loadedImagesRef.current.has(src)) {
+        setImageLoading(true);
+      } else {
+        setImageLoading(false);
+      }
+    },
+    [data]
+  );
 
   // Called on <Image /> onLoad, mark as loaded and hide loader
   const handleImageLoad = useCallback(() => {

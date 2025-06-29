@@ -24,13 +24,20 @@ export const ImageModal: React.FC<ImageModalProps> = ({
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [currentIndex, setCurrentIndex] = useState(selectedImage);
 
+  // Sinkronisasi currentIndex jika selectedImage berubah dari parent
+  useEffect(() => {
+    setCurrentIndex(selectedImage);
+  }, [selectedImage]);
+
   const nextImage = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
-  }, [images.length]);
+    onImageLoad();
+  }, [images.length, onImageLoad]);
 
   const prevImage = useCallback(() => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  }, [images.length]);
+    onImageLoad();
+  }, [images.length, onImageLoad]);
 
   const onTouchStart = useCallback((e: React.TouchEvent) => {
     setTouchEnd(null);
@@ -42,7 +49,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
   }, []);
 
   const onTouchEnd = useCallback(() => {
-    if (!touchStart || !touchEnd) return;
+    if (touchStart === null || touchEnd === null) return;
 
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > SWIPE_THRESHOLD;
