@@ -39,7 +39,7 @@ export default function LoveStoryNikahfix({
                   alt="love story"
                   width={250}
                   height={105}
-                  className="rounded-lg"
+                  className="rounded-lg object-cover object-center"
                 />
               </AnimatedZoom>
 
