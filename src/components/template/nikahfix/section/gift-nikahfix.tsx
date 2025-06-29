@@ -72,7 +72,9 @@ export default function GiftNikahfix({ data }: { data: INikahfixGift[] }) {
               >
                 {copied && copiedIndex === index
                   ? "Tersalin!"
-                  : "Salin Rekening"}
+                  : item.type === "bank"
+                  ? "Salin Rekening"
+                  : "Salin Nomer"}
               </button>
             </div>
 
