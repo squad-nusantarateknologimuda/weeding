@@ -19,7 +19,7 @@ import { splitParagraphs } from "@/lib/utils";
 export default function NewsNikahfix({ data }: { data: INikahfixSection2 }) {
   return (
     <section
-      className=" pt-10 px-6 space-y-7 font-nikahfix"
+      className="px-6 space-y-7 font-nikahfix"
       style={{ color: COLORS_NIKAHFIX.white }}
     >
       <AnimatedZoom>
