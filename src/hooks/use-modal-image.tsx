@@ -18,29 +18,16 @@ export function useModalImage<T extends { src: string }>({
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const [imageLoading, setImageLoading] = useState<boolean>(false);
 
-  // Use a ref to store loaded images to avoid unnecessary re-renders
+  // Store loaded images to avoid unnecessary re-renders
   const loadedImagesRef = useRef<Set<string>>(new Set());
 
-  // Perbaikan: setSelectedImage langsung, loader hanya jika image belum pernah dimuat
-  const handleImageClick = useCallback(
-    (index: number) => {
-      const imageSrc = data[index].src;
+  // Always show loader immediately when changing image, even if already loaded
+  const handleImageClick = useCallback((index: number) => {
+    setSelectedImage(index);
+    setImageLoading(true);
+  }, []);
 
-      // Jika sudah pernah dimuat, langsung tampilkan tanpa delay/loader
-      if (loadedImagesRef.current.has(imageSrc)) {
-        setSelectedImage(index);
-        setImageLoading(false);
-        return;
-      }
-
-      // Jika belum pernah dimuat, tampilkan loader, lalu setSelectedImage
-      setImageLoading(true);
-      setSelectedImage(index);
-    },
-    [data]
-  );
-
-  // Dipanggil saat <Image /> onLoad, tandai sudah dimuat dan matikan loader
+  // Called on <Image /> onLoad, mark as loaded and hide loader
   const handleImageLoad = useCallback(() => {
     if (selectedImage !== null) {
       const currentImageSrc = data[selectedImage].src;
@@ -49,11 +36,17 @@ export function useModalImage<T extends { src: string }>({
     setImageLoading(false);
   }, [data, selectedImage]);
 
+  // If user closes modal, also stop loader
+  const customSetSelectedImage = useCallback((index: number | null) => {
+    setSelectedImage(index);
+    if (index === null) setImageLoading(false);
+  }, []);
+
   return {
     selectedImage,
     imageLoading,
     handleImageClick,
     handleImageLoad,
-    setSelectedImage,
+    setSelectedImage: customSetSelectedImage,
   };
 }
