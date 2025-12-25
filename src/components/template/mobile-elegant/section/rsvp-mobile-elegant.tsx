@@ -46,7 +46,7 @@ export default function RSVPMobileElegant({
       } else {
         toast.error("Gagal mengirim konfirmasi. Silakan coba lagi.");
       }
-    } catch (error) {
+    } catch {
       toast.error("Terjadi kesalahan. Silakan coba lagi.");
     } finally {
       setLoading(false);

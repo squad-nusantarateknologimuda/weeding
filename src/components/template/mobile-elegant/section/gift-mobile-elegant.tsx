@@ -1,7 +1,7 @@
 "use client";
 
 // ** Import React
-import React, { useState } from "react";
+import React from "react";
 
 // ** Components
 import AnimatedZoom from "@/components/animation/animated-zoom";
