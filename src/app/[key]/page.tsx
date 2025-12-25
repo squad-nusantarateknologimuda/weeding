@@ -12,7 +12,26 @@ import { getDataCustomer, getDataGuest } from "@/actions/supbase.action";
 import { Guest } from "@/types/guest.type";
 import { redirect } from "next/navigation";
 import { DB } from "@/data/db";
-import { NikahfixResponse } from "@/types/nikahfix.type";
+
+// * Type helper for customer data (generic response type)
+interface GenericCustomerResponse {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  data: {
+    template: string;
+    metadata?: {
+      title: string;
+      description: string;
+      image: string;
+    };
+    music?: string;
+    gift?: unknown;
+    section_6?: unknown;
+    [key: string]: unknown;
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -20,7 +39,9 @@ export async function generateMetadata({
   params: Promise<{ key: string }>;
 }): Promise<Metadata> {
   const { key } = await params;
-  let findUser = await getDataCustomer(key);
+  const customerData = await getDataCustomer(key);
+  let findUser: GenericCustomerResponse | null =
+    customerData as GenericCustomerResponse | null;
 
   // * Fallback to dummy data if database is not available
   if (!findUser) {
@@ -31,8 +52,8 @@ export async function generateMetadata({
         name: dummyData.name,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
-        data: dummyData as any,
-      } as any;
+        data: dummyData,
+      } as GenericCustomerResponse;
     }
   }
 
@@ -94,7 +115,9 @@ export default async function Home({
 }) {
   const { key } = await params;
 
-  let data = await getDataCustomer(key);
+  const customerData = await getDataCustomer(key);
+  let data: GenericCustomerResponse | null =
+    customerData as GenericCustomerResponse | null;
   let guest = await getDataGuest(key);
 
   // * Fallback to dummy data if database is not available or data not found
@@ -102,18 +125,19 @@ export default async function Home({
     const dummyData = DB.find((item) => item.name === key);
     if (dummyData) {
       // * Transform dummy data based on template type
-      let transformedData: any = {
+      const transformedData: Record<string, unknown> = {
         ...dummyData,
-        music: (dummyData as any).music || "", // * Add default music if not present
+        music: (dummyData as Record<string, unknown>).music || "",
       };
 
       // * Transform gift to array format
       if (!Array.isArray(dummyData.gift)) {
+        const giftObj = dummyData.gift as Record<string, unknown>;
         transformedData.gift = [
           {
             bank: "",
-            an: (dummyData.gift as { an?: string })?.an || "",
-            rekening: (dummyData.gift as { rekening?: string })?.rekening || "",
+            an: (giftObj.an as string) || "",
+            rekening: (giftObj.rekening as string) || "",
             type: "bank" as const,
           },
         ];
@@ -139,7 +163,7 @@ export default async function Home({
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
         data: transformedData,
-      } as any;
+      } as GenericCustomerResponse;
       guest = guest || [];
     } else {
       return redirect("/");

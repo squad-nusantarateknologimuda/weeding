@@ -3,9 +3,6 @@
 // ** Import React
 import React from "react";
 
-// ** Import Next
-import Image from "next/image";
-
 // ** Components
 import FadeMotion from "@/components/animation/fade-motion";
 
