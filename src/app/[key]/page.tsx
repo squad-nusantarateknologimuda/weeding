@@ -11,6 +11,8 @@ import BaseTempalte from "@/components/template/base";
 import { getDataCustomer, getDataGuest } from "@/actions/supbase.action";
 import { Guest } from "@/types/guest.type";
 import { redirect } from "next/navigation";
+import { DB } from "@/data/db";
+import { NikahfixResponse } from "@/types/nikahfix.type";
 
 export async function generateMetadata({
   params,
@@ -18,7 +20,21 @@ export async function generateMetadata({
   params: Promise<{ key: string }>;
 }): Promise<Metadata> {
   const { key } = await params;
-  const findUser = await getDataCustomer(key);
+  let findUser = await getDataCustomer(key);
+
+  // * Fallback to dummy data if database is not available
+  if (!findUser) {
+    const dummyData = DB.find((item) => item.name === key);
+    if (dummyData) {
+      findUser = {
+        id: 0,
+        name: dummyData.name,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        data: dummyData as any,
+      } as any;
+    }
+  }
 
   if (!findUser || !findUser.data.metadata) {
     return {
@@ -78,11 +94,57 @@ export default async function Home({
 }) {
   const { key } = await params;
 
-  const data = await getDataCustomer(key);
+  let data = await getDataCustomer(key);
+  let guest = await getDataGuest(key);
 
-  const guest = await getDataGuest(key);
+  // * Fallback to dummy data if database is not available or data not found
+  if (!data) {
+    const dummyData = DB.find((item) => item.name === key);
+    if (dummyData) {
+      // * Transform dummy data based on template type
+      let transformedData: any = {
+        ...dummyData,
+        music: (dummyData as any).music || "", // * Add default music if not present
+      };
 
-  if (!data) return redirect("/");
+      // * Transform gift to array format
+      if (!Array.isArray(dummyData.gift)) {
+        transformedData.gift = [
+          {
+            bank: "",
+            an: (dummyData.gift as { an?: string })?.an || "",
+            rekening: (dummyData.gift as { rekening?: string })?.rekening || "",
+            type: "bank" as const,
+          },
+        ];
+      }
+
+      // * Transform section_6 based on template type
+      if (
+        dummyData.template === "Nikahfix" &&
+        Array.isArray(dummyData.section_6)
+      ) {
+        transformedData.section_6 = {
+          show: dummyData.section_6.length > 0,
+          cerita: dummyData.section_6,
+        };
+      } else if (dummyData.template === "MobileElegant") {
+        // * MobileElegant section_6 is already in correct format (gallery array)
+        transformedData.section_6 = dummyData.section_6 || [];
+      }
+
+      data = {
+        id: 0,
+        name: dummyData.name,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        data: transformedData,
+      } as any;
+      guest = guest || [];
+    } else {
+      return redirect("/");
+    }
+  }
 
   return (
     <div>
