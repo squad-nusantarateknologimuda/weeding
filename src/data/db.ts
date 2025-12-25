@@ -131,4 +131,92 @@ export const DB = [
       },
     ],
   },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Rima & Gibran - 15 Juli 2025",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Rima & Gibran yang akan diselenggarakan pada Sabtu, 15 Juli 2025.",
+      image: "/assets/images/nikahfix/contens/gallery/GALERI 6.webp",
+    },
+    name: "rima-dan-gibran",
+    template: "MobileElegant",
+    pengantin: "Rima & Gibran",
+    music: "/assets/music/cindra/DC.mp3",
+    section_1: {
+      image: "/assets/images/nikahfix/contens/banner-bg.svg",
+      tanggal: "15 Juli 2025",
+    },
+    gift: [
+      {
+        bank: "Bank BCA",
+        an: "Rima Sari",
+        rekening: "1234567890",
+        type: "bank" as const,
+      },
+    ],
+    section_2: {
+      text: "<p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><p>Dengan memohon ridho dan rahmat Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami yang akan dilaksanakan pada:</p><p>Kehadiran serta doa restu dari Bapak/Ibu/Saudara/i akan menjadi kebahagiaan bagi kami sekeluarga.</p><p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p><p>Rima & Gibran<br/>Beserta Keluarga</p>",
+    },
+    section_3: {
+      akad: {
+        tanggal: "Sabtu, 15 Juli 2025",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      resepsi: {
+        tanggal: "Sabtu, 15 Juli 2025",
+        waktu: "11:00 - 14:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      countDown: "2025-07-15T09:00:00",
+    },
+    section_4: {
+      video: "https://www.youtube.com/embed/ZeFpigRaXbI",
+      text: "<p>Setelah melalui perjalanan panjang dalam hubungan kami, dengan segala suka dan duka yang telah kami lalui bersama, kini tiba saatnya untuk menyatukan hati dalam ikatan suci pernikahan.</p><p>Kami berharap momen spesial ini dapat dihadiri oleh orang-orang terkasih yang telah menjadi bagian dari perjalanan hidup kami.</p>",
+    },
+    section_5: {
+      bride: {
+        name: "Rima Sari",
+        image: "/assets/images/nikahfix/contens/bridge-groom.svg",
+        text: "Putri Kedua Dari<br/>Bapak Ahmad Fauzi<br/>& Ibu Siti Nurhaliza",
+        instagram: "https://www.instagram.com/rimasari",
+      },
+      groom: {
+        name: "Gibran Pratama",
+        image: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
+        text: "Putra Pertama Dari<br/>Bapak Budi Santoso<br/>& Ibu Dewi Lestari",
+        instagram: "https://www.instagram.com/gibranpratama",
+      },
+    },
+    section_6: [
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 1",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 2",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 3",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 4",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 5",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 6",
+      },
+    ],
+  },
 ];
