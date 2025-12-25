@@ -8,6 +8,7 @@ import Nikahfix from "./nikahfix/nikahfix-template";
 import Cindra from "./cindra/cindra-template";
 import { Guest } from "@/types/guest.type";
 import CreamFloral from "./cream-floral/cream-floral-template";
+import MobileElegant from "./mobile-elegant/mobile-elegant-template";
 
 // ** Import Types
 
@@ -24,6 +25,10 @@ const templateComponents: Record<
     guest: Guest[];
   }>,
   CreamFloral: CreamFloral as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  MobileElegant: MobileElegant as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,
