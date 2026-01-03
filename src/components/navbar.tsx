@@ -46,7 +46,12 @@ export default function Navbar() {
                 <span className="text-green-600 font-bold text-sm">W</span>
               </div>
             </div>
-            <span className="text-xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
+            <span
+              className="font-bold text-gray-900 group-hover:text-green-600 transition-colors"
+              style={{
+                fontSize: "clamp(1rem, 2vw, 1.25rem)",
+              }}
+            >
               Wedesignku
             </span>
           </Link>
