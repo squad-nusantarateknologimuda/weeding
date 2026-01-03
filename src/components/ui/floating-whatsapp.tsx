@@ -44,40 +44,72 @@ export default function FloatingWhatsApp({
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9998]">
+    <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-[9998]">
       {/* Popup WhatsApp */}
       {isOpen && (
-        <div className="absolute bottom-20 right-0 w-80 animate-in fade-in-0 zoom-in-95 duration-200">
-          <div className="relative bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+        <div className="absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-80 max-w-[320px] sm:max-w-none animate-in fade-in-0 zoom-in-95 duration-200">
+          <div className="relative bg-white rounded-xl sm:rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-green-500 to-green-600 p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+            <div className="bg-gradient-to-r from-green-500 to-green-600 p-3 sm:p-4">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
                   <WhatsAppIcon />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-sm">
+                  <h3
+                    className="text-white font-semibold"
+                    style={{
+                      fontSize: "clamp(0.75rem, 1.2vw, 0.875rem)",
+                    }}
+                  >
                     Hubungi Kami
                   </h3>
-                  <p className="text-white/90 text-xs">Via WhatsApp</p>
+                  <p
+                    className="text-white/90"
+                    style={{
+                      fontSize: "clamp(0.625rem, 1vw, 0.75rem)",
+                    }}
+                  >
+                    Via WhatsApp
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* Content */}
-            <div className="p-4 space-y-3 pb-12">
-              <p className="text-sm text-gray-600">
+            <div className="p-3 sm:p-4 space-y-2 sm:space-y-3 pb-10 sm:pb-12">
+              <p
+                className="text-gray-600"
+                style={{
+                  fontSize: "clamp(0.75rem, 1.2vw, 0.875rem)",
+                }}
+              >
                 Ada pertanyaan? Chat dengan kami sekarang!
               </p>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="text-gray-500">Nomor:</span>
-                <span className="font-semibold text-gray-900">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span
+                  className="text-gray-500"
+                  style={{
+                    fontSize: "clamp(0.75rem, 1.2vw, 0.875rem)",
+                  }}
+                >
+                  Nomor:
+                </span>
+                <span
+                  className="font-semibold text-gray-900 break-all"
+                  style={{
+                    fontSize: "clamp(0.75rem, 1.2vw, 0.875rem)",
+                  }}
+                >
                   {phoneNumber}
                 </span>
               </div>
               <button
                 onClick={handleWhatsAppClick}
-                className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
+                style={{
+                  fontSize: "clamp(0.75rem, 1.2vw, 0.875rem)",
+                }}
               >
                 <WhatsAppIcon />
                 <span>Buka WhatsApp</span>
@@ -87,10 +119,10 @@ export default function FloatingWhatsApp({
             {/* Tombol X di kanan bawah */}
             <button
               onClick={togglePopup}
-              className="absolute bottom-4 right-4 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full p-2 transition-colors shadow-md z-10"
+              className="absolute bottom-3 sm:bottom-4 right-3 sm:right-4 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-full p-1.5 sm:p-2 transition-colors shadow-md z-10"
               aria-label="Tutup popup"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
@@ -99,8 +131,12 @@ export default function FloatingWhatsApp({
       {/* Floating WhatsApp Button */}
       <button
         onClick={togglePopup}
-        className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
+        className="bg-green-500 hover:bg-green-600 text-white p-3 sm:p-4 rounded-full shadow-xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
         aria-label="Buka WhatsApp"
+        style={{
+          width: "clamp(48px, 12vw, 56px)",
+          height: "clamp(48px, 12vw, 56px)",
+        }}
       >
         <WhatsAppIcon />
       </button>
