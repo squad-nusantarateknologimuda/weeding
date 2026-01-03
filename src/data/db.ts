@@ -219,4 +219,146 @@ export const DB = [
       },
     ],
   },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Ayu & Rudi - 25 Desember 2025",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Ayu & Rudi yang akan diselenggarakan pada Kamis, 25 Desember 2025.",
+      image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+    },
+    name: "ayu-rudi",
+    template: "MoonlightElegance",
+    pengantin: "Ayu & Rudi",
+    music: "/assets/music/cindra/DC.mp3",
+    section_mempelai: {
+      nama_panggilan_pria: "Rudi",
+      nama_panggilan_wanita: "Ayu",
+      menu_groom: "Putra Pertama Dari Bapak Budi Santoso & Ibu Dewi Lestari",
+      menu_bride: "Putri Kedua Dari Bapak Ahmad Fauzi & Ibu Siti Nurhaliza",
+      ig_pria: "https://www.instagram.com/rudipratama",
+      ig_wanita: "https://www.instagram.com/ayusari",
+      image_groom: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
+      image_bride: "/assets/images/nikahfix/contens/bridge-groom.svg",
+    },
+    section_cover: {
+      title_modal_open: "Buka Undangan",
+      metadata: {
+        image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+      },
+    },
+    section_schedule: {
+      title_location_clicked: "Save The Date",
+      akad: {
+        tanggal: "Kamis, 25 Desember 2025",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      resepsi: {
+        tanggal: "Kamis, 25 Desember 2025",
+        waktu: "11:00 - 14:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      countdown_date: "2025-12-25T09:00:00+07:00",
+    },
+    section_pembuka: {
+      btn_calendar: "Tambahkan ke Kalender",
+    },
+    section_live_streaming: {
+      title_live_streaming: "Live Streaming",
+      btn_streaming_ig: "Instagram Live",
+      btn_streaming_yt: "YouTube Live",
+      link_ig: "https://www.instagram.com/live",
+      link_yt: "https://www.youtube.com/live",
+    },
+    section_rsvp_qr: {
+      title_qr: "Konfirmasi Kehadiran",
+      label_rsvp: "Mohon konfirmasi kehadiran Anda",
+      btn_rsvp: "Kirim Konfirmasi",
+    },
+    section_guest_book: {
+      btn_guest_book: "Buku Tamu",
+    },
+    section_gift_catalog: {
+      label_send_gift: "Wedding Gift",
+      btn_send_gift: "Kirim Hadiah",
+    },
+    section_amplop: {
+      bank_accounts: [
+        {
+          bank_name: "Bank BCA",
+          no_rek: "1234567890",
+          an: "Ayu Sari",
+        },
+        {
+          bank_name: "Bank Mandiri",
+          no_rek: "0987654321",
+          an: "Rudi Pratama",
+        },
+      ],
+      ewallet: {
+        DANA: "081234567890",
+        OVO: "081234567890",
+      },
+      no_wa: "081234567890",
+      btn_chat_wa: "Chat WhatsApp",
+    },
+    section_gallery: {
+      title_gallery: "Our Gallery",
+      images: [
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 1",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 2",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 3",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 4",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 5",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 6",
+        },
+      ],
+    },
+    section_prokes: {
+      title_prokes: "Protokol Kesehatan",
+      label_prokes: "Mari kita jaga kesehatan bersama",
+      items: [
+        "Menggunakan masker",
+        "Menjaga jarak",
+        "Mencuci tangan",
+        "Tidak berjabat tangan",
+      ],
+    },
+    section_walimah: {
+      title_walimah: "Walimah",
+      content:
+        "<p>Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara walimah pernikahan kami.</p>",
+    },
+    section_informasi_tamu: {
+      title_more_info: "Informasi Tamu",
+      content:
+        "<p>Untuk informasi lebih lanjut, silakan hubungi kami melalui WhatsApp atau media sosial.</p>",
+    },
+    global_data: {
+      GLOBAL_VAR: {
+        nickname: "Wedesign",
+      },
+    },
+  },
 ];

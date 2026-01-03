@@ -9,6 +9,7 @@ import Cindra from "./cindra/cindra-template";
 import { Guest } from "@/types/guest.type";
 import CreamFloral from "./cream-floral/cream-floral-template";
 import MobileElegant from "./mobile-elegant/mobile-elegant-template";
+import MoonlightElegance from "./moonlight-elegance/moonlight-elegance-template";
 
 // ** Import Types
 
@@ -29,6 +30,10 @@ const templateComponents: Record<
     guest: Guest[];
   }>,
   MobileElegant: MobileElegant as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  MoonlightElegance: MoonlightElegance as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,
