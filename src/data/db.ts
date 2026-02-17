@@ -131,4 +131,328 @@ export const DB = [
       },
     ],
   },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Rima & Gibran - 15 Juli 2025",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Rima & Gibran yang akan diselenggarakan pada Sabtu, 15 Juli 2025.",
+      image: "/assets/images/nikahfix/contens/gallery/GALERI 6.webp",
+    },
+    name: "rima-dan-gibran",
+    template: "MobileElegant",
+    pengantin: "Rima & Gibran",
+    music: "/assets/music/cindra/DC.mp3",
+    section_1: {
+      image: "/assets/images/nikahfix/contens/banner-bg.svg",
+      tanggal: "15 Juli 2025",
+    },
+    gift: [
+      {
+        bank: "Bank BCA",
+        an: "Rima Sari",
+        rekening: "1234567890",
+        type: "bank" as const,
+      },
+    ],
+    section_2: {
+      text: "<p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><p>Dengan memohon ridho dan rahmat Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami yang akan dilaksanakan pada:</p><p>Kehadiran serta doa restu dari Bapak/Ibu/Saudara/i akan menjadi kebahagiaan bagi kami sekeluarga.</p><p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p><p>Rima & Gibran<br/>Beserta Keluarga</p>",
+    },
+    section_3: {
+      akad: {
+        tanggal: "Sabtu, 15 Juli 2025",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      resepsi: {
+        tanggal: "Sabtu, 15 Juli 2025",
+        waktu: "11:00 - 14:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      countDown: "2025-07-15T09:00:00",
+    },
+    section_4: {
+      video: "https://www.youtube.com/embed/ZeFpigRaXbI",
+      text: "<p>Setelah melalui perjalanan panjang dalam hubungan kami, dengan segala suka dan duka yang telah kami lalui bersama, kini tiba saatnya untuk menyatukan hati dalam ikatan suci pernikahan.</p><p>Kami berharap momen spesial ini dapat dihadiri oleh orang-orang terkasih yang telah menjadi bagian dari perjalanan hidup kami.</p>",
+    },
+    section_5: {
+      bride: {
+        name: "Rima Sari",
+        image: "/assets/images/nikahfix/contens/bridge-groom.svg",
+        text: "Putri Kedua Dari<br/>Bapak Ahmad Fauzi<br/>& Ibu Siti Nurhaliza",
+        instagram: "https://www.instagram.com/rimasari",
+      },
+      groom: {
+        name: "Gibran Pratama",
+        image: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
+        text: "Putra Pertama Dari<br/>Bapak Budi Santoso<br/>& Ibu Dewi Lestari",
+        instagram: "https://www.instagram.com/gibranpratama",
+      },
+    },
+    section_6: [
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 1",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 2",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 3",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 4",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        alt: "Gallery Photo 5",
+      },
+      {
+        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        alt: "Gallery Photo 6",
+      },
+    ],
+  },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Ayu & Rudi - 25 Desember 2025",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Ayu & Rudi yang akan diselenggarakan pada Kamis, 25 Desember 2025.",
+      image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+    },
+    name: "ayu-rudi",
+    template: "MoonlightElegance",
+    pengantin: "Ayu & Rudi",
+    music: "/assets/music/cindra/DC.mp3",
+    section_mempelai: {
+      nama_panggilan_pria: "Rudi",
+      nama_panggilan_wanita: "Ayu",
+      menu_groom: "Putra Pertama Dari Bapak Budi Santoso & Ibu Dewi Lestari",
+      menu_bride: "Putri Kedua Dari Bapak Ahmad Fauzi & Ibu Siti Nurhaliza",
+      ig_pria: "https://www.instagram.com/rudipratama",
+      ig_wanita: "https://www.instagram.com/ayusari",
+      image_groom: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
+      image_bride: "/assets/images/nikahfix/contens/bridge-groom.svg",
+    },
+    section_cover: {
+      title_modal_open: "Buka Undangan",
+      metadata: {
+        image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+      },
+    },
+    section_schedule: {
+      title_location_clicked: "Save The Date",
+      akad: {
+        tanggal: "Kamis, 25 Desember 2025",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      resepsi: {
+        tanggal: "Kamis, 25 Desember 2025",
+        waktu: "11:00 - 14:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+      },
+      countdown_date: "2025-12-25T09:00:00+07:00",
+    },
+    section_pembuka: {
+      btn_calendar: "Tambahkan ke Kalender",
+    },
+    section_live_streaming: {
+      title_live_streaming: "Live Streaming",
+      btn_streaming_ig: "Instagram Live",
+      btn_streaming_yt: "YouTube Live",
+      link_ig: "https://www.instagram.com/live",
+      link_yt: "https://www.youtube.com/live",
+    },
+    section_rsvp_qr: {
+      title_qr: "Konfirmasi Kehadiran",
+      label_rsvp: "Mohon konfirmasi kehadiran Anda",
+      btn_rsvp: "Kirim Konfirmasi",
+    },
+    section_guest_book: {
+      btn_guest_book: "Buku Tamu",
+    },
+    section_gift_catalog: {
+      label_send_gift: "Wedding Gift",
+      btn_send_gift: "Kirim Hadiah",
+    },
+    section_amplop: {
+      bank_accounts: [
+        {
+          bank_name: "Bank BCA",
+          no_rek: "1234567890",
+          an: "Ayu Sari",
+        },
+        {
+          bank_name: "Bank Mandiri",
+          no_rek: "0987654321",
+          an: "Rudi Pratama",
+        },
+      ],
+      ewallet: {
+        DANA: "081234567890",
+        OVO: "081234567890",
+      },
+      no_wa: "081234567890",
+      btn_chat_wa: "Chat WhatsApp",
+    },
+    section_gallery: {
+      title_gallery: "Our Gallery",
+      images: [
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 1",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 2",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 3",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 4",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          alt: "Gallery Photo 5",
+        },
+        {
+          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          alt: "Gallery Photo 6",
+        },
+      ],
+    },
+    section_prokes: {
+      title_prokes: "Protokol Kesehatan",
+      label_prokes: "Mari kita jaga kesehatan bersama",
+      items: [
+        "Menggunakan masker",
+        "Menjaga jarak",
+        "Mencuci tangan",
+        "Tidak berjabat tangan",
+      ],
+    },
+    section_walimah: {
+      title_walimah: "Walimah",
+      content:
+        "<p>Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara walimah pernikahan kami.</p>",
+    },
+    section_informasi_tamu: {
+      title_more_info: "Informasi Tamu",
+      content:
+        "<p>Untuk informasi lebih lanjut, silakan hubungi kami melalui WhatsApp atau media sosial.</p>",
+    },
+    global_data: {
+      GLOBAL_VAR: {
+        nickname: "Wedesign",
+      },
+    },
+  },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Putri & Dika - Adat Jawa",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Putri & Dika dengan adat Jawa yang akan diselenggarakan pada Sabtu, 15 Agustus 2025.",
+      image: "/assets/images/nikahfix/contens/gallery/GALERI 6.webp",
+    },
+    name: "putri-dika-jawa",
+    template: "AdatJawa",
+    pengantin: "Putri & Dika",
+    tanggal_pernikahan: "2025-08-15T09:00:00",
+    music: "/assets/music/cindra/DC.mp3",
+    invitation: {
+      image: "/assets/images/cindra/contents/hero.png",
+    },
+    bridge_groom: {
+      background: "/assets/images/cindra/contents/card-bg.svg",
+      wanita: {
+        image: "/assets/images/cindra/contents/mempelai.png",
+        name: "Putri",
+        desc: "Putri Pertama Dari\nBapak Agus Iskandar\n& Ibu Gustian Umar",
+        instagram: "https://www.instagram.com/putri",
+      },
+      pria: {
+        image: "/assets/images/cindra/contents/mempelai.png",
+        name: "Dika",
+        desc: "Putra Pertama Dari\nBapak Budi Santoso\n& Ibu Dewi Lestari",
+        instagram: "https://www.instagram.com/dika",
+      },
+    },
+    gallery: [
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
+      },
+    ],
+    love_story: {
+      image: "/assets/images/cindra/contents/cerita-kita-2.webp",
+      cerita: [
+        "Kisah kami dimulai dari pertemuan yang tak terduga. Di tengah kesibukan masing-masing, takdir mempertemukan kami dalam momen yang tepat.",
+        "Setelah melalui perjalanan panjang dengan segala suka dan duka, kini tiba saatnya untuk menyatukan hati dalam ikatan suci pernikahan dengan adat Jawa yang penuh makna.",
+        "Kami berharap momen spesial ini dapat dihadiri oleh orang-orang terkasih yang telah menjadi bagian dari perjalanan hidup kami.",
+      ],
+    },
+    date_venue: {
+      akad: {
+        tanggal: "2025-08-15T09:00:00",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+        image: "/assets/images/cindra/contents/vector-timeline.svg",
+      },
+      resepsi: {
+        tanggal: "2025-08-15T11:00:00",
+        waktu: "11:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+        image: "/assets/images/cindra/contents/vector-timeline.svg",
+      },
+    },
+    dress_code: {
+      image: "/assets/images/cindra/contents/mempelai.png",
+      description:
+        "Kami mengharapkan tamu undangan menggunakan pakaian adat Jawa atau pakaian formal yang sopan dan rapi.",
+    },
+    gift: [
+      {
+        bank: "Bank BCA",
+        an: "Putri Sari",
+        rekening: "1234567890",
+      },
+      {
+        bank: "Bank Mandiri",
+        an: "Dika Pratama",
+        rekening: "0987654321",
+      },
+    ],
+  },
 ];
