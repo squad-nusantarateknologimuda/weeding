@@ -114,7 +114,6 @@ function ProductCardComponent({
   const isLastRow = index >= total - 3;
   const isLeftColumn = index % 3 === 0;
   const isRightColumn = (index + 1) % 3 === 0;
-  const isMiddleColumn = !isLeftColumn && !isRightColumn;
 
   // * Border logic untuk grid 3x2
   const borderClasses = [
@@ -133,19 +132,20 @@ function ProductCardComponent({
         product.comingSoon ? "opacity-70 pointer-events-none" : ""
       }`}
     >
-      {/* Coming Soon Label */}
-      {product.comingSoon && (
-        <span className="absolute top-4 right-4 bg-yellow-100 text-yellow-900 px-3 py-1 rounded-full text-xs font-semibold z-10 shadow border border-yellow-200">
-          Coming Soon
-        </span>
-      )}
-
-      <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 flex items-center gap-2 group-hover:text-green-600 transition-colors">
-        {product.title}
-        {!product.comingSoon && (
-          <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" />
+      {/* Stack title and "Coming Soon" horizontally in a flex row */}
+      <div className="flex items-start gap-2 mb-3 min-h-[2.5rem]">
+        <h3 className="text-lg md:text-xl font-bold text-gray-900 flex items-center gap-2 group-hover:text-green-600 transition-colors break-words">
+          {product.title}
+          {!product.comingSoon && (
+            <ArrowRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" />
+          )}
+        </h3>
+        {product.comingSoon && (
+          <span className="bg-yellow-100 text-yellow-900 px-1 py-1 rounded-full text-[10px] font-semibold z-10 shadow border border-yellow-200 min-w-fit ml-auto">
+            Coming Soon
+          </span>
         )}
-      </h3>
+      </div>
       <p className="text-sm md:text-base text-gray-600 mb-4 flex-grow">
         {product.description}
       </p>
