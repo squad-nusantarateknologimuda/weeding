@@ -29,6 +29,7 @@ interface TextProps {
   size?: number;
   color?: string;
   font?: FontType;
+  style?: React.CSSProperties;
 }
 
 export default function Text({
@@ -37,6 +38,7 @@ export default function Text({
   size = 14,
   color,
   font = "newsreader",
+  style,
 }: TextProps) {
   return (
     <p
@@ -44,6 +46,7 @@ export default function Text({
       style={{
         fontSize: `${size}px`,
         ...(color && { color }),
+        ...style,
       }}
     >
       {children}

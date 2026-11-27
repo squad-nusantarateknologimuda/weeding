@@ -136,14 +136,14 @@ export const DB = [
       title: "Undangan Pernikahan Rima & Gibran - 15 Juli 2025",
       description:
         "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Rima & Gibran yang akan diselenggarakan pada Sabtu, 15 Juli 2025.",
-      image: "/assets/images/nikahfix/contens/gallery/GALERI 6.webp",
+      image: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
     },
     name: "rima-dan-gibran",
     template: "MobileElegant",
     pengantin: "Rima & Gibran",
     music: "/assets/music/cindra/DC.mp3",
     section_1: {
-      image: "/assets/images/nikahfix/contens/banner-bg.svg",
+      image: "/assets/images/cindra/contents/hero-2.webp",
       tanggal: "15 Juli 2025",
     },
     gift: [
@@ -181,40 +181,40 @@ export const DB = [
     section_5: {
       bride: {
         name: "Rima Sari",
-        image: "/assets/images/nikahfix/contens/bridge-groom.svg",
+        image: "/assets/images/cindra/contents/mempelai.png",
         text: "Putri Kedua Dari<br/>Bapak Ahmad Fauzi<br/>& Ibu Siti Nurhaliza",
         instagram: "https://www.instagram.com/rimasari",
       },
       groom: {
         name: "Gibran Pratama",
-        image: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
+        image: "/assets/images/cindra/contents/mempelai.png",
         text: "Putra Pertama Dari<br/>Bapak Budi Santoso<br/>& Ibu Dewi Lestari",
         instagram: "https://www.instagram.com/gibranpratama",
       },
     },
     section_6: [
       {
-        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
         alt: "Gallery Photo 1",
       },
       {
-        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
         alt: "Gallery Photo 2",
       },
       {
-        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
         alt: "Gallery Photo 3",
       },
       {
-        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
         alt: "Gallery Photo 4",
       },
       {
-        src: "/assets/images/nikahfix/contens/trending-1.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
         alt: "Gallery Photo 5",
       },
       {
-        src: "/assets/images/nikahfix/contens/trending-2.svg",
+        src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
         alt: "Gallery Photo 6",
       },
     ],
@@ -224,7 +224,7 @@ export const DB = [
       title: "Undangan Pernikahan Ayu & Rudi - 25 Desember 2025",
       description:
         "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Ayu & Rudi yang akan diselenggarakan pada Kamis, 25 Desember 2025.",
-      image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+      image: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
     },
     name: "ayu-rudi",
     template: "MoonlightElegance",
@@ -237,13 +237,13 @@ export const DB = [
       menu_bride: "Putri Kedua Dari Bapak Ahmad Fauzi & Ibu Siti Nurhaliza",
       ig_pria: "https://www.instagram.com/rudipratama",
       ig_wanita: "https://www.instagram.com/ayusari",
-      image_groom: "/assets/images/nikahfix/contens/bridge-groom-2.svg",
-      image_bride: "/assets/images/nikahfix/contens/bridge-groom.svg",
+      image_groom: "/assets/images/cindra/contents/mempelai.png",
+      image_bride: "/assets/images/cindra/contents/mempelai.png",
     },
     section_cover: {
       title_modal_open: "Buka Undangan",
       metadata: {
-        image: "/assets/images/moonlight-elegance/contens/gallery/GALERI 6.webp",
+        image: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
       },
     },
     section_schedule: {
@@ -310,27 +310,27 @@ export const DB = [
       title_gallery: "Our Gallery",
       images: [
         {
-          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
           alt: "Gallery Photo 1",
         },
         {
-          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
           alt: "Gallery Photo 2",
         },
         {
-          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
           alt: "Gallery Photo 3",
         },
         {
-          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
           alt: "Gallery Photo 4",
         },
         {
-          src: "/assets/images/nikahfix/contens/trending-1.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
           alt: "Gallery Photo 5",
         },
         {
-          src: "/assets/images/nikahfix/contens/trending-2.svg",
+          src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
           alt: "Gallery Photo 6",
         },
       ],
@@ -366,7 +366,7 @@ export const DB = [
       title: "Undangan Pernikahan Putri & Dika - Adat Jawa",
       description:
         "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Putri & Dika dengan adat Jawa yang akan diselenggarakan pada Sabtu, 15 Agustus 2025.",
-      image: "/assets/images/nikahfix/contens/gallery/GALERI 6.webp",
+      image: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
     },
     name: "putri-dika-jawa",
     template: "AdatJawa",

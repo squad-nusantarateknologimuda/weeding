@@ -9,8 +9,73 @@ import BaseTempalte from "@/components/template/base";
 
 // ** Import Types
 import { getDataCustomer, getDataGuest } from "@/actions/supbase.action";
+import { DB } from "@/data/db";
 import { Guest } from "@/types/guest.type";
 import { redirect } from "next/navigation";
+
+interface GenericCustomerResponse {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  data: {
+    template: string;
+    metadata?: {
+      title: string;
+      description: string;
+      image: string;
+    };
+    music?: string;
+    gift?: unknown;
+    section_6?: unknown;
+    [key: string]: unknown;
+  };
+}
+
+/**
+ * Resolve dummy customer data from local DB and normalize template shapes when Supabase has no record.
+ */
+function buildDummyCustomerResponse(key: string): GenericCustomerResponse | null {
+  const dummyData = DB.find((item) => item.name === key);
+  if (!dummyData) {
+    return null;
+  }
+
+  const transformedData: Record<string, unknown> = {
+    ...dummyData,
+    music: (dummyData as Record<string, unknown>).music || "",
+  };
+
+  if (dummyData.gift && !Array.isArray(dummyData.gift)) {
+    const giftObj = dummyData.gift as Record<string, unknown>;
+    transformedData.gift = [
+      {
+        bank: "",
+        an: (giftObj.an as string) || "",
+        rekening: (giftObj.rekening as string) || "",
+        type: "bank" as const,
+      },
+    ];
+  }
+
+  if (dummyData.template === "Nikahfix" && Array.isArray(dummyData.section_6)) {
+    transformedData.section_6 = {
+      show: dummyData.section_6.length > 0,
+      cerita: dummyData.section_6,
+    };
+  } else if (dummyData.template === "MobileElegant") {
+    transformedData.section_6 = dummyData.section_6 || [];
+  }
+
+  const now = new Date().toISOString();
+  return {
+    id: 0,
+    name: dummyData.name,
+    created_at: now,
+    updated_at: now,
+    data: transformedData as GenericCustomerResponse["data"],
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -18,7 +83,10 @@ export async function generateMetadata({
   params: Promise<{ key: string }>;
 }): Promise<Metadata> {
   const { key } = await params;
-  const findUser = await getDataCustomer(key);
+  const customerData = await getDataCustomer(key);
+  const findUser =
+    (customerData as GenericCustomerResponse | null) ??
+    buildDummyCustomerResponse(key);
 
   if (!findUser || !findUser.data.metadata) {
     return {
@@ -78,16 +146,18 @@ export default async function Home({
 }) {
   const { key } = await params;
 
-  const data = await getDataCustomer(key);
-
-  const guest = await getDataGuest(key);
+  const customerData = await getDataCustomer(key);
+  const data =
+    (customerData as GenericCustomerResponse | null) ??
+    buildDummyCustomerResponse(key);
+  const guest = (await getDataGuest(key)) ?? [];
 
   if (!data) return redirect("/");
 
   return (
     <div>
       <BaseTempalte
-        data={data?.data as { template: string }}
+        data={data.data as { template: string }}
         guest={guest as Guest[]}
       />
     </div>

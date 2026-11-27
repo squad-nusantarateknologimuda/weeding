@@ -21,7 +21,7 @@ export default function ImageBackgroundInner({
       <div
         className="absolute inset-0 rounded-[20px]"
         style={{
-          backgroundImage: `url(${url})`,
+          backgroundImage: `url("${url}")`,
           backgroundPosition: "center",
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

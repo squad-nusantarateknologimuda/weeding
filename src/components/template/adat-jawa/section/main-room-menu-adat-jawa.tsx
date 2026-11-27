@@ -152,14 +152,15 @@ export default function MainRoomMenuAdatJawa({
   const [clickedItem, setClickedItem] = useState<string | null>(null);
   const [showTooltip, setShowTooltip] = useState<string | null>(null);
   const [showInfoTooltip, setShowInfoTooltip] = useState(false);
-  const [showWelcomeModal, setShowWelcomeModal] = useState(() => {
-    if (typeof window !== "undefined") {
-      const hasSeenWelcome = sessionStorage.getItem("adat-jawa-welcome-seen");
-      return !hasSeenWelcome;
-    }
-    return true;
-  });
+  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [showRSVPBox, setShowRSVPBox] = useState(true);
+
+  useEffect(() => {
+    const hasSeenWelcome = sessionStorage.getItem("adat-jawa-welcome-seen");
+    if (!hasSeenWelcome) {
+      setShowWelcomeModal(true);
+    }
+  }, []);
 
   // for automatic scroll to bottom
   const thanksBoxRef = useRef<HTMLDivElement | null>(null);
@@ -668,7 +669,7 @@ export default function MainRoomMenuAdatJawa({
               onClick={() => {
                 setShowWelcomeModal(false);
                 if (typeof window !== "undefined") {
-                  sessionStorage.setItem("adat-jawa-welcome-seen", "false");
+                  sessionStorage.setItem("adat-jawa-welcome-seen", "true");
                 }
               }}
               className="w-full px-6 py-3 rounded-lg text-[16px] font-bold font-javanese transition-transform hover:scale-105 active:scale-95"
