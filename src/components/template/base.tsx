@@ -11,6 +11,7 @@ import CreamFloral from "./cream-floral/cream-floral-template";
 import MobileElegant from "./mobile-elegant/mobile-elegant-template";
 import MoonlightElegance from "./moonlight-elegance/moonlight-elegance-template";
 import AdatJawa from "./adat-jawa/adat-jawa-template";
+import AdatSunda from "./adat-sunda/adat-sunda-template";
 
 // ** Import Types
 
@@ -39,6 +40,10 @@ const templateComponents: Record<
     guest: Guest[];
   }>,
   AdatJawa: AdatJawa as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  AdatSunda: AdatSunda as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,

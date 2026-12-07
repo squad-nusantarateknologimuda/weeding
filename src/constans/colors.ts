@@ -27,3 +27,14 @@ export const COLORS_ADAT_JAWA = {
   cream: "#FFF8DC",
   maroon: "#800000",
 };
+
+export const COLORS_ADAT_SUNDA = {
+  primary: "#997949",
+  primaryDark: "#7A5E36",
+  gold: "#D6B788",
+  cream: "#FFFCF3",
+  white: "#FFFFFF",
+  text: "#333333",
+  textMuted: "#666666",
+  textLight: "#888888",
+};

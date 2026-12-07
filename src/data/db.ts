@@ -455,4 +455,99 @@ export const DB = [
       },
     ],
   },
+  {
+    metadata: {
+      title: "Undangan Pernikahan Citra & Ardi - Adat Sunda",
+      description:
+        "Dengan memohon ridho dan rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Citra & Ardi dengan adat Sunda yang akan diselenggarakan pada Minggu, 10 November 2025.",
+      image: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
+    },
+    name: "citra-ardi-sunda",
+    template: "AdatSunda",
+    pengantin: "Citra & Ardi",
+    tanggal_pernikahan: "2025-11-10T09:00:00",
+    music: "/assets/music/cindra/DC.mp3",
+    invitation: {
+      image: "/assets/images/cindra/contents/hero.png",
+    },
+    bridge_groom: {
+      background: "/assets/images/cindra/contents/card-bg.svg",
+      wanita: {
+        image: "/assets/images/cindra/contents/mempelai.png",
+        name: "Citra",
+        desc: "Putri Kedua Dari\nBapak Agus Iskandar\n& Ibu Gustian Umar",
+        instagram: "https://www.instagram.com/citra",
+      },
+      pria: {
+        image: "/assets/images/cindra/contents/mempelai.png",
+        name: "Ardi",
+        desc: "Putra Kedua Dari\nBapak Budi Santoso\n& Ibu Dewi Lestari",
+        instagram: "https://www.instagram.com/ardi",
+      },
+    },
+    gallery: [
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 1.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 2.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 3.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 4.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 5.webp",
+      },
+      {
+        src: "/assets/images/cindra/contents/gallery/GALERI 6.webp",
+      },
+    ],
+    love_story: {
+      image: "/assets/images/cindra/contents/cerita-kita-2.webp",
+      cerita: [
+        "Kisah kami dimulai dari pertemuan yang tak terduga. Di tengah kesibukan masing-masing, takdir mempertemukan kami dalam momen yang tepat.",
+        "Setelah melalui perjalanan panjang dengan segala suka dan duka, kini tiba saatnya untuk menyatukan hati dalam ikatan suci pernikahan dengan adat Sunda yang penuh makna.",
+        "Kami berharap momen spesial ini dapat dihadiri oleh orang-orang terkasih yang telah menjadi bagian dari perjalanan hidup kami.",
+      ],
+    },
+    date_venue: {
+      akad: {
+        tanggal: "2025-11-10T09:00:00",
+        waktu: "09:00 WIB",
+        lokasi:
+          "Masjid Agung Al-Azhar, Jl. Sisingamangaraja No.1, Kebayoran Baru, Jakarta Selatan",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+        image: "/assets/images/cindra/contents/vector-timeline.svg",
+      },
+      resepsi: {
+        tanggal: "2025-11-10T11:00:00",
+        waktu: "11:00 WIB",
+        lokasi:
+          "Gedung Serbaguna, Jl. Raden Saleh Raya No.12, RT.10/RW.1, Kenari, Kec. Senen, Kota Jakarta Pusat",
+        map: "https://maps.app.goo.gl/yGfPbv3ZLYpTLZUY6",
+        image: "/assets/images/cindra/contents/vector-timeline.svg",
+      },
+    },
+    dress_code: {
+      image: "/assets/images/cindra/contents/mempelai.png",
+      description:
+        "Kami mengharapkan tamu undangan menggunakan pakaian adat Sunda atau pakaian formal yang sopan dan rapi.",
+    },
+    gift: [
+      {
+        bank: "Bank BCA",
+        an: "Citra Sari",
+        rekening: "1234567890",
+      },
+      {
+        bank: "Bank Mandiri",
+        an: "Ardi Pratama",
+        rekening: "0987654321",
+      },
+    ],
+  },
 ];
+ 
