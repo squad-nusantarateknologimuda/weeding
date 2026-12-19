@@ -8,7 +8,8 @@
     "dev:clean": "npm run dev:kill && npm run dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "push:staging": "bash scripts/push-staging-dev.sh"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

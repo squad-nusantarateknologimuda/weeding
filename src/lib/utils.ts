@@ -7,14 +7,11 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatName(name: string[]): string {
-  return name.length === 0
-    ? "Tamu"
-    : name
-        .map((item, index) => {
-          if (item === "dan") return " & ";
-          return item + (index < name.length - 1 && item !== "dan" ? "" : "");
-        })
-        .join("");
+  if (name.length === 0) return "Tamu";
+  return name
+    .map((item) => (item.toLowerCase() === "dan" ? "&" : item.trim()))
+    .filter(Boolean)
+    .join(" ");
 }
 
 export function formatDate(date: string) {
