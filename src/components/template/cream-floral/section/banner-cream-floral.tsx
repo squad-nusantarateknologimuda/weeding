@@ -43,7 +43,10 @@ export default function BannerCreamFloral({
       <video
         ref={videoRef}
         onPlaying={() => setIsPlaying(true)}
+        autoPlay
+        loop
         muted
+        playsInline
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover -z-50"
         src={video}

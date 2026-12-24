@@ -1,84 +1,62 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { Volume2, VolumeX } from "lucide-react";
 
+export type TemplateMediaTheme =
+  | "nikahfix"
+  | "cream-floral"
+  | "mobile-elegant"
+  | "moonlight-elegance"
+  | "adat-sunda"
+  | "adat-jawa";
+
+const FLOATING_MUSIC_STYLES: Record<TemplateMediaTheme, string> = {
+  nikahfix:
+    "bg-black/85 text-white border-[#D92028]/70 hover:bg-black",
+  "cream-floral":
+    "bg-[#FFF7EA]/95 text-[#5C4621] border-[#BB9C64] hover:bg-[#FFF0D6]",
+  "mobile-elegant":
+    "bg-white/95 text-rose-600 border-rose-300 hover:bg-rose-50",
+  "moonlight-elegance":
+    "bg-slate-900/90 text-purple-100 border-purple-400/50 hover:bg-slate-800",
+  "adat-sunda":
+    "bg-[#997949]/95 text-white border-[#D6B788] hover:bg-[#7A5E36]",
+  "adat-jawa":
+    "bg-[#800000]/95 text-[#FFF8DC] border-[#D4AF37] hover:bg-[#660000]",
+};
+
+/**
+ * Floating ON/OFF music toggle button themed to each wedding invitation template.
+ */
 export default function FloatingMusic({
   isPlaying,
   toggleMusic,
+  variant = "nikahfix",
 }: {
   isPlaying: boolean;
   toggleMusic: () => void;
+  variant?: TemplateMediaTheme;
 }) {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const invitationSection = document.getElementById("invitation");
-      const invitationHeight = (invitationSection?.offsetHeight || 0) + 500;
-
-      if (currentScrollY > invitationHeight) {
-        // Only hide when scrolling down past the invitation section
-        if (currentScrollY >= lastScrollY) {
-          setIsVisible(false);
-        } else {
-          setIsVisible(true);
-        }
-      } else {
-        // Always show when within invitation section
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
   return (
-    <div
-      className={`fixed bottom-7 right-4 z-[9999] transition-transform duration-800 ${
-        isVisible ? "translate-x-0" : "translate-x-[200%]"
-      }`}
-    >
+    <div className="fixed bottom-6 right-4 z-[9999]">
       <button
+        type="button"
         onClick={toggleMusic}
-        className={`bg-black/70 text-white p-3 rounded-full shadow-xl hover:bg-black/80 
-          hover:scale-110 active:scale-95 transition-all duration-300 
-          backdrop-blur-lg border border-white/20`}
+        aria-label={isPlaying ? "Matikan musik undangan" : "Nyalakan musik undangan"}
+        aria-pressed={isPlaying}
+        className={`flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2.5 text-xs font-semibold shadow-xl backdrop-blur-lg transition-all duration-300 hover:scale-105 active:scale-95 ${FLOATING_MUSIC_STYLES[variant]}`}
       >
         {isPlaying ? (
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15.75 5.25v13.5m-7.5-13.5v13.5"
-            />
-          </svg>
+          <>
+            <Volume2 className="h-4 w-4 animate-pulse" />
+            <span>Musik: ON</span>
+          </>
         ) : (
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347c-.75.412-1.667-.13-1.667-.986V5.653z"
-            />
-          </svg>
+          <>
+            <VolumeX className="h-4 w-4 opacity-75" />
+            <span>Musik: OFF</span>
+          </>
         )}
       </button>
     </div>

@@ -16,13 +16,16 @@ import AnimatedZoom from "@/components/animation/animated-zoom";
 
 // ** Import Utils
 import { splitParagraphs } from "@/lib/utils";
+import YoutubeVideoPlayer from "@/components/ui/youtube-video-player";
 
 export default function DocumenterNikahfix({
   data,
   pengantin,
+  onVideoSoundChange,
 }: {
   data: INikahfixSection4;
   pengantin: string;
+  onVideoSoundChange?: (unmuted: boolean) => void;
 }) {
   return (
     <section
@@ -31,15 +34,14 @@ export default function DocumenterNikahfix({
     >
       <div className="space-y-3">
         <AnimatedZoom>
-          <iframe
-            width="100%"
-            height="200"
-            src={data.video}
-            title="YouTube video player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="w-full object-cover rounded-lg"
-          ></iframe>
+          <YoutubeVideoPlayer
+            videoUrl={data.video}
+            variant="nikahfix"
+            height={200}
+            showFrame={true}
+            showControls={false}
+            onVideoSoundChange={onVideoSoundChange}
+          />
         </AnimatedZoom>
 
         <AnimatedZoom>

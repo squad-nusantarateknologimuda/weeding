@@ -342,43 +342,59 @@ export default function MainRoomMenuAdatJawa({
       {/* Tombol Musik */}
       <div className="absolute top-4 right-4 z-30 flex flex-col gap-2">
         <button
+          type="button"
           onClick={toggleMusic}
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+          aria-pressed={isPlaying}
+          aria-label={isPlaying ? "Matikan musik" : "Nyalakan musik"}
+          className="flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold shadow-lg transition-all duration-300 hover:scale-105 active:scale-95"
           style={{
-            backgroundColor: "#FF69B4",
-            border: "2px solid #FF69B4",
+            backgroundColor: COLORS_ADAT_JAWA.maroon,
+            border: `2px solid ${COLORS_ADAT_JAWA.gold}`,
+            color: COLORS_ADAT_JAWA.cream,
           }}
         >
           {isPlaying ? (
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              style={{ color: COLORS_ADAT_JAWA.white }}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-              />
-            </svg>
+            <>
+              <svg
+                className="h-4 w-4 animate-pulse"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                style={{ color: COLORS_ADAT_JAWA.gold }}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                />
+              </svg>
+              <span>Musik: ON</span>
+            </>
           ) : (
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              style={{ color: COLORS_ADAT_JAWA.white }}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
-              />
-            </svg>
+            <>
+              <svg
+                className="h-4 w-4 opacity-75"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                style={{ color: COLORS_ADAT_JAWA.cream }}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+                />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 9l4 4m0-4l-4 4"
+                />
+              </svg>
+              <span>Musik: OFF</span>
+            </>
           )}
         </button>
       </div>

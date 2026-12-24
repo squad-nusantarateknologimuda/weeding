@@ -38,6 +38,8 @@ export default function Nikahfix({
   const {
     isPlaying,
     toggleMusic,
+    pauseMusic,
+    playMusic,
     audioRef,
     openInvitation,
     handleOpenInvitation,
@@ -49,7 +51,11 @@ export default function Nikahfix({
 
       {/* Floating music control */}
       {openInvitation && (
-        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+        <FloatingMusic
+          isPlaying={isPlaying}
+          toggleMusic={toggleMusic}
+          variant="nikahfix"
+        />
       )}
 
       <main
@@ -76,6 +82,9 @@ export default function Nikahfix({
             <DocumenterNikahfix
               data={data.section_4}
               pengantin={data.pengantin}
+              onVideoSoundChange={(unmuted) =>
+                unmuted ? pauseMusic() : playMusic()
+              }
             />
 
             <BridgeNikahfix data={data.section_5} />

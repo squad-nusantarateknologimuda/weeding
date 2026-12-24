@@ -51,7 +51,11 @@ export default function AdatSunda({
         <audio ref={audioRef} src={data.music} loop preload="auto" />
 
         {openInvitation && (
-          <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+          <FloatingMusic
+            isPlaying={isPlaying}
+            toggleMusic={toggleMusic}
+            variant="adat-sunda"
+          />
         )}
 
         <CoverAdatSunda

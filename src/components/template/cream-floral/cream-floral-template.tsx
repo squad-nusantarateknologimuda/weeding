@@ -43,7 +43,11 @@ export default function CreamFloral({
 
       {/* Floating music control */}
       {openInvitation && (
-        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+        <FloatingMusic
+          isPlaying={isPlaying}
+          toggleMusic={toggleMusic}
+          variant="cream-floral"
+        />
       )}
       <InvitationCreamFloral
         data={data.invitation}

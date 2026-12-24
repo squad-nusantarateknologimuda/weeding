@@ -43,7 +43,11 @@ export default function MoonlightElegance({
 
       {/* Floating music control */}
       {openInvitation && (
-        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+        <FloatingMusic
+          isPlaying={isPlaying}
+          toggleMusic={toggleMusic}
+          variant="moonlight-elegance"
+        />
       )}
 
       {/* Cover/Invitation */}

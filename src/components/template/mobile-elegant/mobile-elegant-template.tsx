@@ -13,6 +13,7 @@ import GalleryMobileElegant from "./section/gallery-mobile-elegant";
 import GiftMobileElegant from "./section/gift-mobile-elegant";
 import RSVPMobileElegant from "./section/rsvp-mobile-elegant";
 import FooterMobileElegant from "./section/footer-mobile-elegant";
+import VideoMobileElegant from "./section/video-mobile-elegant";
 
 // ** Types
 import { IMobileElegant } from "@/types/mobile-elegant.type";
@@ -36,6 +37,8 @@ export default function MobileElegant({
   const {
     isPlaying,
     toggleMusic,
+    pauseMusic,
+    playMusic,
     audioRef,
     openInvitation,
     handleOpenInvitation,
@@ -47,7 +50,11 @@ export default function MobileElegant({
 
       {/* Floating music control */}
       {openInvitation && (
-        <FloatingMusic isPlaying={isPlaying} toggleMusic={toggleMusic} />
+        <FloatingMusic
+          isPlaying={isPlaying}
+          toggleMusic={toggleMusic}
+          variant="mobile-elegant"
+        />
       )}
 
       <InvitationMobileElegant
@@ -64,6 +71,15 @@ export default function MobileElegant({
           <MessageMobileElegant data={data.section_2} />
 
           <TimelineMobileElegant data={data.section_3} />
+
+          {data.section_4?.video && (
+            <VideoMobileElegant
+              data={data.section_4}
+              onVideoSoundChange={(unmuted) =>
+                unmuted ? pauseMusic() : playMusic()
+              }
+            />
+          )}
 
           <BrideGroomMobileElegant data={data.section_5} />
 
