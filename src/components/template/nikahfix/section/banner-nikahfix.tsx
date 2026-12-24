@@ -22,6 +22,8 @@ export default function BannerNikahfix({
   data: INikahfixSection1;
   pengantin: string;
 }) {
+  const bannerImage = data?.image || "/assets/images/cindra/contents/hero.png";
+
   return (
     <section
       id="invitation"
@@ -29,7 +31,7 @@ export default function BannerNikahfix({
     >
       <div className="absolute inset-0 z-0">
         <Image
-          src={data.image}
+          src={bannerImage}
           alt="banner background"
           fill
           className="object-cover"
