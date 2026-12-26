@@ -3,6 +3,7 @@ import React from "react";
 
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+import SwayingFlower from "./swaying-flower";
 
 // ** UI
 import ImageBackgroundInner from "@/components/ui/image-background-inner";
@@ -43,15 +44,7 @@ export default function AkadResepiCreamFloral({
     <section className="relative  bg-gradient-to-b from-[#FFE6BB] to-[#FFDDAB]">
       <div className="py-10 space-y-10">
         <div className="relative">
-          <AnimatedZoom type="zoomInRight" className="relative z-[999]">
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -right-10 -top-24 h-[369px]"
-            />
-          </AnimatedZoom>
+          <SwayingFlower side="right" className="-right-10 -top-24" />
 
           <ImageBackgroundInner
             url={data.akad.image}
@@ -144,31 +137,15 @@ export default function AkadResepiCreamFloral({
             </div>
           </ImageBackgroundInner>
 
-          <AnimatedZoom type="zoomInLeft" className="relative z-[999]">
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -left-10 -bottom-12 h-[369px]"
-            />
-          </AnimatedZoom>
+          <SwayingFlower side="left" className="-left-10 -bottom-12" />
         </div>
 
         <div className="relative">
-          <AnimatedZoom
-            delay={1.5}
-            type="zoomInRight"
-            className="relative z-[999]"
-          >
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -right-10 -top-24  h-[369px]"
-            />
-          </AnimatedZoom>
+          <SwayingFlower
+            side="right"
+            className="-right-10 -top-24"
+            delay={0.3}
+          />
 
           <ImageBackgroundInner
             url={data.resepsi.image}
@@ -262,15 +239,7 @@ export default function AkadResepiCreamFloral({
             </div>
           </ImageBackgroundInner>
 
-          <AnimatedZoom type="zoomInLeft" className="relative z-[999]">
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -left-10 -bottom-20  h-[369px]"
-            />
-          </AnimatedZoom>
+          <SwayingFlower side="left" className="-left-10 -bottom-20" />
         </div>
       </div>
     </section>

@@ -11,6 +11,7 @@ import { BASE_URL_CREAM_FLORAL } from "@/constans/base";
 
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+import SwayingFlower from "./swaying-flower";
 
 // ** Import Types
 import { CreamFloralReferensiCintaType } from "@/types/cream-floral.type";
@@ -25,34 +26,19 @@ export default function ReferensiCreamFloral({
       <ImageBackground url={`${BASE_URL_CREAM_FLORAL}/contents/bg-1.svg`} />
 
       <div className="pt-16 relative">
-        <AnimatedZoom type="zoomInRight" delay={1} className="relative z-[999]">
-          <Image
-            src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
-            alt="flower"
-            width={190}
-            height={369}
-            className="absolute -right-10 top-0  h-[369px]"
-          />
-        </AnimatedZoom>
+        <SwayingFlower side="right" className="-right-10 top-16" />
+
         <AnimatedZoom>
           <Image
             src={data.image}
             alt="image"
             width={297}
             height={430}
-            className="border border-gray-100 mx-auto rounded-[60px] h-[430px] object-cover object -center "
+            className="border border-gray-100 mx-auto rounded-[60px] h-[430px] object-cover object-center"
           />
         </AnimatedZoom>
 
-        <AnimatedZoom type="zoomInLeft" delay={1} className="relative z-[999]">
-          <Image
-            src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
-            alt="flower"
-            width={190}
-            height={369}
-            className="absolute -left-10 -bottom-20  h-[369px]"
-          />
-        </AnimatedZoom>
+        <SwayingFlower side="left" className="-left-10 -bottom-20" />
       </div>
 
       <div className="text-center mt-8 space-y-4 pb-10">

@@ -1,5 +1,6 @@
 // ** Animation
 import AnimatedZoom from "@/components/animation/animated-zoom";
+import SwayingFlower from "./swaying-flower";
 
 // ** UI
 import ImageBackground from "@/components/ui/image-background";
@@ -48,15 +49,7 @@ export default function CeritaCintaCreamFloral({
         </div>
 
         <div className="relative">
-          <AnimatedZoom type="zoomInRight">
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-right.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -right-20 -top-12 h-[369px] z-50 "
-            />
-          </AnimatedZoom>
+          <SwayingFlower side="right" className="-right-20 -top-12" />
 
           <Image
             src={data.image}
@@ -66,15 +59,7 @@ export default function CeritaCintaCreamFloral({
             className="rounded-[20px] mx-auto h-[430px] w-full object-cover object-center"
           />
 
-          <AnimatedZoom type="zoomInLeft">
-            <Image
-              src={`${BASE_URL_CREAM_FLORAL}/contents/flower-left.svg`}
-              alt="flower"
-              width={190}
-              height={369}
-              className="absolute -left-20 -bottom-12  h-[369px] z-50"
-            />
-          </AnimatedZoom>
+          <SwayingFlower side="left" className="-left-20 -bottom-12" />
         </div>
 
         <div className="space-y-4 text-justify">
