@@ -150,7 +150,7 @@ export async function InvitationPageView({
   return (
     <div>
       <BaseTempalte
-        data={data.data as { template: string }}
+        data={{ ...data.data, name: customerKey } as { template: string }}
         guest={guest as Guest[]}
       />
     </div>

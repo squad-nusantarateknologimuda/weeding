@@ -115,30 +115,40 @@ export default function EventAdatSunda({
   data,
   backgroundImage,
 }: {
-  data: AdatSundaDateVenueType;
+  data?: AdatSundaDateVenueType;
   backgroundImage: string;
 }) {
+  if (!data || (!data.akad && !data.resepsi)) {
+    return null;
+  }
+
   return (
     <section className="bg-white">
       <div className="pt-6">
         <SundaEmblemDivider />
       </div>
 
-      <EventCard
-        title="Akad Nikah"
-        ceremony={data.akad}
-        backgroundImage={backgroundImage}
-      />
+      {data.akad && (
+        <EventCard
+          title="Akad Nikah"
+          ceremony={data.akad}
+          backgroundImage={backgroundImage}
+        />
+      )}
 
-      <div className="bg-white py-2">
-        <SundaEmblemDivider />
-      </div>
+      {data.akad && data.resepsi && (
+        <div className="bg-white py-2">
+          <SundaEmblemDivider />
+        </div>
+      )}
 
-      <EventCard
-        title="Resepsi"
-        ceremony={data.resepsi}
-        backgroundImage={backgroundImage}
-      />
+      {data.resepsi && (
+        <EventCard
+          title="Resepsi"
+          ceremony={data.resepsi}
+          backgroundImage={backgroundImage}
+        />
+      )}
     </section>
   );
 }

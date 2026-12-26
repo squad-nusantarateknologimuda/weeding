@@ -40,7 +40,14 @@ export default function AdatSunda({
     handleOpenInvitation,
   } = useInvitation();
 
-  const backgroundImage = data.invitation.image;
+  const backgroundImage = data.invitation?.image || "";
+  const dateVenue = data.date_venue ?? data.akad_resepsi;
+  const loveStory = data.love_story ?? data.cerita_cintaku;
+  const gallery = data.gallery ?? [];
+  const gift = data.gift ?? [];
+  const quoteText = data.quote?.text ?? data.referensi_cinta?.arti;
+  const quoteRef =
+    data.quote?.ref ?? (data.referensi_cinta ? "Q.S Ar-Rum : 21" : undefined);
 
   return (
     <div
@@ -72,8 +79,8 @@ export default function AdatSunda({
               backgroundImage={backgroundImage}
               brideName={data.bridge_groom.wanita.name}
               groomName={data.bridge_groom.pria.name}
-              quoteText={data.quote?.text}
-              quoteRef={data.quote?.ref}
+              quoteText={quoteText}
+              quoteRef={quoteRef}
             />
 
             <CoupleAdatSunda data={data.bridge_groom} />
@@ -83,24 +90,30 @@ export default function AdatSunda({
               backgroundImage={backgroundImage}
             />
 
-            <EventAdatSunda
-              data={data.date_venue}
-              backgroundImage={backgroundImage}
-            />
+            {dateVenue && (
+              <EventAdatSunda
+                data={dateVenue}
+                backgroundImage={backgroundImage}
+              />
+            )}
 
             {data.dress_code && <DressCodeAdatSunda data={data.dress_code} />}
 
-            <LoveStoryAdatSunda
-              data={data.love_story}
-              backgroundImage={backgroundImage}
-            />
+            {loveStory && (
+              <LoveStoryAdatSunda
+                data={loveStory}
+                backgroundImage={backgroundImage}
+              />
+            )}
 
-            <GalleryAdatSunda
-              data={data.gallery}
-              backgroundImage={backgroundImage}
-            />
+            {gallery.length > 0 && (
+              <GalleryAdatSunda
+                data={gallery}
+                backgroundImage={backgroundImage}
+              />
+            )}
 
-            <GiftAdatSunda data={data.gift} />
+            {gift.length > 0 && <GiftAdatSunda data={gift} />}
 
             <RSVPAdatSunda
               id={data.name}

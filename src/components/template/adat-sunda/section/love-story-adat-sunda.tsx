@@ -15,9 +15,13 @@ export default function LoveStoryAdatSunda({
   data,
   backgroundImage,
 }: {
-  data: AdatSundaLoveStoryType;
+  data?: AdatSundaLoveStoryType;
   backgroundImage: string;
 }) {
+  if (!data || !data.cerita?.length) {
+    return null;
+  }
+
   return (
     <SundaPatternSection
       backgroundImage={backgroundImage}

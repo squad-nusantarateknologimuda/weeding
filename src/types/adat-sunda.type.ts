@@ -56,8 +56,14 @@ export interface AdatSundaMetadataType {
   description: string;
 }
 
+export interface AdatSundaReferensiCintaType {
+  image?: string;
+  ayat: string;
+  arti: string;
+}
+
 export interface AdatSundaDataType {
-  gift: AdatSundaGiftType[];
+  gift?: AdatSundaGiftType[];
   name: string;
   tanggal_pernikahan: string;
   music: string;
@@ -66,10 +72,13 @@ export interface AdatSundaDataType {
   pengantin: string;
   invitation: AdatSundaInvitationType;
   bridge_groom: AdatSundaBrideGroomType;
-  gallery: AdatSundaGalleryImageType[];
-  love_story: AdatSundaLoveStoryType;
-  date_venue: AdatSundaDateVenueType;
+  gallery?: AdatSundaGalleryImageType[];
+  love_story?: AdatSundaLoveStoryType;
+  cerita_cintaku?: AdatSundaLoveStoryType;
+  date_venue?: AdatSundaDateVenueType;
+  akad_resepsi?: AdatSundaDateVenueType;
   dress_code?: AdatSundaDressCodeType;
+  referensi_cinta?: AdatSundaReferensiCintaType;
   quote?: {
     text: string;
     ref: string;
