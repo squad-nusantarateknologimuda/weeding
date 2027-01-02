@@ -575,5 +575,107 @@ export const DB = [
       },
     ],
   },
+  {
+    metadata: {
+      title: "Undangan Ngunduh Mantu — Fauzan & Siti",
+      description:
+        "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Ngunduh Mantu Ahmad Fauzan Azim, A.Md. & Siti Nuraeni, S.Pd. pada Jumat, 16 Januari 2026 di Cinere Park View Blok A8, Limo, Kota Depok.",
+      image:
+        "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-frontbontanical.jpg",
+    },
+    name: "fauzan-siti",
+    template: "BotanicalBlue",
+    pengantin: "Fauzan & Siti",
+    event_label: "Undangan Ngunduh Mantu",
+    tanggal_pernikahan: "2026-01-16T09:00:00+07:00",
+    countdown_label: "Menuju Hari Bahagia",
+    music:
+      "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/music/Sabda Cinta.m4a",
+    cover: {
+      image:
+        "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-frontbontanical.jpg",
+      subtitle: "Dengan penuh rasa syukur kami mengundang Anda hadir dalam kebahagiaan kami.",
+      ctaLabel: "Buka Undangan",
+    },
+    hero: {
+      image:
+        "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-herobontanical.jpg",
+      dateWeekday: "Jumat",
+      dateDay: "16",
+      dateMonth: "01",
+      dateYear: "2026",
+      dateText: "Jumat, 16 Januari 2026",
+    },
+    quote: {
+      text: "Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah).",
+      ref: "Q.S. Az-Zariyat : 49",
+    },
+    bridge_groom: {
+      wanita: {
+        image:
+          "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-sitinuraeni2.webp",
+        name: "Siti",
+        fullName: "Siti Nuraeni, S.Pd.",
+        desc: "Putri Kedua Bapak Muhsinusalam, S. Pd.I dan Ibu Ela (Almh.)",
+      },
+      pria: {
+        image:
+          "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-ahmadfauzan.webp",
+        name: "Fauzan",
+        fullName: "Ahmad Fauzan Azim, A.Md.",
+        desc: "Anak Kedua Dari Bapak Arifuddin Latif, ST., M. Si. dan Ibu Ode Mimi Sahati",
+      },
+    },
+    akad_nikah: {
+      title: "Akad Nikah",
+      tanggal: "Jumat, 14 November 2025",
+      waktu: "Pukul 09:00 WIB",
+    },
+    ngunduh_mantu: {
+      title: "Acara Ngunduh Mantu",
+      tanggal: "Jumat, 16 Januari 2026",
+      waktu: "Pukul 09:00 WIB - Selesai",
+      lokasi: "Kediaman Mempelai Pria (Perumahan Cinere Park View Blok A8)",
+      alamat:
+        "Jalan H. Sanip, Perumahan Cinere Park View Blok A8, RT 006/003, Limo, Kota Depok, Jawa Barat 16533",
+      map: "https://maps.app.goo.gl/qC7jBBajynjPaeJbA",
+    },
+    gallery: [
+      {
+        src: "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-galery2.jpg",
+        alt: "Momen Kebersamaan Fauzan & Siti 1",
+      },
+      {
+        src: "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-galery3.jpg",
+        alt: "Momen Kebersamaan Fauzan & Siti 2",
+      },
+      {
+        src: "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-galery4.jpg",
+        alt: "Momen Kebersamaan Fauzan & Siti 3",
+      },
+      {
+        src: "https://mfukysppqtlmbjqvogee.supabase.co/storage/v1/object/public/weeding/bontanical-blue/fauzan-siti/images/05-galery5.jpg",
+        alt: "Momen Hangat Fauzan & Siti 4",
+      },
+    ],
+    gift: [
+      {
+        bank: "Bank BCA",
+        an: "Ahmad Fauzan Azim",
+        rekening: "8800930635",
+      },
+      {
+        bank: "Bank BRI",
+        an: "Siti Nuraeni",
+        rekening: "018101144613505",
+      },
+    ],
+    closing: {
+      heading: "Terima Kasih",
+      message:
+        "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu pada acara Ngunduh Mantu kami.",
+      subMessage: "Kami yang berbahagia, Keluarga Besar Fauzan & Siti",
+    },
+  },
 ];
  

@@ -38,3 +38,19 @@ export const COLORS_ADAT_SUNDA = {
   textMuted: "#666666",
   textLight: "#888888",
 };
+
+export const COLORS_BOTANICAL_BLUE = {
+  ivory: "#FAF6EE",
+  cream: "#F4EDE1",
+  beige: "#E9DFCE",
+  softBrown: "#8B6F56",
+  softBrownMuted: "#A58A72",
+  sage: "#596C60",
+  sageDark: "#45554C",
+  sageLight: "#DDE5DD",
+  botanicalBlue: "#0D3663",
+  botanicalBlueSoft: "#98BFEA",
+  ink: "#242A27",
+  inkMuted: "#5B615D",
+  white: "#FFFFFF",
+};

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <path d="M16 14C34 52 70 86 122 108" stroke="#596C60" stroke-width="1.35" stroke-linecap="round" opacity="0.65"/>
+  <path d="M38 42C24 58 20 78 24 102" stroke="#8B6F56" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+  <!-- Eucalyptus leaves along stem -->
+  <ellipse cx="40" cy="30" rx="11" ry="5.5" transform="rotate(-38 40 30)" fill="#9CAF9D" fill-opacity="0.28" stroke="#596C60" stroke-width="1.1"/>
+  <ellipse cx="26" cy="48" rx="11" ry="5.5" transform="rotate(20 26 48)" fill="#9CAF9D" fill-opacity="0.22" stroke="#596C60" stroke-width="1.1"/>
+  <ellipse cx="62" cy="52" rx="12" ry="6" transform="rotate(-24 62 52)" fill="#0D3663" fill-opacity="0.1" stroke="#0D3663" stroke-width="1"/>
+  <ellipse cx="48" cy="70" rx="10" ry="5" transform="rotate(32 48 70)" fill="#B8C8B9" fill-opacity="0.3" stroke="#596C60" stroke-width="1"/>
+  <ellipse cx="86" cy="74" rx="11" ry="5.2" transform="rotate(-14 86 74)" fill="#9CAF9D" fill-opacity="0.25" stroke="#596C60" stroke-width="1"/>
+  <ellipse cx="74" cy="94" rx="9" ry="4.5" transform="rotate(42 74 94)" fill="#98BFEA" fill-opacity="0.22" stroke="#0D3663" stroke-width="0.95"/>
+  <!-- Small botanical berries & blossoms -->
+  <circle cx="110" cy="96" r="4" fill="#0D3663" fill-opacity="0.2" stroke="#0D3663" stroke-width="1"/>
+  <circle cx="122" cy="108" r="3.2" fill="#8B6F56" fill-opacity="0.45"/>
+  <circle cx="24" cy="104" r="3" fill="#8B6F56" fill-opacity="0.38"/>
+  <circle cx="18" cy="84" r="2.2" fill="#596C60" fill-opacity="0.4"/>
+  <circle cx="96" cy="112" r="2.4" fill="#596C60" fill-opacity="0.35"/>
+</svg>

@@ -40,6 +40,11 @@ const CONTROL_BAR_STYLES: Record<
     activeBtn: "bg-[#800000] text-white border-[#800000]",
     idleBtn: "bg-white text-[#800000] border-[#D4AF37] hover:bg-[#FFF0C2]",
   },
+  "botanical-blue": {
+    container: "bg-[#FAF6EE] border-[#596C60]/40 text-[#242A27]",
+    activeBtn: "bg-[#0D3663] text-white border-[#0D3663]",
+    idleBtn: "bg-white text-[#0D3663] border-[#596C60]/30 hover:bg-[#F4EDE1]",
+  },
 };
 
 /**

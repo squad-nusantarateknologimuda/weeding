@@ -9,7 +9,8 @@ export type TemplateMediaTheme =
   | "mobile-elegant"
   | "moonlight-elegance"
   | "adat-sunda"
-  | "adat-jawa";
+  | "adat-jawa"
+  | "botanical-blue";
 
 const FLOATING_MUSIC_STYLES: Record<TemplateMediaTheme, string> = {
   nikahfix:
@@ -24,6 +25,8 @@ const FLOATING_MUSIC_STYLES: Record<TemplateMediaTheme, string> = {
     "bg-[#997949]/95 text-white border-[#D6B788] hover:bg-[#7A5E36]",
   "adat-jawa":
     "bg-[#800000]/95 text-[#FFF8DC] border-[#D4AF37] hover:bg-[#660000]",
+  "botanical-blue":
+    "bg-[#FAF6EE]/95 text-[#0D3663] border-[#596C60]/60 hover:bg-[#F4EDE1]",
 };
 
 /**
@@ -33,13 +36,15 @@ export default function FloatingMusic({
   isPlaying,
   toggleMusic,
   variant = "nikahfix",
+  className = "fixed bottom-6 right-4 z-[9999]",
 }: {
   isPlaying: boolean;
   toggleMusic: () => void;
   variant?: TemplateMediaTheme;
+  className?: string;
 }) {
   return (
-    <div className="fixed bottom-6 right-4 z-[9999]">
+    <div className={className}>
       <button
         type="button"
         onClick={toggleMusic}

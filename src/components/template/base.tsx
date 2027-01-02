@@ -12,6 +12,7 @@ import MobileElegant from "./mobile-elegant/mobile-elegant-template";
 import MoonlightElegance from "./moonlight-elegance/moonlight-elegance-template";
 import AdatJawa from "./adat-jawa/adat-jawa-template";
 import AdatSunda from "./adat-sunda/adat-sunda-template";
+import BotanicalBlue from "./botanical-blue/botanical-blue-template";
 
 // ** Import Types
 
@@ -44,6 +45,10 @@ const templateComponents: Record<
     guest: Guest[];
   }>,
   AdatSunda: AdatSunda as React.ComponentType<{
+    data: unknown;
+    guest: Guest[];
+  }>,
+  BotanicalBlue: BotanicalBlue as React.ComponentType<{
     data: unknown;
     guest: Guest[];
   }>,
